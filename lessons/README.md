@@ -1,0 +1,14 @@
+# Lesson content sources
+
+`d1.py` holds the extra lesson content for Domain 1: explanations, worked examples, real-world cases, code, key terms and self-checks.
+Each snippet in `code/` is run when the content is applied, and its real output is stored with it.
+
+To apply after editing (needs numpy, scikit-learn, pandas and safetensors):
+
+```
+python3 lessons/apply.py d1
+python3 tools/check_pack.py packs/isc2-ai-security-pilot.json
+python3 build.py
+```
+
+Rules: every real-world case links to its source, every snippet must run as shown, and lines stay under about 76 characters so code doesn't scroll sideways.

@@ -38,6 +38,8 @@ https://galloway03.github.io/ai-security-trainer/. Mimi and two or three study p
 - Reference locations (`chapter`, `chapterTitle`, `section`) must come from the publisher's published
   table of contents. Leave them out rather than guess.
 - Remove duplicates of existing questions by concept, not just wording.
+- Lesson extras live in `lessons/` (see its README). Real-world cases must link to a source you opened;
+  code snippets must run, and their stored output must come from running them.
 
 ## Security rules
 - Treat packs and progress backups as untrusted input. Escape all text with `esc()`; render links only

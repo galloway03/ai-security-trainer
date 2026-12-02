@@ -186,6 +186,22 @@ textarea{width:100%;min-height:12rem;font-family:var(--mono);font-size:.8rem}
 .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
 .opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#200B06}
 .opt[disabled]{cursor:default}
+.lx{margin:1rem 0;padding:.9rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.lx h3{margin:0 0 .4rem;font-size:1.05rem}
+.lx p{margin:.45rem 0}
+.lx-take{border-top:1px solid var(--line);padding-top:.5rem;margin-top:.6rem!important}
+.lx-take .mono,.code-lang{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-right:.4rem}
+pre.code{position:relative;margin:.6rem 0;padding:1.6rem 1rem .9rem;background:#0A0510;border:1px solid var(--line2);border-radius:6px;overflow-x:auto;font:400 .86rem/1.5 var(--mono);color:#EDE6F7;white-space:pre}
+pre.code:focus{outline:2px solid var(--gold);outline-offset:2px}
+.code-lang{position:absolute;top:.45rem;left:1rem;font-family:var(--mono)}
+pre.code.out{background:var(--surface2);color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+dl.terms{display:grid;grid-template-columns:minmax(8rem,max-content) 1fr;gap:.45rem 1rem;margin:.6rem 0}
+dl.terms dt{font-weight:700;color:var(--gold)}dl.terms dd{margin:0;color:var(--ink)}
+@media (max-width:560px){dl.terms{grid-template-columns:1fr}dl.terms dd{margin-bottom:.4rem}}
+details.check{margin:.45rem 0;padding:.6rem .9rem;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+details.check summary{cursor:pointer;font-weight:600}
+details.check[open] summary{color:var(--gold)}
+details.check p{margin:.55rem 0 .1rem;color:var(--muted)}
 .whywrong{margin:.8rem 0 .4rem;padding:.7rem .9rem;border-left:3px solid var(--line2);background:var(--surface2);border-radius:0 6px 6px 0}
 .whywrong h4{margin:0 0 .4rem;font-size:.82rem;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
 .whywrong ul{margin:0;padding-left:1.1rem}.whywrong li{margin:.35rem 0;line-height:1.45}
@@ -570,6 +586,8 @@ function validatePack(p){
   if(!p.questions.every(isObj)) errs.push("Every question must be an object.");
   ["lessons", "flashcards", "traps", "guides", "references"].forEach(k => { if((p[k] || []).some(x => !isObj(x))) errs.push(`Every entry in "${k}" must be an object.`); });
   if(p.questions.some(q => isObj(q) && q.references != null && !Array.isArray(q.references))) errs.push("Question references must be lists.");
+  (p.lessons || []).forEach((l, i) => { if(isObj(l)) ["sections","examples","cases","code","terms","check","sources"].forEach(k => {
+    if(l[k] != null && !(Array.isArray(l[k]) && l[k].every(isObj))) errs.push(`Lesson ${i + 1}: "${k}" must be a list of objects.`); }); });
   if(p.questions.some(q => isObj(q) && q.sources != null && !Array.isArray(q.sources))) errs.push("Question sources must be lists.");
   if(p.questions.length > 20000) errs.push("A pack can hold at most 20,000 questions.");
   if(errs.length) return errs.slice(0, 12);
@@ -962,6 +980,29 @@ function learnView(){
     <p class="lede">One short lesson per subdomain: the core ideas, the trap the exam sets and a tip. Read it, then quiz yourself on that subdomain.</p>
     <div class="lesson-list">${blocks}</div>`;
 }
+/* Rich lesson parts (all optional). Every value is escaped; links go through safeUrl. */
+function paras(t){ return String(t || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map(p => `<p>${esc(p)}</p>`).join(""); }
+function lessonExtrasHtml(l){
+  const arr = k => Array.isArray(l[k]) ? l[k].filter(x => x && typeof x === "object") : [];
+  const out = {};
+  out.sections = arr("sections").map(x => `<h2>${esc(x.title)}</h2>${paras(x.body)}${Array.isArray(x.bullets) && x.bullets.length ? `<ul>${x.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}`).join("");
+  const ex = arr("examples");
+  out.examples = ex.length ? `<h2>Worked examples</h2>${ex.map(x => `<div class="lx"><h3>${esc(x.title)}</h3>${paras(x.scenario)}${x.takeaway ? `<p class="lx-take"><span class="mono">Takeaway</span> ${esc(x.takeaway)}</p>` : ""}</div>`).join("")}` : "";
+  const cs = arr("cases");
+  out.cases = cs.length ? `<h2>In the real world</h2>${cs.map(x => {
+      const u = safeUrl(x.url);
+      return `<div class="lx"><h3>${esc(x.title)}</h3>${paras(x.body)}${x.lesson ? `<p class="lx-take"><span class="mono">Lesson</span> ${esc(x.lesson)}</p>` : ""}${u ? `<p class="small">Source: <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(x.source || u)}</a></p>` : ""}</div>`; }).join("")}` : "";
+  const cd = arr("code");
+  out.code = cd.length ? `<h2>See it in code</h2>${cd.map(x => `<div class="lx"><h3>${esc(x.title)}</h3>${paras(x.intro)}<pre class="code" tabindex="0"><span class="code-lang">${esc(x.language || "")}</span><code>${esc(x.code)}</code></pre>${x.output ? `<pre class="code out" tabindex="0"><span class="code-lang">Output</span><code>${esc(x.output)}</code></pre>` : ""}${paras(x.note)}</div>`).join("")}` : "";
+  const tm = arr("terms");
+  out.terms = tm.length ? `<h2>Key terms</h2><dl class="terms">${tm.map(x => `<dt>${esc(x.term)}</dt><dd>${esc(x.definition)}</dd>`).join("")}</dl>` : "";
+  const ck = arr("check");
+  out.check = ck.length ? `<h2>Check yourself</h2>${ck.map((x, i) => `<details class="check"><summary>${i + 1}. ${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join("")}` : "";
+  const sr = arr("sources").map(x => ({t: x.title, u: safeUrl(x.url)})).filter(x => x.u);
+  out.sources = sr.length ? `<h2>Sources</h2><ul class="small">${sr.map(x => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t || x.u)}</a></li>`).join("")}</ul>` : "";
+  return out;
+}
+
 function lessonView(sid){
   const s = pack._sub[sid];
   if(!s){ go("learn"); return; }
@@ -974,15 +1015,20 @@ function lessonView(sid){
   const qn = pack.questions.filter(q => q.subdomain === sid).length;
   const cn = pack.flashcards.filter(c => c.subdomain === sid).length;
   const refs = l ? (l.references || []).map(r => pack._ref[r]).filter(Boolean) : [];
+  const X = l ? lessonExtrasHtml(l) : {};
   $app.innerHTML = `<div class="lesson">
     ${session && !session.finished ? `<p><a class="btn" href="#session">Back to question ${session.i + 1}</a></p>` : ""}
     <p class="eyebrow">${esc(d.id)} ${esc(d.name)} · ${esc(d.weight)}% of exam</p>
     <h1>${esc(s.id)} ${esc(s.name)}</h1>
     ${l ? `<p style="font-size:1.12rem">${esc(l.summary)}</p>
+      ${X.sections}
       <h2>Key ideas</h2><ul>${(l.points || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${X.examples}${X.cases}${X.code}${X.terms}
       ${(l.traps || []).length ? `<div class="trapbox"><span class="mono">Trap</span>${l.traps.map(x => `<p>${esc(x)}</p>`).join("")}</div>` : ""}
       ${l.tip ? `<div class="tipbox"><span class="mono">Exam tip</span><p>${esc(l.tip)}</p></div>` : ""}
-      ${refs.length ? `<p class="small">Go deeper: ${refs.map(r => `<i>${esc(r.title)}</i>`).join("; ")}</p>` : ""}`
+      ${X.check}
+      ${refs.length ? `<p class="small">Go deeper: ${refs.map(r => `<i>${esc(r.title)}</i>`).join("; ")}</p>` : ""}
+      ${X.sources}`
       : `<div class="notice">No lesson for this subdomain in this pack yet.</div>`}
     ${l ? `<p class="small" style="color:var(--dim)">Spot an error or something missing? <a href="${mailtoHref(`Trainer feedback: lesson ${s.id}`, [`Lesson: ${s.id} ${s.name}`, "", "What looks wrong or is missing:", "", "", "Suggested fix, and a source if you have one:", "", "", trainerTag()])}">Email a fix for this lesson</a></p>` : ""}
     <div class="row" style="margin-top:1.4rem">
