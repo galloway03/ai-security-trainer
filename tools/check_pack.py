@@ -62,6 +62,18 @@ empty = sorted(subs - {q["subdomain"] for q in qs})
 if empty: warnings.append(f"Subdomains with no questions: {', '.join(empty)}")
 
 counts = collections.Counter(q["domain"] for q in qs)
+for l in p.get("lessons", []):
+    for k in ("sections", "examples", "cases", "code", "terms", "check", "sources"):
+        v = l.get(k)
+        if v is None: continue
+        if not (isinstance(v, list) and all(isinstance(x, dict) for x in v)):
+            errors.append(f"lesson {l.get('subdomain')}: {k} must be a list of objects"); continue
+        for x in v:
+            u = x.get("url")
+            if u is not None and not str(u).startswith("https://"):
+                errors.append(f"lesson {l.get('subdomain')}: {k} link must be https: {u}")
+            if "lego" in json.dumps(x).lower():
+                errors.append(f"lesson {l.get('subdomain')}: {k} contains 'lego'")
 if missing_ww: warnings.append(f"{len(missing_ww)} questions have no wrong-answer explanations (whyWrong), e.g. {', '.join(missing_ww[:3])}")
 print(f"{len(qs)} questions | by domain: {dict(sorted(counts.items()))} | correct-is-longest {share:.0%}")
 for w in warnings: print("WARNING:", w)
