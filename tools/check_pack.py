@@ -15,6 +15,7 @@ refs = {r["id"] for r in p.get("references", [])}
 if sum(d["weight"] for d in p["domains"]) != 100:
     errors.append("Domain weights don't add up to 100.")
 
+missing_ww = []
 seen_ids, seen_stems = set(), {}
 for q in p["questions"]:
     qid = q.get("id", "?")
@@ -25,6 +26,15 @@ for q in p["questions"]:
     opts = q.get("options", [])
     if len(opts) < 2 or len(set(opts)) != len(opts): errors.append(f"{qid}: options missing or repeated")
     if not (isinstance(q.get("answer"), int) and 0 <= q["answer"] < len(opts)): errors.append(f"{qid}: answer index out of range")
+    ww = q.get("whyWrong")
+    if ww is None:
+        missing_ww.append(qid)
+    elif not (isinstance(ww, list) and len(ww) == len(opts)):
+        errors.append(f"{qid}: whyWrong needs one entry per option")
+    else:
+        for i, w in enumerate(ww):
+            if i == q.get("answer") and w: errors.append(f"{qid}: whyWrong has text for the correct answer")
+            if i != q.get("answer") and not (isinstance(w, str) and len(w.strip()) >= 15): errors.append(f"{qid}: whyWrong is missing for option {i}")
     stem = re.sub(r"\W+", " ", q.get("stem", "").lower()).strip()
     if stem in seen_stems: errors.append(f"{qid}: same stem as {seen_stems[stem]}")
     seen_stems[stem] = qid
@@ -52,6 +62,7 @@ empty = sorted(subs - {q["subdomain"] for q in qs})
 if empty: warnings.append(f"Subdomains with no questions: {', '.join(empty)}")
 
 counts = collections.Counter(q["domain"] for q in qs)
+if missing_ww: warnings.append(f"{len(missing_ww)} questions have no wrong-answer explanations (whyWrong), e.g. {', '.join(missing_ww[:3])}")
 print(f"{len(qs)} questions | by domain: {dict(sorted(counts.items()))} | correct-is-longest {share:.0%}")
 for w in warnings: print("WARNING:", w)
 for e in errors: print("ERROR:", e)
