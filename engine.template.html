@@ -186,6 +186,11 @@ textarea{width:100%;min-height:12rem;font-family:var(--mono);font-size:.8rem}
 .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
 .opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#200B06}
 .opt[disabled]{cursor:default}
+.whywrong{margin:.8rem 0 .4rem;padding:.7rem .9rem;border-left:3px solid var(--line2);background:var(--surface2);border-radius:0 6px 6px 0}
+.whywrong h4{margin:0 0 .4rem;font-size:.82rem;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.whywrong ul{margin:0;padding-left:1.1rem}.whywrong li{margin:.35rem 0;line-height:1.45}
+.whywrong li span:not(.mono):not(.chip){color:var(--muted)}
+.whywrong .chip{font-size:.72rem;margin-left:.3rem}
 .feedback{margin-top:1.1rem;padding:1rem 1.15rem;border-left:4px solid var(--ok);background:var(--surface);border-radius:0 12px 12px 0}
 .feedback.bad{border-left-color:var(--bad)}
 .feedback:focus{outline:none}
@@ -585,6 +590,7 @@ function validatePack(p){
     if(!subs.has(q.subdomain)) errs.push(`Question ${tag}: unknown subdomain "${q.subdomain}".`);
     if(!Array.isArray(q.options) || q.options.length < 2) errs.push(`Question ${tag}: needs at least 2 options.`);
     else if(!(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length)) errs.push(`Question ${tag}: "answer" must be an option index.`);
+    if(q.whyWrong != null && !(Array.isArray(q.whyWrong) && Array.isArray(q.options) && q.whyWrong.length === q.options.length && q.whyWrong.every(w => w == null || typeof w === "string"))) errs.push(`Question ${tag}: "whyWrong" must be a list with one entry per option.`);
     if(!q.stem) errs.push(`Question ${tag}: missing stem.`);
   });
   (p.lessons || []).forEach((l, i) => { if(!subs.has(l.subdomain)) errs.push(`Lesson ${i + 1}: unknown subdomain "${l.subdomain}".`); });
@@ -1072,6 +1078,19 @@ function drillStart(){
   $("#d-go").addEventListener("click", () => startSession(s));
 }
 
+/* Why each wrong option is wrong. order = display order (original indexes); pick = the person's answer. */
+function whyWrongHtml(q, order, pick){
+  const why = Array.isArray(q.whyWrong) ? q.whyWrong : null;
+  if(!why) return "";
+  const idx = (order || q.options.map((_, i) => i)).filter(o => o !== q.answer && typeof why[o] === "string" && why[o].trim());
+  if(!idx.length) return "";
+  const rows = idx.map(o => {
+    const letter = order ? `<span class="mono">${LETTERS[order.indexOf(o)]}</span> ` : "";
+    return `<li>${letter}<b>${esc(q.options[o])}</b>${o === pick ? ` <span class="chip">Your answer</span>` : ""}<br><span>${esc(why[o])}</span></li>`;
+  }).join("");
+  return `<div class="whywrong"><h4>Why the other answers are wrong</h4><ul>${rows}</ul></div>`;
+}
+
 /* ---------- session ---------- */
 function sessionView(){
   const s = session, it = s.items[s.i], q = pack._q[it.id];
@@ -1089,6 +1108,7 @@ function sessionView(){
     fb = `<div class="feedback ${ok ? "" : "bad"}" tabindex="-1" id="fb">
       <h3>${ok ? "Correct" : "Not quite. The answer is " + LETTERS[it.order.indexOf(q.answer)] + "."}</h3>
       <p>${esc(q.explanation || "")}</p>
+      ${whyWrongHtml(q, it.order, it.pick)}
       ${q.anchor ? `<p class="anchor"><span class="mono">Build it</span> ${esc(q.anchor)}</p>` : ""}
       ${whereHtml(q)}
       ${pack._lesson[q.subdomain] ? `<p class="small" style="margin-top:.6rem"><a href="#lesson/${esc(q.subdomain)}">Review lesson ${esc(q.subdomain)}</a></p>` : ""}
@@ -1224,7 +1244,7 @@ function resultsView(){
       <p><b>${esc(q.stem)}</b></p>
       ${!ok && it.pick != null ? `<p>Your answer: ${esc(q.options[it.pick])}</p>` : ""}
       <p>Correct answer: ${esc(q.options[q.answer])}</p>
-      <p class="small">${esc(q.explanation || "")} ${pack._lesson[q.subdomain] ? `<a href="#lesson/${esc(q.subdomain)}">Lesson ${esc(q.subdomain)}</a>` : ""}</p>${whereHtml(q)}<p class="small" style="color:var(--dim)">Question id ${esc(q.id)} · <a href="${questionReportHref(q)}">Report a problem</a></p></div>`};
+      <p class="small">${esc(q.explanation || "")} ${pack._lesson[q.subdomain] ? `<a href="#lesson/${esc(q.subdomain)}">Lesson ${esc(q.subdomain)}</a>` : ""}</p>${whyWrongHtml(q, null, it.pick)}${whereHtml(q)}<p class="small" style="color:var(--dim)">Question id ${esc(q.id)} · <a href="${questionReportHref(q)}">Report a problem</a></p></div>`};
   });
   const missed = review.filter(r => !r.ok);
   const isDaily = s.kind === "daily";
