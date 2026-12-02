@@ -589,7 +589,7 @@
     "Prohibited practice"
    ],
    "answer": 1,
-   "explanation": "Annex III lists AI systems intended for recruitment or selection, such as filtering applications and evaluating candidates, as high-risk. They carry obligations for risk management, data governance, documentation, human oversight and conformity assessment. Tools that only perform narrow procedural tasks, such as scheduling interviews, can fall outside under Article 6(3), which is why the question says “generally.”",
+   "explanation": "Annex III lists AI systems intended for recruitment or selection, such as filtering applications and evaluating candidates, as high-risk. They carry obligations for risk management, data governance, documentation, human oversight and conformity assessment. Tools that only perform narrow procedural tasks, such as scheduling interviews, can fall outside under Article 6(3), which is why the question says “generally.” Under the 2026 amendments, these duties apply to Annex III systems from December 2, 2027 (Article 113).",
    "references": [
     {
      "id": "wendt-2025",
@@ -607,10 +607,14 @@
     {
      "title": "EU AI Act Service Desk: employment and high-risk classification",
      "url": "https://ai-act-service-desk.ec.europa.eu/en/employment-0"
+    },
+    {
+     "title": "EU AI Act consolidated text, as amended by Regulation (EU) 2026/1744 (EUR-Lex)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
     }
    ],
    "review": {
-    "date": "2026-11-16",
+    "date": "2026-12-02",
     "status": "fact-checked"
    },
    "whyWrong": [
@@ -2436,7 +2440,7 @@
     "Data minimization for the image sets used to train generators"
    ],
    "answer": 0,
-   "explanation": "Labeling AI-generated content is a transparency measure. Under Article 50 of the EU AI Act, deployers must disclose deepfake images, audio and video, and providers of generative systems must mark synthetic outputs in a machine-readable way.",
+   "explanation": "Labeling AI-generated content is a transparency measure. Under Article 50 of the EU AI Act, deployers must disclose deepfake images, audio and video, and providers of generative systems must mark synthetic outputs in a machine-readable way. These duties apply from August 2, 2026; generators already on the market had until December 2, 2026 to add the marking (Articles 113 and 111(4)).",
    "references": [
     {
      "id": "wendt-2025",
@@ -2449,10 +2453,14 @@
     {
      "title": "EU AI Act Article 50",
      "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50"
+    },
+    {
+     "title": "EU AI Act consolidated text, as amended by Regulation (EU) 2026/1744 (EUR-Lex)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
     }
    ],
    "review": {
-    "date": "2026-11-16",
+    "date": "2026-12-02",
     "status": "fact-checked"
    },
    "whyWrong": [
@@ -4685,7 +4693,7 @@
     "Limited risk, subject only to transparency obligations"
    ],
    "answer": 1,
-   "explanation": "Article 5(1)(h) prohibits this use unless it is strictly necessary for one of three objectives: searching for specific victims or missing persons, preventing a specific and imminent threat to life or a terrorist attack, or locating suspects of serious crimes. Under Article 5(3) each use needs prior authorization from a judicial authority or an independent administrative authority; in urgent cases it can start sooner, with the request made within 24 hours.",
+   "explanation": "Article 5(1)(h) prohibits this use unless it is strictly necessary for one of three objectives: searching for specific victims or missing persons, preventing a specific and imminent threat to life or a terrorist attack, or locating suspects of serious crimes. Under Article 5(3) each use needs prior authorization from a judicial authority or an independent administrative authority whose decision is binding; in urgent cases it can start sooner, with the request made within 24 hours.",
    "references": [
     {
      "id": "wendt-2025",
@@ -4701,10 +4709,14 @@
     {
      "title": "EU AI Act Article 5 (euaiact.com)",
      "url": "https://www.euaiact.com/article/5"
+    },
+    {
+     "title": "EU AI Act consolidated text, as amended by Regulation (EU) 2026/1744 (EUR-Lex)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
     }
    ],
    "review": {
-    "date": "2026-11-18",
+    "date": "2026-12-02",
     "status": "fact-checked"
    },
    "whyWrong": [
@@ -6235,7 +6247,7 @@
     "High-risk, listed in Annex III"
    ],
    "answer": 3,
-   "explanation": "Annex III lists AI systems used for risk assessment and pricing of natural persons in life and health insurance as high-risk, because they affect access to essential services. That brings obligations such as risk management, data governance and human oversight.",
+   "explanation": "Annex III lists AI systems used for risk assessment and pricing of natural persons in life and health insurance as high-risk, because they affect access to essential services. That brings obligations such as risk management, data governance and human oversight. Under the 2026 amendments, these duties apply to Annex III systems from December 2, 2027 (Article 113).",
    "references": [
     {
      "id": "wendt-2025",
@@ -6245,7 +6257,7 @@
     }
    ],
    "review": {
-    "date": "2026-11-18",
+    "date": "2026-12-02",
     "status": "fact-checked"
    },
    "whyWrong": [
@@ -6253,6 +6265,12 @@
     "Article 5 bans practices such as social scoring. Insurance pricing is regulated, not banned.",
     "Decisions about access to essential insurance aren't minimal risk.",
     null
+   ],
+   "sources": [
+    {
+     "title": "EU AI Act consolidated text, as amended by Regulation (EU) 2026/1744 (EUR-Lex)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
+    }
    ]
   },
   {
@@ -6345,7 +6363,7 @@
     }
    ],
    "review": {
-    "date": "2026-11-18",
+    "date": "2026-12-02",
     "status": "fact-checked"
    },
    "whyWrong": [
@@ -6353,6 +6371,12 @@
     "Importers bring in systems from outside the EU unchanged. This company built a new product.",
     null,
     "Selling the system under its own brand makes the company a provider, not just a deployer."
+   ],
+   "sources": [
+    {
+     "title": "EU AI Act consolidated text, as amended by Regulation (EU) 2026/1744 (EUR-Lex)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
+    }
    ]
   },
   {
@@ -6538,7 +6562,7 @@
     }
    ],
    "review": {
-    "date": "2026-11-18",
+    "date": "2026-12-02",
     "status": "fact-checked"
    },
    "whyWrong": [
@@ -6546,6 +6570,12 @@
     "Fines scale with turnover. There's no fixed €1 million amount.",
     "€10 million or 2% matches the GDPR's lower tier, not the AI Act's top tier.",
     "€20 million or 4% is the GDPR's upper tier. Prohibited AI practices carry the higher €35 million or 7%."
+   ],
+   "sources": [
+    {
+     "title": "EU AI Act consolidated text, as amended by Regulation (EU) 2026/1744 (EUR-Lex)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
+    }
    ]
   },
   {
@@ -7967,7 +7997,7 @@
     }
    ],
    "review": {
-    "date": "2026-11-18",
+    "date": "2026-12-02",
     "status": "fact-checked"
    },
    "whyWrong": [
@@ -7975,6 +8005,12 @@
     "Accuracy doesn't remove the transparency duty.",
     null,
     "Users must be told up front, not only if they think to ask."
+   ],
+   "sources": [
+    {
+     "title": "EU AI Act consolidated text, as amended by Regulation (EU) 2026/1744 (EUR-Lex)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
+    }
    ]
   },
   {
@@ -8016,7 +8052,7 @@
    "subdomain": "2.7",
    "type": "recall",
    "difficulty": 2,
-   "stem": "Which EU AI Act obligation requires providers and deployers to ensure their staff have sufficient understanding of AI?",
+   "stem": "Which EU AI Act obligation requires providers and deployers to take measures to support their staff's understanding of AI?",
    "options": [
     "Post-market monitoring",
     "AI literacy",
@@ -8024,7 +8060,7 @@
     "Conformity assessment"
    ],
    "answer": 1,
-   "explanation": "Article 4 requires providers and deployers to take measures to ensure a sufficient level of AI literacy among staff who deal with AI systems, taking their roles and context into account.",
+   "explanation": "Article 4 covers AI literacy. Since the Digital Omnibus amendments (Regulation (EU) 2026/1744, in force July 27, 2026), it says providers and deployers shall take measures to support the development of AI literacy of their staff and others operating AI systems on their behalf, considering their knowledge, experience, education, training and the context of use. It doesn't require guaranteeing a specific level for any individual. Older study materials quote the earlier wording, \"ensure a sufficient level of AI literacy.\"",
    "references": [
     {
      "id": "wendt-2025",
@@ -8034,7 +8070,7 @@
     }
    ],
    "review": {
-    "date": "2026-11-18",
+    "date": "2026-12-02",
     "status": "fact-checked"
    },
    "whyWrong": [
@@ -8042,6 +8078,12 @@
     null,
     "A fundamental rights impact assessment evaluates a system's effects on people, not staff understanding.",
     "Conformity assessment checks a high-risk system against requirements, not staff knowledge."
+   ],
+   "sources": [
+    {
+     "title": "EU AI Act consolidated text, as amended by Regulation (EU) 2026/1744 (EUR-Lex)",
+     "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
+    }
    ]
   },
   {
@@ -17488,7 +17530,7 @@
     },
     {
      "title": "The EU AI Act, as amended in 2026",
-     "body": "The EU AI Act sorts AI by risk. Some practices are banned outright, such as social scoring, untargeted scraping of facial images to build face recognition databases, and emotion recognition at work or in schools except for medical or safety reasons (EU AI Act, Art. 5(1)(c), (e), (f)).\n\nThe Digital Omnibus on AI, Regulation (EU) 2026/1744, amended the Act and entered into force on July 27, 2026 (Omnibus record). It added two bans: AI that creates realistic intimate images of an identifiable person without consent, and AI that creates child sexual abuse material (EU AI Act, Art. 5(1)(ba), (bb)). These bans apply from December 2, 2026 (EU AI Act, Art. 113).\n\nHigh-risk systems include those used in the areas listed in Annex III, such as education, employment and creditworthiness checks (EU AI Act, Annex III, points 3, 4 and 5(b)). The Omnibus moved the start of these duties: Annex III systems from December 2, 2027, and AI built into products covered by Annex I from August 2, 2028 (EU AI Act, Art. 113). Study materials written before mid-2026 may still show August 2, 2026 for these.\n\nSome systems carry transparency duties instead. People must be told when they're interacting with an AI system unless it's obvious, and deepfakes must be disclosed (EU AI Act, Art. 50(1), (4)). Duties for general-purpose AI models have applied since August 2, 2025 (EU AI Act, Art. 113).\n\nFines reach up to €35 million or 7% of worldwide annual turnover for banned practices, and up to €15 million or 3% for most other breaches (EU AI Act, Art. 99)."
+     "body": "The EU AI Act sorts AI by risk. Some practices are banned outright, such as social scoring, untargeted scraping of facial images to build face recognition databases, and emotion recognition at work or in schools except for medical or safety reasons (EU AI Act, Art. 5(1)(c), (e), (f)).\n\nThe Digital Omnibus on AI, Regulation (EU) 2026/1744, amended the Act and entered into force on July 27, 2026 (Omnibus record). It added two bans: AI that creates realistic intimate images of an identifiable person without their explicit consent, and AI that creates child sexual abuse material (EU AI Act, Art. 5(1)(ba), (bb)). These bans apply from December 2, 2026 (EU AI Act, Art. 113).\n\nHigh-risk systems include those used in the areas listed in Annex III, such as education, employment and creditworthiness checks (EU AI Act, Annex III, points 3, 4 and 5(b)). The Omnibus moved the start of these duties: Annex III systems from December 2, 2027, and AI built into products covered by Annex I from August 2, 2028 (EU AI Act, Art. 113). Study materials written before mid-2026 may still show August 2, 2026 for these.\n\nSome systems carry transparency duties instead. People must be told when they're interacting with an AI system unless it's obvious, and deepfakes must be disclosed (EU AI Act, Art. 50(1), (4)). Duties for general-purpose AI models have applied since August 2, 2025 (EU AI Act, Art. 113).\n\nFines reach up to €35 million or 7% of worldwide annual turnover for banned practices, and up to €15 million or 3% for most other breaches (EU AI Act, Art. 99)."
     },
     {
      "title": "NIST AI RMF and ISO/IEC 42001",
@@ -18096,7 +18138,7 @@
     },
     {
      "title": "Synthetic content",
-     "body": "Providers of systems that generate synthetic audio, images, video or text must mark the output in a machine-readable way so it can be detected as AI-generated. Deployers who publish deepfakes must disclose that the content is artificial (EU AI Act, Art. 50(2), (4))."
+     "body": "Providers of systems that generate synthetic audio, images, video or text must mark the output in a machine-readable way so it can be detected as AI-generated. Deployers who publish deepfakes must disclose that the content is artificial (EU AI Act, Art. 50(2), (4)).\n\nThese duties apply from August 2, 2026 (EU AI Act, Art. 113). Generators already on the market before that date have until December 2, 2026 to add machine-readable marking (EU AI Act, Art. 111(4))."
     }
    ],
    "examples": [
