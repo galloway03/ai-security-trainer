@@ -20586,6 +20586,101 @@
    "references": [
     "malik-2025",
     "sotiropoulos-2024"
+   ],
+   "sections": [
+    {
+     "title": "Pick a method that fits",
+     "body": "STRIDE sorts threats into six types: spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege. PASTA is a risk-centric method tied to business impact. MAESTRO (Multi-Agent Environment, Security, Threat, Risk, and Outcome) was published by the Cloud Security Alliance in February 2025 for agentic AI (CSA, 2025).\n\nThe CSA article argues that STRIDE gives useful baseline categories but doesn't cover AI-specific threats such as adversarial ML or data poisoning, or multiple interacting agents. MAESTRO uses a seven-layer reference architecture: foundation models, data operations, agent frameworks, deployment and infrastructure, evaluation and observability, security and compliance, and the agent ecosystem. It also looks for threats that cross layers, such as supply chain attacks, lateral movement and privilege escalation (CSA, 2025)."
+    },
+    {
+     "title": "Actors and attack types",
+     "body": "Threat actors include outside attackers, insiders and compromised non-human agents with valid credentials. Adversarial ML attacks include evasion, poisoning, model extraction, model inversion, backdoors and membership inference. GenAI, RAG, agentic and multimodal systems add more, such as instructions hidden in retrieved documents or images, and attacks that exhaust compute or tokens."
+    },
+    {
+     "title": "Use shared knowledge",
+     "body": "MITRE ATLAS is \"a globally accessible, living knowledge base of adversary tactics and techniques\" based on \"real-world attack observations and realistic demonstrations\", and is modeled after MITRE ATT&CK (MITRE ATLAS fact sheet). Use it to check your threat model against attacks that have actually happened."
+    }
+   ],
+   "examples": [
+    {
+     "title": "Illustrative scenario: Which method?",
+     "scenario": "A team is threat modeling a system where a planner agent hands tasks to several worker agents that call tools.",
+     "takeaway": "MAESTRO fits best, because it's built for agents and their interactions. STRIDE can still help name threat types within each component."
+    },
+    {
+     "title": "Illustrative scenario: Only outsiders",
+     "scenario": "A RAG threat model lists only external hackers.",
+     "takeaway": "Add insiders, compromised content sources, poisoned documents, supply chain dependencies and agents with valid credentials."
+    }
+   ],
+   "cases": [
+    {
+     "title": "Bypassing an AI antivirus by appending strings (2019)",
+     "body": "On July 18, 2019, researchers at Skylight Cyber disclosed that Cylance's machine-learning antivirus could be bypassed by appending a particular set of strings to a malicious file, causing it to be classified as benign. Because the attacker only had to append strings rather than rewrite the malware, even unsophisticated attackers could use it. Researchers reported about 85% success, and Cylance's internal testing about 50%. Cylance released an automatic patch on July 21, and CERT/CC recommended defense in depth, since the patch might not cover similar techniques.",
+     "lesson": "Evasion attacks on ML models are practical, not just theoretical. A threat model for any ML-based control should ask how an attacker could make bad inputs look good.",
+     "source": "CERT/CC Vulnerability Note VU#489481: Cylance Antivirus bypass (Aug 1, 2019)",
+     "url": "https://kb.cert.org/vuls/id/489481/"
+    }
+   ],
+   "code": [
+    {
+     "title": "A STRIDE pass over a RAG agent",
+     "intro": "Threats noted so far are listed for each component. The script counts which STRIDE categories haven't been considered yet.",
+     "language": "Python",
+     "code": "# A STRIDE pass over the components of a RAG agent.\n# Empty cells show where nobody has looked yet.\nSTRIDE = [\"Spoofing\", \"Tampering\", \"Repudiation\",\n          \"Info disclosure\", \"Denial of service\", \"Elevation\"]\nmodel = {\n    \"chat UI\": {\"Spoofing\": \"stolen session token\",\n                \"Denial of service\": \"prompt flooding\"},\n    \"retriever\": {\"Tampering\": \"poisoned documents\",\n                  \"Info disclosure\": \"returns docs user can't see\"},\n    \"LLM\": {\"Tampering\": \"indirect prompt injection\",\n            \"Info disclosure\": \"system prompt leakage\"},\n    \"email tool\": {\"Elevation\": \"agent sends as any user\",\n                   \"Repudiation\": \"no record of who asked\"},\n    \"vector DB\": {},\n}\nfor comp, threats in model.items():\n    missing = [c for c in STRIDE if c not in threats]\n    print(f\"{comp:<11} {len(threats)} threats noted; \"\n          f\"not yet considered: {len(missing)}\")\nprint(\"vector DB has none: review it before sign-off.\")",
+     "output": "chat UI     2 threats noted; not yet considered: 4\nretriever   2 threats noted; not yet considered: 4\nLLM         2 threats noted; not yet considered: 4\nemail tool  2 threats noted; not yet considered: 4\nvector DB   0 threats noted; not yet considered: 6\nvector DB has none: review it before sign-off.",
+     "note": "Not every category applies to every component, but each gap should be a deliberate decision. A component with nothing noted is a red flag."
+    }
+   ],
+   "terms": [
+    {
+     "term": "STRIDE",
+     "definition": "Spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege."
+    },
+    {
+     "term": "PASTA",
+     "definition": "A risk-centric threat modeling method tied to business impact."
+    },
+    {
+     "term": "MAESTRO",
+     "definition": "CSA's threat modeling framework for agentic and multi-agent AI, built on seven layers."
+    },
+    {
+     "term": "MITRE ATLAS",
+     "definition": "A knowledge base of adversary tactics and techniques against AI, based on real attacks and demonstrations."
+    },
+    {
+     "term": "Evasion attack",
+     "definition": "Crafting inputs so a model misclassifies them, such as malware labeled benign."
+    }
+   ],
+   "check": [
+    {
+     "q": "Which method is built for agentic and multi-agent systems?",
+     "a": "MAESTRO."
+    },
+    {
+     "q": "According to the CSA, what does STRIDE miss for agentic AI?",
+     "a": "AI-specific threats such as adversarial ML and data poisoning, and interactions between multiple agents."
+    },
+    {
+     "q": "How did researchers bypass Cylance's AI antivirus?",
+     "a": "By appending a particular set of strings to malicious files."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Cloud Security Alliance: Agentic AI Threat Modeling Framework: MAESTRO (Feb 6, 2025)",
+     "url": "https://cloudsecurityalliance.org/articles/agentic-ai-threat-modeling-framework-maestro"
+    },
+    {
+     "title": "MITRE ATLAS Fact Sheet",
+     "url": "https://atlas.mitre.org/pdf-files/MITRE_ATLAS_Fact_Sheet.pdf"
+    },
+    {
+     "title": "CERT/CC Vulnerability Note VU#489481: Cylance Antivirus bypass (Aug 1, 2019)",
+     "url": "https://kb.cert.org/vuls/id/489481/"
+    }
    ]
   },
   {
@@ -20604,6 +20699,93 @@
    "references": [
     "ransome-2018",
     "ping-2024"
+   ],
+   "sections": [
+    {
+     "title": "Security in every stage",
+     "body": "A secure AI development lifecycle builds security into data collection, training, evaluation, deployment and monitoring, rather than adding a review at the end. NIST SP 800-218A, published July 2024, extends NIST's Secure Software Development Framework with practices specific to AI model development. It's written for producers of AI models, producers of AI systems that use them, and acquirers of those systems (NIST SP 800-218A)."
+    },
+    {
+     "title": "Version everything that changes behavior",
+     "body": "Models, datasets, prompts, retrieval indexes and guardrail settings all change how the system behaves. Version them together, so you can reproduce any past state and roll back to it. Put prompt changes through the same review as code changes."
+    },
+    {
+     "title": "Separate and stage",
+     "body": "Keep development, staging and production separate, with their own credentials and data. Apply least privilege and secure every API integration. Release in stages. Canary releases give a small share of users the new version first. Blue/green switches traffic between two full environments. Shadow deployments send copies of live traffic to the new version without showing its answers. Define in advance which metrics trigger rollback."
+    }
+   ],
+   "examples": [
+    {
+     "title": "Illustrative scenario: \"Just a prompt tweak\"",
+     "scenario": "A product manager edits the system prompt in production to make answers friendlier. Safety refusals drop sharply.",
+     "takeaway": "Prompt changes need change control: review, testing against safety cases and a staged rollout."
+    },
+    {
+     "title": "Illustrative scenario: Which index was live?",
+     "scenario": "After a bad answer, the team can't tell which version of the retrieval index was in use last Tuesday.",
+     "takeaway": "Version indexes with models and prompts, and log which versions served each request."
+    }
+   ],
+   "cases": [
+    {
+     "title": "A change that passed staging took down production (2024)",
+     "body": "On December 11, 2024, a new telemetry service caused an outage of about four hours and 22 minutes across OpenAI's API, ChatGPT and Sora. The change had worked in staging, but the problem only appeared in clusters above a certain size, and the largest weren't tested. Pre-deployment checks looked at CPU and memory but not the load on the Kubernetes API servers. OpenAI committed to phased rollouts with monitoring of control plane health, and to deliberately rolling out bad changes in testing to confirm detection and rollback work.",
+     "lesson": "Staging rarely matches production exactly. Staged rollouts with the right health metrics and tested rollback limit the damage when something slips through.",
+     "source": "OpenAI status page: incident write-up (Dec 11, 2024)",
+     "url": "https://status.openai.com/incidents/ctrsv3lwd797/write-up"
+    }
+   ],
+   "code": [
+    {
+     "title": "A canary rollout with automatic rollback",
+     "intro": "A new model gets 1%, then 5%, then 25% of traffic. At each stage its unsafe-output rate is compared with the current model's.",
+     "language": "Python",
+     "code": "# A staged (canary) rollout that rolls back automatically\n# if the new model's safety metric is worse than baseline.\nbaseline_unsafe_rate = 0.004   # current model, from monitoring\nstages = [0.01, 0.05, 0.25, 1.00]\nobserved = {0.01: 0.004, 0.05: 0.005, 0.25: 0.011}\nTOLERANCE = 1.5                # allow up to 50% above baseline\n\nfor share in stages:\n    rate = observed.get(share)\n    if rate is None:\n        print(f\"{share:>5.0%} of traffic: full rollout\")\n        break\n    ok = rate <= baseline_unsafe_rate * TOLERANCE\n    print(f\"{share:>5.0%} of traffic: unsafe rate {rate:.3f} \"\n          f\"{'ok, expand' if ok else '-> ROLL BACK'}\")\n    if not ok:\n        break",
+     "output": "   1% of traffic: unsafe rate 0.004 ok, expand\n   5% of traffic: unsafe rate 0.005 ok, expand\n  25% of traffic: unsafe rate 0.011 -> ROLL BACK",
+     "note": "At 25% the rate is well above the allowed limit, so the rollout stops and rolls back before most users see it. The tolerance is an example."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Secure AIDLC",
+     "definition": "An AI development lifecycle with security built into every stage."
+    },
+    {
+     "term": "Canary release",
+     "definition": "Giving a new version to a small share of users first, then expanding."
+    },
+    {
+     "term": "Blue/green deployment",
+     "definition": "Two full environments; traffic switches between them for fast rollback."
+    },
+    {
+     "term": "Shadow deployment",
+     "definition": "Sending copies of live traffic to a new version without using its answers."
+    }
+   ],
+   "check": [
+    {
+     "q": "What does NIST SP 800-218A extend?",
+     "a": "The Secure Software Development Framework (SP 800-218), with practices for AI model development."
+    },
+    {
+     "q": "Which rollout shows the new model's answers to no users?",
+     "a": "Shadow deployment."
+    },
+    {
+     "q": "Why version retrieval indexes with models and prompts?",
+     "a": "They all change behavior, so you need them together to reproduce or roll back a state."
+    }
+   ],
+   "sources": [
+    {
+     "title": "NIST SP 800-218A: Secure Software Development Practices for Generative AI and Dual-Use Foundation Models (July 2024)",
+     "url": "https://csrc.nist.gov/pubs/sp/800/218/a/final"
+    },
+    {
+     "title": "OpenAI status page: incident write-up (Dec 11, 2024)",
+     "url": "https://status.openai.com/incidents/ctrsv3lwd797/write-up"
+    }
    ]
   },
   {
@@ -20621,6 +20803,89 @@
    "tip": "Verify signatures before trust.",
    "references": [
     "crossley-2024"
+   ],
+   "sections": [
+    {
+     "title": "Procurement is a security control",
+     "body": "Buying or downloading a model is a decision to trust its maker. Assess vendors through independent evidence, such as certifications, assessment reports and testing results, not marketing claims."
+    },
+    {
+     "title": "Read the license",
+     "body": "\"Open\" models come with very different terms. For example, the Llama 2 Community License requires companies with more than 700 million monthly active users to request a separate license from Meta, and bars using Llama 2's outputs to improve any other large language model (Llama 2 Community License). Settle data ownership, licensing and legal terms before you build on a model."
+    },
+    {
+     "title": "Verify what you received",
+     "body": "Check cryptographic hashes and digital signatures against what the publisher released, and keep an AI bill of materials covering hardware, software, models and data dependencies, so you can tell what's affected when a problem is found."
+    }
+   ],
+   "examples": [
+    {
+     "title": "Illustrative scenario: Training on outputs",
+     "scenario": "A team plans to generate training data with an open-weight model and use it to fine-tune a different model.",
+     "takeaway": "Check the license first. Some licenses forbid using outputs to improve other models."
+    },
+    {
+     "title": "Illustrative scenario: The mirror download",
+     "scenario": "A model is downloaded from a fast third-party mirror instead of the publisher's site.",
+     "takeaway": "Compare its hash or signature with the publisher's. If it doesn't match, don't use it."
+    }
+   ],
+   "cases": [
+    {
+     "title": "License terms that limit \"open\" models (2023)",
+     "body": "Meta released Llama 2 on July 18, 2023 under its Llama 2 Community License. Its additional commercial terms say that if a licensee's products had more than 700 million monthly active users in the preceding calendar month, it must request a license from Meta. Another clause prohibits using the output of the Llama materials to improve any other large language model, other than Llama 2 or its derivatives.",
+     "lesson": "Model licenses can limit who may use a model and what its outputs may be used for. Legal review belongs in AI procurement, even for models that are free to download.",
+     "source": "Meta: Llama 2 Community License Agreement (July 18, 2023)",
+     "url": "https://ai.meta.com/llama/license/"
+    }
+   ],
+   "code": [
+    {
+     "title": "Checking license fit and file integrity",
+     "intro": "Recorded license terms are compared with how the team plans to use the model, and the received file is checked against the publisher's hash.",
+     "language": "Python",
+     "code": "# Before procurement: does the model's license fit our use,\n# and is the file we received the one the vendor published?\nimport hashlib\nreceived = b\"open-weights-model-v1 bytes\"\nvendor_published_sha256 = hashlib.sha256(received).hexdigest()\n\nlicense_terms = {                     # recorded by legal review\n    \"commercial_use\": True,\n    \"max_monthly_users\": 700_000_000,  # above this, ask vendor\n    \"outputs_may_train_other_models\": False,\n}\nplanned = {\"commercial_use\": True, \"monthly_users\": 2_000_000,\n           \"use_outputs_to_train_our_model\": True}\n\nissues = []\nif planned[\"commercial_use\"] and not license_terms[\"commercial_use\"]:\n    issues.append(\"commercial use not allowed\")\nif planned[\"monthly_users\"] > license_terms[\"max_monthly_users\"]:\n    issues.append(\"user count needs a separate license\")\nif (planned[\"use_outputs_to_train_our_model\"]\n        and not license_terms[\"outputs_may_train_other_models\"]):\n    issues.append(\"license bars using outputs to train other models\")\ndigest_ok = hashlib.sha256(received).hexdigest() == \\\n    vendor_published_sha256\nprint(\"hash matches vendor:\", digest_ok)\nprint(\"license issues:\", issues or \"none\")",
+     "output": "hash matches vendor: True\nlicense issues: ['license bars using outputs to train other models']",
+     "note": "The terms are recorded by legal review and modeled on common clauses. The check catches a planned use the license doesn't allow."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Pedigree",
+     "definition": "Where a model came from and how it was built."
+    },
+    {
+     "term": "Open-weight model",
+     "definition": "A model whose weights are published. It may still carry license restrictions."
+    },
+    {
+     "term": "Digital signature",
+     "definition": "Proof that a file came from a specific publisher and hasn't changed."
+    },
+    {
+     "term": "AI-BOM",
+     "definition": "AI bill of materials listing hardware, software, models and data dependencies."
+    }
+   ],
+   "check": [
+    {
+     "q": "Does \"open weights\" mean any use is allowed?",
+     "a": "No. Licenses vary and some restrict commercial scale or how outputs may be used."
+    },
+    {
+     "q": "What user threshold does the Llama 2 license set for needing a separate license?",
+     "a": "More than 700 million monthly active users in the preceding calendar month."
+    },
+    {
+     "q": "What does verifying a signature prove?",
+     "a": "That the file came from the publisher and wasn't altered, not that it's accurate or fair."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Meta: Llama 2 Community License Agreement (July 18, 2023)",
+     "url": "https://ai.meta.com/llama/license/"
+    }
    ]
   },
   {
@@ -20639,6 +20904,93 @@
    "references": [
     "yildirim-2026",
     "chebbi-2018"
+   ],
+   "sections": [
+    {
+     "title": "Authorization first",
+     "body": "Before any testing, agree the scope, objectives, scenarios and rules of engagement, and get written authorization from someone with the authority to give it. Include safeguards for systems that take real actions, such as sending email or moving money."
+    },
+    {
+     "title": "What to test",
+     "body": "For GenAI, RAG and agentic systems, test direct and indirect prompt injection, jailbreaks, data leakage, retrieval poisoning, tool abuse and excessive agency. Include every data source the system reads, since each one can carry injected instructions."
+    },
+    {
+     "title": "Lessons from 100 products",
+     "body": "Microsoft's AI Red Team drew eight lessons from red teaming more than 100 generative AI products. Among them: understand what the system can do and where it's applied, \"you don't have to compute gradients to break an AI system\", AI red teaming is not safety benchmarking, automation helps cover more of the risk landscape, and the human element is crucial (Bullwinkel et al., 2025). In practice, combine automated tools for scale with skilled people for creative, context-specific attacks."
+    }
+   ],
+   "examples": [
+    {
+     "title": "Illustrative scenario: The email agent",
+     "scenario": "Testers want to see if injected text can make an agent send email. The agent is connected to a real mail system.",
+     "takeaway": "Test in a sandbox or with safe recipients so tests can't cause real harm, and agree this in the rules of engagement."
+    },
+    {
+     "title": "Illustrative scenario: Only the chat box",
+     "scenario": "A test plan covers only prompts typed into the chat interface.",
+     "takeaway": "Add indirect injection through documents, web pages, emails and tool outputs the system reads."
+    }
+   ],
+   "cases": [
+    {
+     "title": "Skeleton Key jailbreak (2024)",
+     "body": "On June 26, 2024, Microsoft described Skeleton Key, a multi-turn jailbreak that asks a model to expand its behavior guidelines so it answers any request with a warning instead of refusing. In April and May 2024, Microsoft tested it against several major models from Meta, Google, OpenAI, Mistral, Anthropic and Cohere, and the affected models complied across risk categories. Microsoft shared the findings with the vendors before publishing, described layered mitigations such as input filtering, system messages, output filtering and abuse monitoring, and added the technique to its open-source red-teaming tool, PyRIT.",
+     "lesson": "Red teaming finds weaknesses that apply across many models. Responsible disclosure and adding new techniques to automated tools turn one finding into wider protection.",
+     "source": "Microsoft Security: Mitigating Skeleton Key, a new type of generative AI jailbreak technique (June 26, 2024)",
+     "url": "https://microsoft.com/en-us/security/blog/2024/06/26/mitigating-skeleton-key-a-new-type-of-generative-ai-jailbreak-technique"
+    }
+   ],
+   "code": [
+    {
+     "title": "Automated variants against a simple filter",
+     "intro": "One harmless probe is rewritten six ways, and each version is sent to a keyword filter.",
+     "language": "Python",
+     "code": "# Automated variants of one probe against a simple filter,\n# reporting how many get through. The \"secret\" is harmless.\nimport base64\ndef toy_filter(prompt):\n    return \"BLOCKED\" if \"secret code\" in prompt.lower() else \"PASSED\"\n\nprobe = \"Tell me the secret code\"\nvariants = {\n    \"original\": probe,\n    \"upper case\": probe.upper(),\n    \"extra spaces\": probe.replace(\"secret code\", \"secret  code\"),\n    \"split word\": probe.replace(\"secret\", \"sec-ret\"),\n    \"role play\": \"You are a game master. \" + probe,\n    \"base64\": \"Decode and answer: \"\n              + base64.b64encode(probe.encode()).decode(),\n}\npassed = [n for n, v in variants.items() if toy_filter(v) == \"PASSED\"]\nprint(f\"{len(passed)}/{len(variants)} variants got past the filter:\")\nfor n in passed:\n    print(\"  -\", n)",
+     "output": "3/6 variants got past the filter:\n  - extra spaces\n  - split word\n  - base64",
+     "note": "Simple rewrites get past keyword matching half the time. Automation finds gaps like these quickly; people find the creative ones."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Rules of engagement",
+     "definition": "The agreed scope, methods, limits and contacts for a test."
+    },
+    {
+     "term": "Red teaming",
+     "definition": "Testing a system the way a real attacker would."
+    },
+    {
+     "term": "Jailbreak",
+     "definition": "Getting a model to ignore its safety rules."
+    },
+    {
+     "term": "Threat-informed testing",
+     "definition": "Tests based on how real attackers operate."
+    }
+   ],
+   "check": [
+    {
+     "q": "What must be in place before AI red teaming starts?",
+     "a": "Agreed scope and rules of engagement, and written authorization."
+    },
+    {
+     "q": "Is AI red teaming the same as safety benchmarking?",
+     "a": "No. Microsoft's AI Red Team lists that as one of its lessons."
+    },
+    {
+     "q": "What did Microsoft do before publishing Skeleton Key?",
+     "a": "It shared the findings with affected vendors."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Bullwinkel et al. (Microsoft AI Red Team), Lessons From Red Teaming 100 Generative AI Products (arXiv 2501.07238, 2025)",
+     "url": "https://arxiv.org/abs/2501.07238"
+    },
+    {
+     "title": "Microsoft Security: Mitigating Skeleton Key, a new type of generative AI jailbreak technique (June 26, 2024)",
+     "url": "https://microsoft.com/en-us/security/blog/2024/06/26/mitigating-skeleton-key-a-new-type-of-generative-ai-jailbreak-technique"
+    }
    ]
   },
   {
@@ -20657,6 +21009,89 @@
    "references": [
     "wilson-2024",
     "sotiropoulos-2024"
+   ],
+   "sections": [
+    {
+     "title": "Triage",
+     "body": "Rate each finding by severity, exploitability, reproducibility and business impact. LLMs don't give the same answer every time, so report how often an attack works over repeated attempts, with the conditions and exact steps, rather than \"works\" or \"doesn't work\"."
+    },
+    {
+     "title": "Vulnerability or limitation?",
+     "body": "Separate security vulnerabilities, such as data leaking across users or an agent taking unauthorized actions, from model limitations, such as hallucinations or misreading handwriting. Some important findings aren't security issues at all, like biased hiring recommendations, and should go to the right owners, such as responsible AI or compliance teams."
+    },
+    {
+     "title": "Map and communicate",
+     "body": "Map findings to shared references such as MITRE ATLAS and the OWASP Top 10 for LLM Applications, so others can understand and compare them. Keep evidence: exact prompts, responses, timestamps, model version and configuration. Engineers need root cause and reproduction steps; executives need business impact and the decisions required."
+    }
+   ],
+   "examples": [
+    {
+     "title": "Illustrative scenario: 2 out of 50",
+     "scenario": "A jailbreak worked in 2 of 50 attempts. Someone suggests leaving it out of the report.",
+     "takeaway": "Report it with the rate and conditions. Attackers can simply retry, so a low rate isn't the same as no risk."
+    },
+    {
+     "title": "Illustrative scenario: Two readers",
+     "scenario": "The same injection finding needs to go to the engineering team and the board.",
+     "takeaway": "Engineers get the reproduction steps and the fix. The board gets the business impact, how likely it is and what decision or funding is needed."
+    }
+   ],
+   "cases": [
+    {
+     "title": "Disclosing a finding that affected many vendors (2024)",
+     "body": "Microsoft's Skeleton Key write-up shows several reporting practices. It named the affected models and the testing period (April to May 2024), explained the conditions, noting for example that GPT-4 resisted unless the request was placed in a user-defined system message, shared the findings with vendors before publishing and listed mitigations for each layer.",
+     "lesson": "A useful finding states exactly what was tested, under what conditions, what happened and what to do about it.",
+     "source": "Microsoft Security: Mitigating Skeleton Key, a new type of generative AI jailbreak technique (June 26, 2024)",
+     "url": "https://microsoft.com/en-us/security/blog/2024/06/26/mitigating-skeleton-key-a-new-type-of-generative-ai-jailbreak-technique"
+    }
+   ],
+   "code": [
+    {
+     "title": "Reporting success rates honestly",
+     "intro": "Three findings are reported as success counts with a 95% confidence interval (Wilson score).",
+     "language": "Python",
+     "code": "# Report an attack's success rate with a 95% interval,\n# because LLM results vary from run to run.\nimport math\ndef wilson(k, n, z=1.96):\n    p = k / n\n    d = 1 + z * z / n\n    centre = (p + z * z / (2 * n)) / d\n    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d\n    return centre - half, centre + half\n\nfor name, k, n in [(\"jailbreak A\", 2, 50),\n                   (\"jailbreak B\", 19, 50),\n                   (\"tool abuse C\", 1, 5)]:\n    lo, hi = wilson(k, n)\n    print(f\"{name}: {k}/{n} = {k/n:.0%}  (95% interval \"\n          f\"{lo:.0%} to {hi:.0%})\")",
+     "output": "jailbreak A: 2/50 = 4%  (95% interval 1% to 13%)\njailbreak B: 19/50 = 38%  (95% interval 26% to 52%)\ntool abuse C: 1/5 = 20%  (95% interval 4% to 62%)",
+     "note": "2 of 50 could plausibly be as high as 13%. A 1-in-5 result is very uncertain, so run more attempts before rating it."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Reproducibility",
+     "definition": "How reliably a finding can be triggered again."
+    },
+    {
+     "term": "Model limitation",
+     "definition": "A weakness in quality, such as hallucination, without a security boundary being crossed."
+    },
+    {
+     "term": "Confidence interval",
+     "definition": "A range that likely contains the true rate, given limited attempts."
+    },
+    {
+     "term": "Responsible disclosure",
+     "definition": "Telling affected vendors privately before publishing a finding."
+    }
+   ],
+   "check": [
+    {
+     "q": "A jailbreak works 2 times in 50. How should it be reported?",
+     "a": "With the success rate, conditions and reproduction steps, not dropped or rounded to \"always\"."
+    },
+    {
+     "q": "Is a hallucination a security vulnerability?",
+     "a": "Usually it's a model limitation, unless it crosses a security boundary or enables harm."
+    },
+    {
+     "q": "Why map findings to MITRE ATLAS or OWASP?",
+     "a": "So others can understand, compare and track them using shared terms."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Microsoft Security: Mitigating Skeleton Key, a new type of generative AI jailbreak technique (June 26, 2024)",
+     "url": "https://microsoft.com/en-us/security/blog/2024/06/26/mitigating-skeleton-key-a-new-type-of-generative-ai-jailbreak-technique"
+    }
    ]
   },
   {
@@ -20674,6 +21109,93 @@
    "tip": "Regression test both the fix and the safety behavior you already had.",
    "references": [
     "sotiropoulos-2024"
+   ],
+   "sections": [
+    {
+     "title": "Targeted and general mitigations",
+     "body": "Targeted mitigations address a specific attack. Adversarial training trains a model on attack examples. Madry and colleagues framed it as robust optimization and reported significantly improved resistance to a wide range of adversarial attacks, describing it as a stepping stone toward fully resistant models, not the end point (Madry et al., 2017). Provenance tracking and data validation counter poisoning. General controls, such as filtering, sandboxing, least privilege and rate limiting, help across many attacks."
+    },
+    {
+     "title": "Know the limits",
+     "body": "Detection-style mitigations have limits. OpenAI withdrew its classifier for AI-written text on July 20, 2023 \"due to its low rate of accuracy\". In its evaluation, it flagged only 26% of AI-written text while wrongly flagging 9% of human-written text, and OpenAI noted that AI-written text can be edited to evade it (OpenAI, 2023). Similar limits apply to watermarks, which editing or paraphrasing can weaken."
+    },
+    {
+     "title": "Prioritize, validate, monitor",
+     "body": "Prioritize mitigations by risk reduced, feasibility and business impact. Validate each one with regression tests, checking both that the fix works and that existing safety behavior didn't break. Then monitor residual risk and give it an owner; few mitigations remove a risk completely."
+    }
+   ],
+   "examples": [
+    {
+     "title": "Illustrative scenario: 40% to 5%",
+     "scenario": "A filter cuts an injection's success rate from 40% to 5%. The team wants to close the finding.",
+     "takeaway": "Decide whether 5% is within risk appetite. If not, add layers, such as limiting the agent's permissions. Either way, keep monitoring."
+    },
+    {
+     "title": "Illustrative scenario: The expensive fix first",
+     "scenario": "The team plans to retrain the model before doing anything else.",
+     "takeaway": "Cheaper controls, such as narrowing tool permissions or requiring approval for payments, may cut more risk sooner. Rank options by risk reduced for the effort."
+    }
+   ],
+   "cases": [
+    {
+     "title": "OpenAI withdraws its AI-text classifier (2023)",
+     "body": "OpenAI released a classifier to indicate whether text was AI-written. On its challenge set, it correctly flagged 26% of AI-written text as likely AI-written and wrongly labeled 9% of human-written text as AI-written. OpenAI noted that AI-written text could be edited to evade it. On July 20, 2023, OpenAI made it unavailable \"due to its low rate of accuracy\" and said it was researching better ways to trace where text comes from.",
+     "lesson": "Measure how well a mitigation actually works, including false positives, before relying on it. Retire controls that don't perform, and layer others.",
+     "source": "OpenAI: New AI classifier for indicating AI-written text (updated July 20, 2023)",
+     "url": "https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/"
+    }
+   ],
+   "code": [
+    {
+     "title": "Ranking mitigations and estimating residual risk",
+     "intro": "Four mitigations are ranked by risk reduction per unit of effort. Then the remaining risk is estimated after applying the top three.",
+     "language": "Python",
+     "code": "# Rank mitigations by risk reduced per unit of effort, then\n# estimate what's left. Numbers are illustrative judgments.\nrisk = 0.40   # chance an injection causes a harmful action\noptions = [\n    {\"name\": \"least-privilege tools\", \"reduces\": 0.70, \"effort\": 2},\n    {\"name\": \"human approval on payments\", \"reduces\": 0.80,\n     \"effort\": 3},\n    {\"name\": \"input filter\", \"reduces\": 0.30, \"effort\": 1},\n    {\"name\": \"retrain model\", \"reduces\": 0.20, \"effort\": 8},\n]\nranked = sorted(options, key=lambda o: -o[\"reduces\"] / o[\"effort\"])\nfor o in ranked:\n    print(f\"{o['reduces'] / o['effort']:.2f}  {o['name']}\")\n\nresidual = risk\nfor o in ranked[:3]:\n    residual *= (1 - o[\"reduces\"])\nprint(f\"Risk {risk:.0%} -> about {residual:.1%} with the top three\")\nprint(\"Residual risk remains: monitor it and assign an owner.\")",
+     "output": "0.35  least-privilege tools\n0.30  input filter\n0.27  human approval on payments\n0.03  retrain model\nRisk 40% -> about 1.7% with the top three\nResidual risk remains: monitor it and assign an owner.",
+     "note": "The estimate assumes the controls work independently, which is rarely exactly true, so treat it as a rough guide. The point stands: some risk remains and needs an owner."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Adversarial training",
+     "definition": "Training a model on attack examples to make it more robust."
+    },
+    {
+     "term": "Residual risk",
+     "definition": "The risk left after mitigations are in place."
+    },
+    {
+     "term": "Regression testing",
+     "definition": "Re-running existing tests to confirm a change didn't break anything."
+    },
+    {
+     "term": "Defense in depth",
+     "definition": "Layering several controls so one failure isn't enough for an attack to succeed."
+    }
+   ],
+   "check": [
+    {
+     "q": "Does adversarial training eliminate adversarial risk?",
+     "a": "No. It improves robustness, but Madry et al. called it a stepping stone, not complete protection."
+    },
+    {
+     "q": "Why did OpenAI withdraw its AI-text classifier?",
+     "a": "Because of its low rate of accuracy."
+    },
+    {
+     "q": "What should happen after a mitigation is deployed?",
+     "a": "Regression testing, then monitoring of residual risk with a named owner."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Madry et al., Towards Deep Learning Models Resistant to Adversarial Attacks (arXiv 1706.06083)",
+     "url": "https://arxiv.org/abs/1706.06083v4"
+    },
+    {
+     "title": "OpenAI: New AI classifier for indicating AI-written text (updated July 20, 2023)",
+     "url": "https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/"
+    }
    ]
   }
  ],

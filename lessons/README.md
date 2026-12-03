@@ -1,7 +1,7 @@
 # Lesson content sources
 
 `d1.py` holds the extra lesson content for Domain 1: explanations, worked examples, real-world cases, code, key terms and self-checks.
-`d2.py` to `d5.py` do the same for Domains 2 to 5. In `d2.py` and `d3.py`, each factual claim names its source in parentheses, and made-up examples are titled "Illustrative scenario".
+`d2.py` to `d6.py` do the same for Domains 2 to 6. In `d2.py` and `d3.py`, each factual claim names its source in parentheses, and made-up examples are titled "Illustrative scenario".
 Each snippet in `code/` is run when the content is applied, and its real output is stored with it.
 
 To apply after editing (needs numpy, scikit-learn, pandas and safetensors):
@@ -12,6 +12,7 @@ python3 lessons/apply.py d2
 python3 lessons/apply.py d3
 python3 lessons/apply.py d4
 python3 lessons/apply.py d5
+python3 lessons/apply.py d6
 python3 tools/check_pack.py packs/isc2-ai-security-pilot.json
 python3 build.py
 ```
