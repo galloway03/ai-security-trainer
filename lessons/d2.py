@@ -41,7 +41,7 @@ L["2.1"] = {
    "Governance answers four things: what AI do we have, who owns each use, how risky is it, and which rules apply. You can't answer the last three without the first, which is why an inventory of AI use cases is the usual starting point."},
   {"title": "The EU AI Act, as amended in 2026", "body":
    "The EU AI Act sorts AI by risk. Some practices are banned outright, such as social scoring, untargeted scraping of facial images to build face recognition databases, and emotion recognition at work or in schools except for medical or safety reasons (EU AI Act, Art. 5(1)(c), (e), (f)).\n\n"
-   "The Digital Omnibus on AI, Regulation (EU) 2026/1744, amended the Act and entered into force on July 27, 2026 (Omnibus record). It added two bans: AI that creates realistic intimate images of an identifiable person without consent, and AI that creates child sexual abuse material (EU AI Act, Art. 5(1)(ba), (bb)). These bans apply from December 2, 2026 (EU AI Act, Art. 113).\n\n"
+   "The Digital Omnibus on AI, Regulation (EU) 2026/1744, amended the Act and entered into force on July 27, 2026 (Omnibus record). It added two bans: AI that creates realistic intimate images of an identifiable person without their explicit consent, and AI that creates child sexual abuse material (EU AI Act, Art. 5(1)(ba), (bb)). These bans apply from December 2, 2026 (EU AI Act, Art. 113).\n\n"
    "High-risk systems include those used in the areas listed in Annex III, such as education, employment and creditworthiness checks (EU AI Act, Annex III, points 3, 4 and 5(b)). The Omnibus moved the start of these duties: Annex III systems from December 2, 2027, and AI built into products covered by Annex I from August 2, 2028 (EU AI Act, Art. 113). Study materials written before mid-2026 may still show August 2, 2026 for these.\n\n"
    "Some systems carry transparency duties instead. People must be told when they're interacting with an AI system unless it's obvious, and deepfakes must be disclosed (EU AI Act, Art. 50(1), (4)). Duties for general-purpose AI models have applied since August 2, 2025 (EU AI Act, Art. 113).\n\n"
    "Fines reach up to €35 million or 7% of worldwide annual turnover for banned practices, and up to €15 million or 3% for most other breaches (EU AI Act, Art. 99)."},
@@ -282,7 +282,7 @@ L["2.6"] = {
   {"title": "Shadow AI", "body":
    "Shadow AI is AI used without approval, such as staff pasting work into a personal chatbot account. Detect it with proxy and CASB logs and expense reports. Then respond with a clear policy and an approved alternative. A ban with no alternative tends to push use out of sight."},
   {"title": "Synthetic content", "body":
-   "Providers of systems that generate synthetic audio, images, video or text must mark the output in a machine-readable way so it can be detected as AI-generated. Deployers who publish deepfakes must disclose that the content is artificial (EU AI Act, Art. 50(2), (4))."},
+   "Providers of systems that generate synthetic audio, images, video or text must mark the output in a machine-readable way so it can be detected as AI-generated. Deployers who publish deepfakes must disclose that the content is artificial (EU AI Act, Art. 50(2), (4)).\n\nThese duties apply from August 2, 2026 (EU AI Act, Art. 113). Generators already on the market before that date have until December 2, 2026 to add machine-readable marking (EU AI Act, Art. 111(4))."},
  ],
  "examples": [
   {"title": "Illustrative scenario: The rubber stamp",
