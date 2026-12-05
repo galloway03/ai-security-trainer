@@ -16808,7 +16808,7 @@
     "Agents combine a model with tools, memory and a loop. Session persistence and long-term memory let a single injected instruction survive across turns."
    ],
    "traps": [
-    "Choosing fine-tuning to keep facts current. RAG is the answer for freshness; fine-tuning is for style, format or behavior."
+    "Choosing fine-tuning to keep facts current. RAG suits facts that change often; fine-tuning suits style, format or behavior."
    ],
    "tip": "Anything in the context window can steer the output, so treat retrieved text, tool results and memory as untrusted input.",
    "references": [
@@ -16931,7 +16931,7 @@
    "traps": [
     "Calling a hallucination a security vulnerability. It is a reliability limitation unless it crosses a security boundary."
    ],
-   "tip": "The higher the impact of a decision, the more the exam expects human review over automated execution.",
+   "tip": "The higher the impact of a decision, the more it needs human review before anything happens automatically.",
    "references": [
     "wilson-2024",
     "ping-2024"
@@ -17046,7 +17046,7 @@
     "Privacy techniques: masking, tokenization, k-anonymity, synthetic data and differential privacy each trade utility for protection differently."
    ],
    "traps": [
-    "Assuming pseudonymized or tokenized data is no longer personal data. If it can be re-linked, it still is."
+    "Assuming pseudonymized or tokenized data is no longer personal data. If it can be re-linked, it still is (GDPR, Recital 26)."
    ],
    "tip": "Provenance questions ask one thing: where did this data come from, and can you prove it?",
    "references": [
@@ -17165,6 +17165,10 @@
     {
      "title": "The Register: Samsung bans generative AI use by staff after data leak (May 2, 2023)",
      "url": "https://www.theregister.com/2023/05/02/samsung_generative_ai_ban/"
+    },
+    {
+     "title": "GDPR Recital 26: Not applicable to anonymous data",
+     "url": "https://gdpr-info.eu/recitals/no-26/"
     }
    ]
   },
@@ -17178,9 +17182,9 @@
     "OWASP Top 10 for LLM Applications lists application risks. NIST provides the AI RMF and an adversarial ML taxonomy. MITRE ATLAS catalogs adversary tactics and techniques."
    ],
    "traps": [
-    "Mixing up evasion (inference time) and poisoning (training time)."
+    "Mixing up evasion and poisoning. NIST describes evasion as happening after deployment by altering inputs, and poisoning as happening in training through corrupted data (NIST, adversarial ML)."
    ],
-   "tip": "Ask when the attacker acts and what they touch; that usually identifies the attack.",
+   "tip": "Ask when the attacker acts and what they touch; that often identifies the attack.",
    "references": [
     "wilson-2024",
     "sotiropoulos-2024"
@@ -17293,6 +17297,10 @@
     {
      "title": "PyTorch 2.6 release blog: torch.load weights_only default changed (Jan 29, 2025)",
      "url": "https://pytorch.org/blog/pytorch2-6/"
+    },
+    {
+     "title": "NIST news: attack types described in NIST AI 100-2 (adversarial machine learning)",
+     "url": "https://www.nist.gov/node/1834281"
     }
    ]
   },
@@ -17306,7 +17314,7 @@
     "Isolation separates AI environments through sandboxes, network segmentation and tenant separation."
    ],
    "traps": [
-    "Treating a system prompt instruction as a security control. It can be overridden by injection."
+    "Treating a system prompt instruction as a security control. OWASP says the system prompt shouldn't be used as one, because injection can override it (OWASP LLM07:2025)."
    ],
    "tip": "Prefer deterministic controls (authorization, filters, scopes) over asking the model to behave.",
    "references": [
@@ -17406,6 +17414,10 @@
     {
      "title": "SecurityWeek: EchoLeak AI attack enabled theft of sensitive data via Microsoft 365 Copilot (June 12, 2025)",
      "url": "https://www.securityweek.com/echoleak-ai-attack-enabled-theft-of-sensitive-data-via-microsoft-365-copilot/"
+    },
+    {
+     "title": "OWASP Top 10 for LLM Applications 2025: LLM07 System Prompt Leakage",
+     "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
     }
    ]
   },
@@ -17516,9 +17528,9 @@
     "AI governance differs from IT governance because behavior is probabilistic, changes over time and raises ethical questions. A centralized use-case inventory and defined roles (Chief AI Officer, AI ethics officer, AI champions) anchor it."
    ],
    "traps": [
-    "Calling the NIST AI RMF certifiable. ISO/IEC 42001 is the certifiable one."
+    "Calling the NIST AI RMF certifiable. It's voluntary guidance (NIST AI RMF page); ISO/IEC 42001 sets requirements an organization can be audited against (IEC Webstore)."
    ],
-   "tip": "When asked for the first governance step, an inventory of AI use cases is usually the answer.",
+   "tip": "Start a governance program with an inventory of AI use cases. You can't assess or govern what you haven't found.",
    "references": [
     "sayles-2024",
     "wendt-2025"
@@ -17653,9 +17665,9 @@
     "Explainability can be global (how the model behaves overall) or local (why this decision). Consider energy use and societal impacts too."
    ],
    "traps": [
-    "Assuming that removing a protected attribute removes bias. Proxies such as ZIP code can carry it."
+    "Assuming that removing a protected attribute removes bias. Proxies can carry it: Amazon's tool penalized résumés containing the word \"women's\" (Reuters, via Euronews)."
    ],
-   "tip": "Fairness is demonstrated by testing outcomes across groups, not by intent.",
+   "tip": "Fairness is shown by testing outcomes across groups, for example with the four-fifths rule in US hiring (29 CFR 1607.4), not by intent.",
    "references": [
     "santos-2024",
     "sayles-2024"
@@ -17894,7 +17906,7 @@
     "Set retention and deletion schedules, and capture consent or another lawful basis at collection."
    ],
    "traps": [
-    "Assuming scraped public data is free to use for training."
+    "Assuming public data is free to use for training. Being public isn't a lawful basis: the Dutch DPA fined Clearview for processing people's data with no legal basis (EDPB)."
    ],
    "tip": "Classify data before it enters the pipeline; it is far harder to remove afterwards.",
    "references": [
@@ -18118,7 +18130,7 @@
    "traps": [
     "Banning AI outright as the shadow AI fix. It drives usage underground."
    ],
-   "tip": "If the question asks who can stop the system, the answer is a named role with documented authority.",
+   "tip": "Name who can stop the system: a role with documented authority. For high-risk systems, the EU AI Act requires that overseers be able to stop the system (Art. 14(4)(e)).",
    "references": [
     "wendt-2025",
     "sayles-2024"
@@ -18239,7 +18251,7 @@
    "traps": [
     "Using completion rates as proof that training works."
    ],
-   "tip": "Role-based beats one-size-fits-all on this exam.",
+   "tip": "Tailor training by role. For high-risk systems, the EU AI Act requires overseers to have the necessary competence, training and authority (Art. 26(2)).",
    "references": [
     "johnson-2020"
    ],
@@ -18458,7 +18470,7 @@
     "Erasure is hard once data has shaped model weights; plan for unlearning or retraining."
    ],
    "traps": [
-    "Treating tokenized data as anonymous. Anyone with the vault can reverse it."
+    "Treating tokenized data as anonymous. Anyone with the vault can reverse it, so it's still personal data (GDPR, Recital 26)."
    ],
    "tip": "When in doubt, minimization is the first control.",
    "references": [
@@ -18696,9 +18708,9 @@
     "Purpose-based access and agentic data catalogs limit what each agent can reach. Sanitize media with cryptographic erasure when you can't destroy drives, or physical destruction such as shredding when you can."
    ],
    "traps": [
-    "Treating file deletion as sanitization."
+    "Treating file deletion as sanitization. NIST describes three sanitization methods: clear, purge and destroy (NIST SP 800-88r2 FAQ)."
    ],
-   "tip": "Cloud or high-density storage you can't touch: cryptographic erasure.",
+   "tip": "For cloud storage you can't physically destroy, cryptographic erase is often the practical purge method, if NIST's prerequisites are met (NIST SP 800-88r2 FAQ).",
    "references": [
     "brotherston-2024",
     "buckwell-2024"
@@ -18914,9 +18926,9 @@
     "Availability: rate limiting, quota enforcement and graceful degradation."
    ],
    "traps": [
-    "Thinking encryption at rest stops extraction through the API."
+    "Thinking encryption at rest stops extraction through the API. Researchers copied models using only query access (Tramèr et al., 2016)."
    ],
-   "tip": "Large volumes of systematic, varied queries point to model extraction.",
+   "tip": "Large volumes of systematic, varied queries can point to model extraction.",
    "references": [
     "sotiropoulos-2024"
    ],
@@ -19018,9 +19030,9 @@
     "Assess vendors on how they source, train and secure what they provide."
    ],
    "traps": [
-    "Assuming a popular model on a public hub is safe."
+    "Assuming a popular model on a public hub is safe. JFrog found about 100 models with real malicious payloads on Hugging Face (JFrog, 2024)."
    ],
-   "tip": "Safe serialization formats, scanning and hash or signature checks before loading.",
+   "tip": "Prefer safe formats, scan files and check hashes or signatures before loading. Loading an untrusted pickle can run code (Python docs).",
    "references": [
     "crossley-2024",
     "sood-2024"
@@ -19123,9 +19135,9 @@
     "For MCP and agent-to-agent integrations: authenticate servers, allowlist and pin versions, give tools least privilege and treat tool output and descriptions as untrusted."
    ],
    "traps": [
-    "Forgetting that tool descriptions are model input and can carry injected instructions."
+    "Forgetting that tool descriptions are model input. Invariant Labs showed hidden instructions in MCP tool descriptions steering an agent (Invariant Labs, 2025)."
    ],
-   "tip": "Every trust boundary needs authentication and authorization outside the model.",
+   "tip": "Authenticate and authorize at every trust boundary, outside the model. Zero Trust grants no implicit trust based on network location (NIST SP 800-207).",
    "references": [
     "malik-2025",
     "buckwell-2024"
@@ -19244,7 +19256,7 @@
     "Physical and environmental security matters: GPU density drives power and cooling needs, plus rack security and fire suppression."
    ],
    "traps": [
-    "Skipping physical and environmental controls. They are explicitly in the outline."
+    "Skipping physical and environmental controls. Dense GPU hardware raises power, cooling and physical security needs."
    ],
    "tip": "Untrusted code goes in a sandbox with no egress and no secrets.",
    "references": [
@@ -19549,7 +19561,7 @@
    "traps": [
     "Sharing one API key across agents. It destroys accountability."
    ],
-   "tip": "An agent acting for a user gets delegated, scoped tokens, not the user's full rights.",
+   "tip": "An agent acting for a user gets delegated, scoped tokens, not the user's full rights. OAuth Token Exchange lets the token record the acting agent (RFC 8693).",
    "references": [
     "malik-2025",
     "buckwell-2024"
@@ -19660,9 +19672,9 @@
     "Prevent excessive agency (too much functionality, permission or autonomy), over-delegation and lateral movement between agents."
    ],
    "traps": [
-    "Letting an agent inherit its user's full permissions."
+    "Letting an agent inherit its user's full permissions. OWASP lists excessive permissions as a cause of excessive agency (OWASP LLM06:2025)."
    ],
-   "tip": "Split read and write tools; require approval for irreversible actions.",
+   "tip": "Split read and write tools, and require approval for high-impact actions, as OWASP recommends (OWASP LLM06:2025).",
    "references": [
     "wilson-2024",
     "malik-2025"
@@ -19769,7 +19781,7 @@
     "Audit resource use: token accounting, rate limits and session time-outs."
    ],
    "traps": [
-    "Leaving agent credentials active after the project that needed them ends."
+    "Leaving old identities active. Midnight Blizzard got in through a legacy test account and a legacy test OAuth app (Microsoft, 2024)."
    ],
    "tip": "Every identity, human or not, needs an owner.",
    "references": [
@@ -20074,7 +20086,7 @@
     "Monitor integrity of data, knowledge bases, models and pipelines. AI-driven SecOps (UEBA, triage, hunting) helps at scale."
    ],
    "traps": [
-    "Ignoring token usage spikes, which can signal abuse or exhaustion attacks."
+    "Ignoring token usage spikes. Stolen cloud keys have been used to run models at the victim's expense (Sysdig, 2024)."
    ],
    "tip": "Baseline normal agent behavior so deviations stand out.",
    "references": [
@@ -20580,7 +20592,7 @@
     "GenAI, RAG, agentic and multimodal systems add threats such as instructions hidden in images. Availability attacks exhaust compute or tokens."
    ],
    "traps": [
-    "Choosing STRIDE when the question emphasizes agentic or multi-agent systems; MAESTRO fits better."
+    "Choosing STRIDE when the scenario centers on agentic or multi-agent systems. MAESTRO was built for them (CSA, 2025)."
    ],
    "tip": "Threat model at each trust boundary.",
    "references": [
@@ -20798,7 +20810,7 @@
     "Maintain an AI-BOM for hardware, software and data dependencies."
    ],
    "traps": [
-    "Assuming open-weight models allow any use. Licenses vary and some restrict commercial use."
+    "Assuming open-weight models allow any use. The Llama 2 license, for example, limits very large deployments and using its outputs to improve other models (Llama 2 license)."
    ],
    "tip": "Verify signatures before trust.",
    "references": [
@@ -21540,8 +21552,14 @@
  "traps": [
   {
    "title": "The system prompt is not a control",
-   "body": "Answers that rely on telling the model to behave are almost always wrong when a deterministic control is offered: authorization, filtering, scoping or isolation.",
-   "id": "t01"
+   "body": "Answers that rely on telling the model to behave are weak when a deterministic control is offered: authorization, filtering, scoping or isolation. OWASP says the system prompt shouldn't be used as a security control, and recommends guardrails outside the model.",
+   "id": "t01",
+   "sources": [
+    {
+     "title": "OWASP Top 10 for LLM Applications 2025: LLM07 System Prompt Leakage",
+     "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
+    }
+   ]
   },
   {
    "title": "Contain before you investigate",
@@ -21555,8 +21573,14 @@
   },
   {
    "title": "Authorize before retrieval",
-   "body": "In RAG, filter documents by the user's permissions before they enter the context. Once inside, prompts can't keep them out.",
-   "id": "t04"
+   "body": "In RAG, filter documents by the user's permissions before they enter the context. Once inside, prompts can't reliably keep them out, as the Slack AI case showed.",
+   "id": "t04",
+   "sources": [
+    {
+     "title": "PromptArmor: Data exfiltration from Slack AI via indirect prompt injection (Aug 20, 2024)",
+     "url": "https://promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via"
+    }
+   ]
   },
   {
    "title": "Limitation or vulnerability?",
@@ -21565,8 +21589,14 @@
   },
   {
    "title": "Training time or inference time?",
-   "body": "Poisoning and backdoors happen in training. Evasion, injection and extraction happen at inference. Placing the attack in time usually identifies it.",
-   "id": "t06"
+   "body": "NIST describes poisoning as happening in training and evasion as happening after deployment. Injection and extraction also happen at inference time. Placing the attack in time often identifies it.",
+   "id": "t06",
+   "sources": [
+    {
+     "title": "NIST news: attack types described in NIST AI 100-2 (adversarial machine learning)",
+     "url": "https://www.nist.gov/node/1834281"
+    }
+   ]
   },
   {
    "title": "Accountability doesn't transfer",
@@ -21575,12 +21605,12 @@
   },
   {
    "title": "Inventory comes first",
-   "body": "For a new governance program or unclear AI exposure, the first step is usually finding out what AI is in use.",
+   "body": "For a new governance program or unclear AI exposure, start by finding out what AI is in use. Assessing risk and choosing controls depend on it.",
    "id": "t08"
   },
   {
    "title": "Bans don't fix shadow AI",
-   "body": "The best answer pairs an approved tool and policy with detection, not a blanket ban or discipline alone.",
+   "body": "Pair an approved tool and a clear policy with detection. A blanket ban or discipline alone tends to push use out of sight.",
    "id": "t09"
   },
   {
@@ -21590,12 +21620,18 @@
   },
   {
    "title": "Least privilege for agents",
-   "body": "Agents shouldn't inherit a user's full rights. Scope tools to the task and require approval for irreversible actions.",
-   "id": "t11"
+   "body": "Agents shouldn't inherit a user's full rights. Scope tools to the task and require approval for high-impact actions. OWASP names excessive functionality, permissions and autonomy as the causes of excessive agency.",
+   "id": "t11",
+   "sources": [
+    {
+     "title": "OWASP Top 10 for LLM Applications 2025: LLM06 Excessive Agency",
+     "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    }
+   ]
   },
   {
    "title": "Think like a manager",
-   "body": "ISC2 exams such as the CISSP are widely described as rewarding a manager's perspective. Expect similar judgment questions here, though ISC2 hasn't published the pilot's style: favor answers that address risk through process, governance and the right roles over a single quick technical fix, unless the scenario is an active incident.",
+   "body": "This is study advice, not published ISC2 guidance; ISC2 hasn't published the pilot's question style. In judgment questions, consider answers that address risk through process, governance and the right roles before a single quick technical fix, unless the scenario is an active incident.",
    "id": "t12"
   }
  ],
