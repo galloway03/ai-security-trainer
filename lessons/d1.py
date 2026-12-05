@@ -16,6 +16,9 @@ SRC = {
     "chevy": {"title": "VentureBeat: A Chevy for $1? Car dealer chatbots show perils of AI for customer service (Dec 2023)", "url": "https://venturebeat.com/ai/a-chevy-for-1-car-dealer-chatbots-show-perils-of-ai-for-customer-service"},
     "echoleak": {"title": "SecurityWeek: EchoLeak AI attack enabled theft of sensitive data via Microsoft 365 Copilot (June 12, 2025)", "url": "https://www.securityweek.com/echoleak-ai-attack-enabled-theft-of-sensitive-data-via-microsoft-365-copilot/"},
     "slack": {"title": "PromptArmor: Data exfiltration from Slack AI via indirect prompt injection (Aug 20, 2024)", "url": "https://promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via"},
+    "rec26": {"title": "GDPR Recital 26: Not applicable to anonymous data", "url": "https://gdpr-info.eu/recitals/no-26/"},
+    "nistaml": {"title": "NIST news: attack types described in NIST AI 100-2 (adversarial machine learning)", "url": "https://www.nist.gov/node/1834281"},
+    "owasp07": {"title": "OWASP Top 10 for LLM Applications 2025: LLM07 System Prompt Leakage", "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"},
     "pytorch": {"title": "PyTorch 2.6 release blog: torch.load weights_only default changed (Jan 29, 2025)", "url": "https://pytorch.org/blog/pytorch2-6/"},
 }
 
@@ -210,7 +213,7 @@ L["1.4"] = {
   {"q": "In differential privacy, what happens when epsilon gets smaller?", "a": "More noise is added. Privacy gets stronger and results get less precise."},
   {"q": "Why should synthetic data still be tested for privacy?", "a": "Generators can memorize and reproduce real training records."},
  ],
- "sources": [SRC["netflix"], SRC["samsung"]],
+ "sources": [SRC["netflix"], SRC["samsung"], SRC["rec26"]],
 }
 
 L["1.5"] = {
@@ -263,7 +266,7 @@ L["1.5"] = {
   {"q": "Which OWASP LLM 2025 entry covers an agent with far more permissions than its task needs?", "a": "LLM06: Excessive Agency."},
   {"q": "Why can loading a downloaded model file be dangerous?", "a": "Pickle-based formats can execute code during loading, so a malicious file can compromise the machine."},
  ],
- "sources": [SRC["chevy"], SRC["jfrog"], SRC["pytorch"]],
+ "sources": [SRC["chevy"], SRC["jfrog"], SRC["pytorch"], SRC["nistaml"]],
 }
 
 L["1.6"] = {
@@ -310,7 +313,7 @@ L["1.6"] = {
   {"q": "What OWASP LLM 2025 risk covers passing model output to a browser without encoding it?", "a": "LLM05: Improper Output Handling."},
   {"q": "An output guardrail service goes down. Should high-risk features keep running?", "a": "No. They should fail closed: block or degrade until the guardrail is back."},
  ],
- "sources": [SRC["echoleak"]],
+ "sources": [SRC["echoleak"], SRC["owasp07"]],
 }
 
 L["1.7"] = {
