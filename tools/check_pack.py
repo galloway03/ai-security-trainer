@@ -74,6 +74,14 @@ for l in p.get("lessons", []):
                 errors.append(f"lesson {l.get('subdomain')}: {k} link must be https: {u}")
             if "lego" in json.dumps(x).lower():
                 errors.append(f"lesson {l.get('subdomain')}: {k} contains 'lego'")
+for t in p.get("traps", []):
+    v = t.get("sources")
+    if v is None: continue
+    if not (isinstance(v, list) and all(isinstance(x, dict) for x in v)):
+        errors.append(f"trap {t.get('id')}: sources must be a list of objects"); continue
+    for x in v:
+        if not str(x.get("url", "")).startswith("https://"):
+            errors.append(f"trap {t.get('id')}: source link must be https: {x.get('url')}")
 if missing_ww: warnings.append(f"{len(missing_ww)} questions have no wrong-answer explanations (whyWrong), e.g. {', '.join(missing_ww[:3])}")
 print(f"{len(qs)} questions | by domain: {dict(sorted(counts.items()))} | correct-is-longest {share:.0%}")
 for w in warnings: print("WARNING:", w)

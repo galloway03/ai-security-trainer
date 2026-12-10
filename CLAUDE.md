@@ -38,6 +38,8 @@ https://galloway03.github.io/ai-security-trainer/. Mimi and two or three study p
 - Reference locations (`chapter`, `chapterTitle`, `section`) must come from the publisher's published
   table of contents. Leave them out rather than guess.
 - Remove duplicates of existing questions by concept, not just wording.
+- Traps, study tips and trap patterns are study advice. Don't claim how the exam grades answers; cite a source for
+  any fact in them (inline in lessons, `sources` on trap patterns).
 - Lesson extras live in `lessons/` (see its README). Real-world cases must link to a source you opened;
   code snippets must run, and their stored output must come from running them.
 
@@ -59,4 +61,6 @@ https://galloway03.github.io/ai-security-trainer/. Mimi and two or three study p
 - Look: "Night bold". Near-black plum background (#110919), gold accent #E3B94E (brand gold #C9A84C/#C9952A),
   brand purple #2D0A4E/#4A2070, a left fly-out menu (grouped Study, Practice, Track, Resources, Help), 6px corners,
   uppercase buttons. Sans-serif text only.
+- Header settings offer a Light theme (white background) and High contrast, in any combination. Any color change
+  must keep text at least 4.5:1 contrast in all four modes (Dark, Dark high, Light, Light high).
 - App and docs text: plain, short sentences. Avoid jargon a study partner wouldn't know.
