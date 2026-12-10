@@ -34,9 +34,9 @@
 :root[data-size="2"]{font-size:112.5%}
 :root[data-size="3"]{font-size:125%}
 :root[data-contrast="high"]{
-  --bg:#000; --bg2:#000; --surface:#0B0B12; --surface2:#15151F; --line:#8C86A8; --line2:#C9C3E3;
-  --ink:#FFFFFF; --muted:#E2DDF2; --dim:#CFC9E6; --gold:#FFD66B; --link:#D8CCFF; --blue:#1E3770; --blue-line:#B9A8FF;
-  --ok:#7EF0AE; --bad:#FF9C87; --m0:#3A3460;
+  --bg:#000; --bg2:#000; --surface:#000; --surface2:#1A1A1A; --line:#FFFFFF; --line2:#FFFFFF;
+  --ink:#FFFFFF; --muted:#FFFFFF; --dim:#F2F2F2; --gold:#FFD966; --link:#FFE699; --blue:#2D0A4E; --blue-line:#FFD966;
+  --ok:#7EF0AE; --ok-bg:rgba(126,240,174,.18); --bad:#FF9C87; --bad-bg:rgba(255,156,135,.18); --m0:#4D4D4D;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{background:var(--bg)}
@@ -53,11 +53,18 @@ body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--serif);font-si
   color-scheme:light;
 }
 :root[data-theme="light"][data-contrast="high"]{
-  --surface:#FFFFFF; --surface2:#F2EEF7; --line:#5E506F; --line2:#1B1024;
-  --ink:#000000; --muted:#1B1024; --dim:#2A2038;
-  --gold:#5C3D00; --blue:#2D0A4E; --blue-line:#2D0A4E; --link:#3E1270; --plum:#2D0A4E;
-  --ok:#0B4F2A; --bad:#7E1A08; --m0:#CFC3DC;
+  --bg:#FFFFFF; --bg2:#FFFFFF; --surface:#FFFFFF; --surface2:#E8E8E8; --line:#000000; --line2:#000000;
+  --ink:#000000; --muted:#000000; --dim:#111111;
+  --gold:#5C3D00; --gold-ink:#FFFFFF; --blue:#2D0A4E; --blue-line:#000000; --link:#2D0A4E; --plum:#2D0A4E;
+  --ok:#0B4F2A; --ok-bg:rgba(11,79,42,.12); --bad:#7E1A08; --bad-bg:rgba(126,26,8,.10); --m0:#BDBDBD;
 }
+/* High contrast: solid backgrounds, thicker borders, underlined links */
+:root[data-contrast="high"] .callout,:root[data-contrast="high"] .tipbox{background:var(--surface);border:2px solid var(--gold)}
+:root[data-contrast="high"] .trapbox{background:var(--surface);border:2px solid var(--bad)}
+:root[data-contrast="high"] :is(.menu-btn,.drawer-close,.tool,.chip,.btn,.card,.stats,.tile,select,input,textarea,.seg,.lx,details.check,.sub-row,.day,.tablewrap,.notice,dialog,.opt){border-width:2px}
+:root[data-contrast="high"] #app a:not(.btn):not(.tile):not(.sub-row):not(.seg-a){text-decoration:underline;text-underline-offset:2px}
+:root[data-contrast="high"] .map-cell{outline:1px solid var(--line)}
+:root[data-contrast="high"] :focus-visible{outline-width:4px}
 :root[data-theme="light"] .btn.blue,:root[data-theme="light"] .seg button[aria-pressed="true"],:root[data-theme="light"] .seg .seg-a[aria-pressed="true"],
 :root[data-theme="light"] .opt.correct .key,:root[data-theme="light"] .opt.wrong .key{color:#FFFFFF}
 :root[data-theme="light"] .callout,:root[data-theme="light"] .tipbox{border-color:var(--gold)}
