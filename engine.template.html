@@ -315,6 +315,32 @@ body.focus .top-inner{padding-bottom:1rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .big-done{font-family:var(--sans);font-weight:800;font-size:3rem;line-height:1;color:var(--gold)}
 @media (prefers-reduced-motion:no-preference){.progress i{transition:width .25s ease}.opt{transition:border-color .12s,background .12s}}
+/* Cram sheet */
+.cram-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.cram-sec{margin:1.4rem 0 0}
+.cram-sec h2{font-size:1.15rem;margin:0 0 .5rem;padding-bottom:.3rem;border-bottom:2px solid var(--gold)}
+.cram-list{margin:0}
+.cram-row{display:grid;grid-template-columns:minmax(9rem,13rem) 1fr;gap:.2rem 1rem;padding:.35rem 0;border-bottom:1px solid var(--line)}
+.cram-row dt{font-weight:700;color:var(--gold)} .cram-row dd{margin:0}
+.cram-ul{margin:.2rem 0;padding-left:1.2rem} .cram-ul li{margin:.25rem 0}
+.cram-cols{columns:2 16rem}
+.cram-ex{display:block;color:var(--muted);margin-top:.15rem}
+.ref{font-family:var(--mono);font-size:.78rem;text-decoration:none;white-space:nowrap}
+.cram-refs ol{font-size:.85rem;padding-left:1.4rem}
+@media (max-width:560px){.cram-row{grid-template-columns:1fr}}
+@media print{
+  :root,:root[data-theme="dark"],:root[data-theme="light"],:root[data-contrast="high"],:root[data-theme="dark"][data-contrast="high"],:root[data-theme="light"][data-contrast="high"]{
+    --bg:#fff;--bg2:#fff;--surface:#fff;--surface2:#fff;--ink:#000;--muted:#222;--dim:#333;--gold:#000;--link:#000;--line:#bbb;--line2:#666;color-scheme:light}
+  .top,.drawer,.scrim,#resume,.no-print,dialog{display:none!important}
+  html,body{background:#fff!important;color:#000}
+  body{font-size:10pt;line-height:1.35}
+  #app{max-width:none;padding:0;margin:0}
+  a{color:#000;text-decoration:none}
+  .cram-sec{margin:.7rem 0 0} .cram-sec h2{font-size:12pt;border-bottom:1px solid #000;break-after:avoid}
+  .cram-row,.cram-ul li{break-inside:avoid}
+  .cram-row{grid-template-columns:9.5rem 1fr;padding:.15rem 0;padding-right:2mm}
+  @page{margin:12mm}
+}
 </style>
 </head>
 <body>
@@ -352,6 +378,7 @@ body.focus .top-inner{padding-bottom:1rem}
       <a href="#today" data-nav="today"><span>Today</span><small>10-question daily check</small></a>
       <a href="#plan" data-nav="plan"><span>Study plan</span><small>Day-by-day to exam day</small></a>
       <a href="#learn" data-nav="learn"><span>Learn</span><small>A lesson for every subdomain</small></a>
+      <a href="#cram" data-nav="cram"><span>Cram sheet</span><small>11th hour review, printable</small></a>
       <p class="nav-group">Practice</p>
       <a href="#exam" data-nav="exam"><span>Exams</span><small>Timed, weighted practice exams</small></a>
       <a href="#study" data-nav="study"><span>Domain drill</span><small>Questions by domain or subdomain</small></a>
@@ -622,6 +649,7 @@ function validatePack(p){
   (p.lessons || []).forEach((l, i) => { if(isObj(l)) ["sections","examples","cases","code","terms","check","sources"].forEach(k => {
     if(l[k] != null && !(Array.isArray(l[k]) && l[k].every(isObj))) errs.push(`Lesson ${i + 1}: "${k}" must be a list of objects.`); }); });
   if(p.questions.some(q => isObj(q) && q.sources != null && !Array.isArray(q.sources))) errs.push("Question sources must be lists.");
+  if(p.cram != null && (!isObj(p.cram) || (p.cram.sections != null && !(Array.isArray(p.cram.sections) && p.cram.sections.every(x => isObj(x) && (x.items == null || (Array.isArray(x.items) && x.items.every(isObj))))))) || (isObj(p.cram) && p.cram.reminders != null && !Array.isArray(p.cram.reminders))) errs.push('"cram" must be an object with a list of sections.');
   (p.traps || []).forEach((t, i) => { if(isObj(t) && t.sources != null && !(Array.isArray(t.sources) && t.sources.every(isObj))) errs.push(`Trap pattern ${i + 1}: "sources" must be a list of objects.`); });
   if(p.questions.length > 20000) errs.push("A pack can hold at most 20,000 questions.");
   if(errs.length) return errs.slice(0, 12);
@@ -765,7 +793,7 @@ function buildDrill(){
 /* ---------- routing ---------- */
 const VIEWS = {dashboard, today, plan: planView, learn: learnView, lesson: lessonView, exam: examStart, study: studyStart, drill: drillStart,
   recall: recallView, traps: trapsView, session: sessionView, results: resultsView, progress: progressView, blueprint: blueprintView,
-  library: libraryView, packs: packsView, feedback: feedbackView, disclosure: disclosureView, security: securityView};
+  cram: cramView, library: libraryView, packs: packsView, feedback: feedbackView, disclosure: disclosureView, security: securityView};
 const NAV_OF = {lesson:"learn", drill:"study", results:null, security:"disclosure"};
 function route(){
   stopTimer();
@@ -900,6 +928,7 @@ function dashboard(){
       <a class="tile" href="#exam"><strong>Exams</strong><span>Timed, weighted like the real exam, no going back.</span></a>
       <a class="tile" href="#study"><strong>Domain drill</strong><span>Questions by domain or subdomain with explanations.</span></a>
       <a class="tile" href="#traps"><strong>Trap patterns</strong><span>Common patterns behind plausible wrong answers.</span></a>
+      <a class="tile" href="#cram"><strong>Cram sheet</strong><span>The 11th hour review. Read or print it before the exam.</span></a>
     </div>`;
   const b = $("#ban-ok"); if(b) b.addEventListener("click", () => { prefs.bannerSeen = true; savePrefs(); dashboard(); });
   $("#go-daily").addEventListener("click", () => startSession(buildDaily()));
@@ -1410,6 +1439,38 @@ function recallCard(){
   $("#rc-end").addEventListener("click", () => { recallI = recallQ.length; recallCard(); });
 }
 
+/* ---------- cram sheet ---------- */
+function cramView(){
+  const c = pack.cram && typeof pack.cram === "object" && !Array.isArray(pack.cram) ? pack.cram : null;
+  if(!c){ $app.innerHTML = `<h1>Cram sheet</h1><div class="empty">This pack has no cram sheet yet.</div>`; return; }
+  const objs = x => Array.isArray(x) ? x.filter(y => y && typeof y === "object" && !Array.isArray(y)) : [];
+  const str = x => typeof x === "string" ? x : "";
+  const refs = [], refIdx = new Map();
+  const ref = s => { const u = safeUrl(s && s.url); if(!u) return "";
+    if(!refIdx.has(u)){ refs.push({t: str(s.title) || u, u}); refIdx.set(u, refs.length); }
+    return ` <a class="ref" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="Source ${refIdx.get(u)}: ${esc(str(s.title) || u)}">[${refIdx.get(u)}]</a>`; };
+  const ex = pack.exam && typeof pack.exam === "object" ? pack.exam : {};
+  const facts = [];
+  if(!str(ex.notes) && Number.isFinite(ex.itemCount)) facts.push(`<li>${esc(String(ex.itemCount))} questions${Number.isFinite(ex.timeLimitMinutes) ? `, ${esc(String(ex.timeLimitMinutes))} minutes` : ""}.</li>`);
+  if(str(ex.notes)) facts.push(`<li>${esc(ex.notes)}</li>`);
+  const weights = objs(pack.domains).map(d => `<li><b>${esc(str(d.id))}</b> ${esc(str(d.name))}: ${esc(String(d.weight))}%</li>`).join("");
+  const sections = objs(c.sections).map(sec => `<section class="cram-sec"><h2>${esc(str(sec.title))}</h2><dl class="cram-list">${objs(sec.items).map(it =>
+    `<div class="cram-row"><dt>${esc(str(it.term))}</dt><dd>${esc(str(it.text))}${objs(it.sources).map(ref).join("")}</dd></div>`).join("")}</dl></section>`).join("");
+  const traps = objs(pack.traps).map(t => `<li><b>${esc(str(t.title))}.</b> ${esc(str(t.body))}${str(t.example) ? `<span class="cram-ex">Example: ${esc(t.example)}</span>` : ""}${objs(t.sources).map(ref).join("")}</li>`).join("");
+  const rem = (Array.isArray(c.reminders) ? c.reminders : []).map(str).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join("");
+  $app.innerHTML = `<div class="cram">
+    <div class="cram-head"><div><p class="mono" style="color:var(--gold);margin:0">${esc(pack.shortName || pack.name || "")}</p><h1 style="margin:.2rem 0 .4rem">${esc(str(c.title) || "Cram sheet")}</h1></div>
+      <button class="btn gold no-print" id="cram-print">Print or save as PDF</button></div>
+    ${str(c.intro) ? `<p class="lede">${esc(c.intro)}</p>` : ""}
+    <section class="cram-sec"><h2>Exam at a glance</h2><ul class="cram-ul">${facts.join("")}</ul>${weights ? `<p class="small" style="margin:.4rem 0 .2rem">Domain weights</p><ul class="cram-ul cram-cols">${weights}</ul>` : ""}</section>
+    ${rem ? `<section class="cram-sec"><h2>Last-hour reminders</h2><p class="small" style="margin:0 0 .3rem">Study advice, not ISC2 guidance.</p><ul class="cram-ul">${rem}</ul></section>` : ""}
+    ${sections}
+    ${traps ? `<section class="cram-sec"><h2>Trap patterns</h2><p class="small" style="margin:0 0 .3rem">Study advice. Examples are made up for teaching.</p><ol class="cram-ul">${traps}</ol></section>` : ""}
+    ${refs.length ? `<section class="cram-sec cram-refs"><h2>Sources</h2><ol>${refs.map(r => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${esc(r.t)}</a></li>`).join("")}</ol></section>` : ""}
+  </div>`;
+  document.getElementById("cram-print").addEventListener("click", () => { try{ window.print(); }catch(e){} });
+}
+
 /* ---------- traps ---------- */
 function trapSources(t){
   const sr = (Array.isArray(t.sources) ? t.sources : []).filter(x => x && typeof x === "object").map(x => ({t: x.title, u: safeUrl(x.url)})).filter(x => x.u);
@@ -1418,7 +1479,7 @@ function trapSources(t){
 function trapsView(){
   $app.innerHTML = `<h1>Trap patterns</h1>
     <p class="lede">Common patterns behind plausible wrong answers. They are study advice written for this app, not guidance published by ISC2. Where a pattern rests on a fact, its source is linked. Each lesson also names a trap for its subdomain.</p>
-    ${pack.traps.length ? pack.traps.map((t, i) => `<div class="card"><p class="mono" style="color:var(--gold);margin:0 0 .3rem">Pattern ${i + 1}</p><h3 style="margin:0 0 .3rem">${esc(t.title)}</h3><p style="margin:0">${esc(t.body)}</p>${trapSources(t)}</div>`).join("") : `<div class="empty">No trap patterns in this pack yet.</div>`}`;
+    ${pack.traps.length ? pack.traps.map((t, i) => `<div class="card"><p class="mono" style="color:var(--gold);margin:0 0 .3rem">Pattern ${i + 1}</p><h3 style="margin:0 0 .3rem">${esc(t.title)}</h3><p style="margin:0">${esc(t.body)}</p>${typeof t.example === "string" && t.example ? `<p class="small" style="margin:.5rem 0 0"><b>Example:</b> ${esc(t.example)}</p>` : ""}${trapSources(t)}</div>`).join("") : `<div class="empty">No trap patterns in this pack yet.</div>`}`;
 }
 
 /* ---------- progress ---------- */
@@ -1777,8 +1838,9 @@ document.addEventListener("keydown", e => {
 applyPrefs();
 loadActive();
 renderWho();
-try{ if(!location.hash && prefs.last && Object.prototype.hasOwnProperty.call(VIEWS, prefs.last.v)){ currentView = prefs.last.v; viewArg = prefs.last.arg || null; } }catch(e){}
-if(!location.hash && session && !session.finished) currentView = "session";
+// Always open on the dashboard so people see their progress first. An unfinished session shows a resume bar.
+currentView = "dashboard"; viewArg = null;
+try{ history.replaceState(null, "", "#dashboard"); }catch(e){}
 route();
 })();
 </script>

@@ -18,3 +18,12 @@ python3 build.py
 ```
 
 Rules: every real-world case links to its source, every snippet must run as shown, and lines stay under about 76 characters so code doesn't scroll sideways.
+
+## Cram sheet
+
+`cram.py` holds the 11th hour cram sheet and a short example for each trap pattern. Every fact carries the
+source it was checked against; items without a source are study advice. Apply it with:
+
+```
+python3 lessons/apply_cram.py
+```
