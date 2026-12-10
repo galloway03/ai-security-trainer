@@ -74,6 +74,17 @@ for l in p.get("lessons", []):
                 errors.append(f"lesson {l.get('subdomain')}: {k} link must be https: {u}")
             if "lego" in json.dumps(x).lower():
                 errors.append(f"lesson {l.get('subdomain')}: {k} contains 'lego'")
+c = p.get("cram")
+if c is not None:
+    if not isinstance(c, dict) or not isinstance(c.get("sections", []), list):
+        errors.append("cram must be an object with a list of sections")
+    else:
+        for sec in c.get("sections", []):
+            for it in (sec.get("items") or []) if isinstance(sec, dict) else []:
+                for x in it.get("sources", []) if isinstance(it, dict) else []:
+                    if not str(x.get("url", "")).startswith("https://"):
+                        errors.append(f"cram: source link must be https: {x.get('url')}")
+        if "lego" in json.dumps(c).lower(): errors.append("cram contains 'lego'")
 for t in p.get("traps", []):
     v = t.get("sources")
     if v is None: continue

@@ -21559,17 +21559,20 @@
      "title": "OWASP Top 10 for LLM Applications 2025: LLM07 System Prompt Leakage",
      "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
     }
-   ]
+   ],
+   "example": "A chatbot's system prompt says \"never reveal salaries.\" The stronger control is access control on the salary data itself."
   },
   {
    "title": "Contain before you investigate",
    "body": "When harm is ongoing, stop it first: halt the agent, revoke access, isolate. Root cause analysis comes after.",
-   "id": "t02"
+   "id": "t02",
+   "example": "An agent is emailing customer records out right now. Disable the agent and revoke its token before reading the logs."
   },
   {
    "title": "Preserve before you roll back",
    "body": "Rollback or deletion can destroy evidence. Capture weights, configuration, datasets and logs first.",
-   "id": "t03"
+   "id": "t03",
+   "example": "A model starts giving unsafe advice after an update. Copy and hash the model, prompt and settings, then roll back."
   },
   {
    "title": "Authorize before retrieval",
@@ -21580,12 +21583,14 @@
      "title": "PromptArmor: Data exfiltration from Slack AI via indirect prompt injection (Aug 20, 2024)",
      "url": "https://promptarmor.substack.com/p/data-exfiltration-from-slack-ai-via"
     }
-   ]
+   ],
+   "example": "An HR assistant can pull manager-only files. Filter search results by the asker's permissions before they reach the model."
   },
   {
    "title": "Limitation or vulnerability?",
    "body": "A hallucination with no security impact is a reliability finding, not a vulnerability. Check whether a boundary was crossed.",
-   "id": "t05"
+   "id": "t05",
+   "example": "A chatbot gets store hours wrong: a quality issue. It shows another customer's order: a vulnerability."
   },
   {
    "title": "Training time or inference time?",
@@ -21596,27 +21601,32 @@
      "title": "NIST news: attack types described in NIST AI 100-2 (adversarial machine learning)",
      "url": "https://www.nist.gov/node/1834281"
     }
-   ]
+   ],
+   "example": "Stickers make a vision model misread a sign at runtime: evasion. Mislabeled images slipped into training: poisoning."
   },
   {
    "title": "Accountability doesn't transfer",
    "body": "Using a vendor or hosted model never moves accountability for outcomes off the deploying organization.",
-   "id": "t07"
+   "id": "t07",
+   "example": "A vendor's chatbot tells a customer the wrong refund policy. The company using the chatbot still answers for it."
   },
   {
    "title": "Inventory comes first",
    "body": "For a new governance program or unclear AI exposure, start by finding out what AI is in use. Assessing risk and choosing controls depend on it.",
-   "id": "t08"
+   "id": "t08",
+   "example": "A new leader is asked to \"secure our AI.\" The first step is finding out what AI is in use."
   },
   {
    "title": "Bans don't fix shadow AI",
    "body": "Pair an approved tool and a clear policy with detection. A blanket ban or discipline alone tends to push use out of sight.",
-   "id": "t09"
+   "id": "t09",
+   "example": "Staff paste code into a public chatbot. Offer an approved tool, set a clear policy and monitor use, rather than only blocking the site."
   },
   {
    "title": "Changes trigger reassessment",
    "body": "A model swap, update, new data source or drift means re-validating risk, even if the vendor made the change.",
-   "id": "t10"
+   "id": "t10",
+   "example": "The provider quietly upgrades the model behind your API. Re-run your tests and revisit the risk assessment."
   },
   {
    "title": "Least privilege for agents",
@@ -21627,14 +21637,637 @@
      "title": "OWASP Top 10 for LLM Applications 2025: LLM06 Excessive Agency",
      "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
     }
-   ]
+   ],
+   "example": "A scheduling agent only needs to read calendars. Don't give it the user's full mailbox access."
   },
   {
    "title": "Think like a manager",
    "body": "This is study advice, not published ISC2 guidance; ISC2 hasn't published the pilot's question style. In judgment questions, consider answers that address risk through process, governance and the right roles before a single quick technical fix, unless the scenario is an active incident.",
-   "id": "t12"
+   "id": "t12",
+   "example": "An unapproved AI pilot is found, with no harm so far. Assessing the risk with the business owner may fit better than immediately shutting down a server."
   }
  ],
  "referenceNote": "Chapters and sections are matched from each publisher's published table of contents. They show where a topic is covered, not an exact passage. Page numbers are not given; confirm in your copy.",
- "reviewNote": "All questions, lessons, flashcards and trap patterns were fact-checked on 2026-11-16. Standards-based questions link to a primary or authoritative source."
+ "reviewNote": "All questions, lessons, flashcards and trap patterns were fact-checked on 2026-11-16. Standards-based questions link to a primary or authoritative source.",
+ "cram": {
+  "title": "11th hour cram sheet",
+  "intro": "A last look before the exam. Facts link to the sources they were checked against. Items without a source, the reminders and the trap patterns are study advice written for this app, not guidance from ISC2.",
+  "sections": [
+   {
+    "title": "D1 AI concepts and security fundamentals",
+    "domain": "D1",
+    "items": [
+     {
+      "term": "Paradigms",
+      "text": "Labels mean supervised learning. No labels mean unsupervised. A reward signal means reinforcement learning."
+     },
+     {
+      "term": "Context window",
+      "text": "Everything the model reads in one request can steer its output: system prompt, chat, retrieved documents and tool results."
+     },
+     {
+      "term": "RAG vs fine-tuning",
+      "text": "RAG suits facts that change often or must respect who's asking. Fine-tuning suits style, format and behavior. LoRA is a cheaper form of fine-tuning."
+     },
+     {
+      "term": "Hallucination",
+      "text": "A reliability limitation unless it crosses a security boundary. A court sanctioned lawyers $5,000 for filing AI-invented case law.",
+      "sources": [
+       {
+        "title": "Mata v. Avianca (S.D.N.Y. 2023), sanctions order",
+        "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54"
+       }
+      ]
+     },
+     {
+      "term": "Chatbot liability",
+      "text": "A tribunal held Air Canada responsible for wrong information its website chatbot gave a customer.",
+      "sources": [
+       {
+        "title": "Moffatt v. Air Canada, 2024 BCCRT 149",
+        "url": "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"
+       }
+      ]
+     },
+     {
+      "term": "Pseudonymized data",
+      "text": "Still personal data if it can be re-linked. Removing names doesn't make rich data anonymous.",
+      "sources": [
+       {
+        "title": "GDPR Recital 26",
+        "url": "https://gdpr-info.eu/recitals/no-26/"
+       },
+       {
+        "title": "Narayanan & Shmatikov, Netflix Prize de-anonymization",
+        "url": "https://arxiv.org/abs/cs/0610105"
+       }
+      ]
+     },
+     {
+      "term": "Evasion vs poisoning",
+      "text": "Evasion happens after deployment by altering inputs. Poisoning happens in training through corrupted data.",
+      "sources": [
+       {
+        "title": "NIST news: attack types in NIST AI 100-2",
+        "url": "https://www.nist.gov/node/1834281"
+       }
+      ]
+     },
+     {
+      "term": "System prompt",
+      "text": "Not a secret and not a security control. Use guardrails outside the model.",
+      "sources": [
+       {
+        "title": "OWASP LLM07:2025 System Prompt Leakage",
+        "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"
+       }
+      ]
+     },
+     {
+      "term": "Model files",
+      "text": "Loading an untrusted pickle can run code. PyTorch 2.6 made torch.load default to weights_only=True.",
+      "sources": [
+       {
+        "title": "Python documentation: pickle",
+        "url": "https://docs.python.org/3/library/pickle.html"
+       },
+       {
+        "title": "PyTorch 2.6 release blog",
+        "url": "https://pytorch.org/blog/pytorch2-6/"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "D2 Governance, ethics, risk and compliance",
+    "domain": "D2",
+    "items": [
+     {
+      "term": "First step",
+      "text": "Start a governance program with an inventory of AI use cases, each with an owner."
+     },
+     {
+      "term": "EU AI Act bans",
+      "text": "Art. 5 bans include social scoring, untargeted scraping of facial images, and emotion recognition at work or school (except medical or safety reasons). New bans on non-consensual intimate deepfakes and AI-made child sexual abuse material apply from Dec 2, 2026.",
+      "sources": [
+       {
+        "title": "EU AI Act, consolidated text as amended by Reg. (EU) 2026/1744 (EUR-Lex)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
+       }
+      ]
+     },
+     {
+      "term": "EU AI Act dates",
+      "text": "As amended by the 2026 Digital Omnibus: general-purpose AI duties since Aug 2, 2025; Annex III high-risk duties from Dec 2, 2027; AI in Annex I products from Aug 2, 2028. Older materials may say Aug 2, 2026.",
+      "sources": [
+       {
+        "title": "EU AI Act, consolidated text as amended by Reg. (EU) 2026/1744 (EUR-Lex)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
+       }
+      ]
+     },
+     {
+      "term": "EU AI Act fines",
+      "text": "Up to €35M or 7% of worldwide turnover for banned practices; up to €15M or 3% for most other breaches.",
+      "sources": [
+       {
+        "title": "EU AI Act, consolidated text as amended by Reg. (EU) 2026/1744 (EUR-Lex)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
+       }
+      ]
+     },
+     {
+      "term": "AI literacy (Art. 4)",
+      "text": "Providers and deployers take measures to support AI literacy of their staff. No specific level has to be guaranteed. Older wording said \"ensure a sufficient level.\"",
+      "sources": [
+       {
+        "title": "EU AI Act, consolidated text as amended by Reg. (EU) 2026/1744 (EUR-Lex)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
+       }
+      ]
+     },
+     {
+      "term": "Human oversight",
+      "text": "Overseers must understand limits, watch for automation bias, interpret output, override it and stop the system (Art. 14(4)). Deployers assign people with competence, training and authority (Art. 26(2)).",
+      "sources": [
+       {
+        "title": "EU AI Act, Article 14: Human oversight",
+        "url": "https://artificialintelligenceact.eu/article/14/"
+       },
+       {
+        "title": "EU AI Act, consolidated text as amended by Reg. (EU) 2026/1744 (EUR-Lex)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/2026-07-27/eng/pdf"
+       }
+      ]
+     },
+     {
+      "term": "NIST AI RMF",
+      "text": "Voluntary, released Jan 26, 2023. Govern runs across Map, Measure and Manage. Generative AI Profile: NIST AI 600-1 (July 26, 2024).",
+      "sources": [
+       {
+        "title": "NIST: AI Risk Management Framework",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework"
+       },
+       {
+        "title": "NIST AI RMF, Section 5: AI RMF Core",
+        "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/"
+       }
+      ]
+     },
+     {
+      "term": "ISO/IEC 42001:2023",
+      "text": "Sets requirements for an AI management system, so organizations can be audited against it.",
+      "sources": [
+       {
+        "title": "ISO/IEC 42001:2023 (IEC Webstore)",
+        "url": "https://webstore.iec.ch/publication/90574"
+       }
+      ]
+     },
+     {
+      "term": "GDPR Art. 22",
+      "text": "Right not to be subject to solely automated decisions with legal or similar effects. Safeguards: human intervention, a chance to give one's view, and to contest.",
+      "sources": [
+       {
+        "title": "GDPR Article 22",
+        "url": "https://gdpr-text.com/read/article-22/"
+       }
+      ]
+     },
+     {
+      "term": "Fairness",
+      "text": "Demographic parity: equal selection rates. Equal opportunity: equal true positive rates. Equalized odds adds false positive rates. They can't all hold at once except in special cases.",
+      "sources": [
+       {
+        "title": "Hardt et al., Equality of Opportunity in Supervised Learning",
+        "url": "https://arxiv.org/abs/1610.02413v1"
+       },
+       {
+        "title": "Kleinberg et al., Inherent Trade-Offs in the Fair Determination of Risk Scores",
+        "url": "https://arxiv.org/abs/1609.05807"
+       }
+      ]
+     },
+     {
+      "term": "Four-fifths rule",
+      "text": "In US hiring, a group's selection rate under 80% of the highest group's rate is generally evidence of adverse impact.",
+      "sources": [
+       {
+        "title": "29 CFR 1607.4 (four-fifths rule)",
+        "url": "https://www.law.cornell.edu/cfr/text/29/1607.4"
+       }
+      ]
+     },
+     {
+      "term": "Vendors",
+      "text": "Accountability stays with you. Ask whether the provider trains on your data, and get it in the contract."
+     },
+     {
+      "term": "AIBOM",
+      "text": "CycloneDX 1.5 (June 26, 2023) added machine learning bills of materials.",
+      "sources": [
+       {
+        "title": "CycloneDX v1.5 release",
+        "url": "https://cyclonedx.org/news/cyclonedx-v1.5-released"
+       }
+      ]
+     },
+     {
+      "term": "Oversight levels",
+      "text": "In the loop: a person approves first. On the loop: a person monitors and can step in. Out of the loop: no real-time oversight."
+     }
+    ]
+   },
+   {
+    "title": "D3 Data management, privacy and model security",
+    "domain": "D3",
+    "items": [
+     {
+      "term": "Data roles",
+      "text": "Owner is accountable and classifies. Steward manages quality and use. Custodian implements controls. GDPR: the controller decides purposes and means; the processor acts on its behalf.",
+      "sources": [
+       {
+        "title": "GDPR Article 4: Definitions",
+        "url": "https://gdpr-text.com/read/article-4/"
+       }
+      ]
+     },
+     {
+      "term": "Anonymous vs pseudonymous",
+      "text": "Pseudonymized data is still personal data. Truly anonymous data is outside GDPR.",
+      "sources": [
+       {
+        "title": "GDPR Article 4: Definitions",
+        "url": "https://gdpr-text.com/read/article-4/"
+       },
+       {
+        "title": "GDPR Recital 26",
+        "url": "https://gdpr-info.eu/recitals/no-26/"
+       }
+      ]
+     },
+     {
+      "term": "Differential privacy",
+      "text": "Adds measured noise. Smaller epsilon means more noise and stronger privacy.",
+      "sources": [
+       {
+        "title": "US Census Bureau: Modernizing Privacy Protections for the 2020 Census",
+        "url": "https://census.gov/newsroom/blogs/random-samplings/2021/04/modernizing_privacy.html"
+       }
+      ]
+     },
+     {
+      "term": "Lineage",
+      "text": "Lets you scope an incident or honor an erasure request. Labels follow data into embeddings and models."
+     },
+     {
+      "term": "Web-scale poisoning",
+      "text": "Researchers estimated 0.01% of LAION-400M could have been poisoned for about $60.",
+      "sources": [
+       {
+        "title": "Carlini et al., Poisoning Web-Scale Training Datasets is Practical",
+        "url": "https://arxiv.org/abs/2302.10149v1"
+       }
+      ]
+     },
+     {
+      "term": "Model collapse",
+      "text": "Training repeatedly on generated data makes rare patterns disappear.",
+      "sources": [
+       {
+        "title": "Shumailov et al., AI models collapse (Nature, 2024)",
+        "url": "https://ideas.repec.org/a/nat/nature/v631y2024i8022d10.1038_s41586-024-07566-y.html"
+       }
+      ]
+     },
+     {
+      "term": "Sanitization",
+      "text": "NIST methods: clear, purge, destroy. Cryptographic erase counts as purge only when NIST's prerequisites are met. Deleting a file isn't sanitization.",
+      "sources": [
+       {
+        "title": "NIST SP 800-88 Rev. 2 FAQ",
+        "url": "https://csrc.nist.gov/files/pubs/sp/800/88/r2/final/docs/sp800-88r2-faq.pdf"
+       }
+      ]
+     },
+     {
+      "term": "Model extraction",
+      "text": "Possible with query access alone. Encryption at rest doesn't stop it; rate limits, quotas, output limits and monitoring help.",
+      "sources": [
+       {
+        "title": "Tramèr et al., Stealing Machine Learning Models via Prediction APIs",
+        "url": "https://arxiv.org/abs/1609.02943v1"
+       }
+      ]
+     },
+     {
+      "term": "Supply chain",
+      "text": "About 100 malicious models were found on Hugging Face in 2024. Prefer safetensors, scan, verify hashes and signatures.",
+      "sources": [
+       {
+        "title": "JFrog: malicious Hugging Face models (2024)",
+        "url": "https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/"
+       }
+      ]
+     },
+     {
+      "term": "Model cards",
+      "text": "Report intended use, performance across groups and how the model was evaluated.",
+      "sources": [
+       {
+        "title": "Mitchell et al., Model Cards for Model Reporting",
+        "url": "https://arxiv.org/abs/1810.03993v2"
+       }
+      ]
+     },
+     {
+      "term": "Registry",
+      "text": "Only models approved in the registry deploy. Verify the file matches the approved version."
+     }
+    ]
+   },
+   {
+    "title": "D4 Secure AI architecture and identity",
+    "domain": "D4",
+    "items": [
+     {
+      "term": "Zero Trust",
+      "text": "No implicit trust based on network location. Authenticate and authorize at every boundary, outside the model.",
+      "sources": [
+       {
+        "title": "NIST SP 800-207: Zero Trust Architecture",
+        "url": "https://csrc.nist.gov/Pubs/sp/800/207/Final"
+       }
+      ]
+     },
+     {
+      "term": "Indirect injection",
+      "text": "Instructions hidden in retrieved content. LLM apps blur the line between data and instructions.",
+      "sources": [
+       {
+        "title": "Greshake et al., Indirect Prompt Injection",
+        "url": "https://arxiv.org/abs/2302.12173"
+       }
+      ]
+     },
+     {
+      "term": "MCP",
+      "text": "Tool descriptions are model input and can be poisoned or changed after approval. Servers must not accept tokens not issued for them.",
+      "sources": [
+       {
+        "title": "Invariant Labs: MCP tool poisoning",
+        "url": "https://invariantlabs.ai/blog/mcp-security-notification"
+       },
+       {
+        "title": "Model Context Protocol: Security Best Practices",
+        "url": "https://modelcontextprotocol.io/specification/latest/basic/security_best_practices"
+       }
+      ]
+     },
+     {
+      "term": "Infrastructure",
+      "text": "Many AI tools assume a trusted network. The Ray Jobs API has no authorization, and exposed clusters were attacked.",
+      "sources": [
+       {
+        "title": "Oligo Security: ShadowRay",
+        "url": "https://oligo.security/blog/shadowray-attack-ai-workloads-actively-exploited-in-the-wild"
+       }
+      ]
+     },
+     {
+      "term": "Sandboxes",
+      "text": "Run generated code with no secrets, resource and time limits, and no outbound network by default."
+     },
+     {
+      "term": "Pipelines",
+      "text": "Sign at build, verify at deploy, pin dependency sources. The torchtriton package hit PyTorch nightly users Dec 25 to 30, 2022.",
+      "sources": [
+       {
+        "title": "PyTorch: compromised nightly dependency (2022)",
+        "url": "https://pytorch.org/blog/compromised-nightly-dependency/"
+       }
+      ]
+     },
+     {
+      "term": "Guardrails",
+      "text": "The harness enforces allowed actions, step limits and approvals. High-risk actions fail closed."
+     },
+     {
+      "term": "Delegation",
+      "text": "Agents get scoped, short-lived tokens. Token exchange can record the acting agent in an \"act\" claim.",
+      "sources": [
+       {
+        "title": "RFC 8693: OAuth 2.0 Token Exchange",
+        "url": "https://datatracker.ietf.org/doc/html/rfc8693"
+       }
+      ]
+     },
+     {
+      "term": "Excessive agency",
+      "text": "Caused by excessive functionality, permissions or autonomy. Require approval for high-impact actions.",
+      "sources": [
+       {
+        "title": "OWASP LLM06:2025 Excessive Agency",
+        "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+       }
+      ]
+     },
+     {
+      "term": "Identity lifecycle",
+      "text": "Every identity needs an owner. Midnight Blizzard got in through a legacy test account and OAuth app.",
+      "sources": [
+       {
+        "title": "Microsoft: Midnight Blizzard guidance (2024)",
+        "url": "https://www.microsoft.com/en-us/security/blog/2024/01/25/midnight-blizzard-guidance-for-responders-on-nation-state-attack/"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "D5 Operations, monitoring and incident response",
+    "domain": "D5",
+    "items": [
+     {
+      "term": "Config items",
+      "text": "System prompts, model versions and guardrail settings need baselines and change control."
+     },
+     {
+      "term": "Telemetry",
+      "text": "Log prompts, retrievals, outputs and tool calls, linked by session ID. Mask sensitive data instead of dropping logs."
+     },
+     {
+      "term": "Runtime signals",
+      "text": "Token spikes can mean stolen keys: LLMjacking costs were estimated at over $46,000 a day. Log model invocations.",
+      "sources": [
+       {
+        "title": "Sysdig: LLMjacking (2024)",
+        "url": "https://www.sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack"
+       }
+      ]
+     },
+     {
+      "term": "Vulnerabilities",
+      "text": "Prioritize by exposure plus business impact, not score alone. Ollama's CVE-2024-37032 was fixed in 0.1.34.",
+      "sources": [
+       {
+        "title": "Wiz: Probllama, CVE-2024-37032",
+        "url": "https://www.wiz.io/blog/probllama-ollama-vulnerability-cve-2024-37032"
+       }
+      ]
+     },
+     {
+      "term": "Incident response",
+      "text": "NIST SP 800-61 Rev. 3 (April 2025) ties response to the CSF 2.0 functions.",
+      "sources": [
+       {
+        "title": "NIST SP 800-61 Rev. 3",
+        "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+       }
+      ]
+     },
+     {
+      "term": "Order of work",
+      "text": "Active harm: contain first. Preserve weights, configs, prompts and logs before rolling back."
+     },
+     {
+      "term": "Eradication",
+      "text": "Fix the root cause, then test that attacks are blocked and normal requests still work. Google paused Gemini's people images after over-cautious tuning.",
+      "sources": [
+       {
+        "title": "Google: Gemini image generation got it wrong",
+        "url": "https://blog.google/products/gemini/gemini-image-generation-issue/"
+       }
+      ]
+     },
+     {
+      "term": "Breaker vs kill switch",
+      "text": "A circuit breaker trips automatically at a threshold. A kill switch is usually triggered by a person. Both need a fallback."
+     },
+     {
+      "term": "Recovery",
+      "text": "Restore from backups verified as clean, from before the compromise."
+     }
+    ]
+   },
+   {
+    "title": "D6 Threats, testing and lifecycle",
+    "domain": "D6",
+    "items": [
+     {
+      "term": "Threat modeling",
+      "text": "STRIDE: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. PASTA is risk-centric. MAESTRO is built for agentic AI, with seven layers.",
+      "sources": [
+       {
+        "title": "CSA: MAESTRO agentic AI threat modeling (2025)",
+        "url": "https://cloudsecurityalliance.org/articles/agentic-ai-threat-modeling-framework-maestro"
+       }
+      ]
+     },
+     {
+      "term": "MITRE ATLAS",
+      "text": "A living knowledge base of adversary tactics and techniques, modeled after ATT&CK.",
+      "sources": [
+       {
+        "title": "MITRE ATLAS fact sheet",
+        "url": "https://atlas.mitre.org/pdf-files/MITRE_ATLAS_Fact_Sheet.pdf"
+       }
+      ]
+     },
+     {
+      "term": "Secure AIDLC",
+      "text": "NIST SP 800-218A (July 2024) extends the SSDF with practices for AI model development.",
+      "sources": [
+       {
+        "title": "NIST SP 800-218A (July 2024)",
+        "url": "https://csrc.nist.gov/pubs/sp/800/218/a/final"
+       }
+      ]
+     },
+     {
+      "term": "Rollouts",
+      "text": "Canary: a small share of users first. Blue/green: switch between two full environments. Shadow: copies of traffic, answers not used."
+     },
+     {
+      "term": "Licenses",
+      "text": "Open weights aren't open use. Llama 2 requires a separate license above 700M monthly active users and bars using its outputs to improve other LLMs.",
+      "sources": [
+       {
+        "title": "Meta: Llama 2 Community License",
+        "url": "https://ai.meta.com/llama/license/"
+       }
+      ]
+     },
+     {
+      "term": "Red teaming",
+      "text": "Get written authorization and scope first. AI red teaming isn't safety benchmarking; combine automation with people.",
+      "sources": [
+       {
+        "title": "Microsoft AI Red Team: Lessons from red teaming 100 GenAI products",
+        "url": "https://arxiv.org/abs/2501.07238"
+       }
+      ]
+     },
+     {
+      "term": "Findings",
+      "text": "Report success rates over repeated attempts, with conditions and reproduction steps. Separate vulnerabilities from model limitations."
+     },
+     {
+      "term": "Mitigation limits",
+      "text": "Adversarial training improves robustness but isn't complete protection. OpenAI withdrew its AI-text classifier for low accuracy.",
+      "sources": [
+       {
+        "title": "Madry et al., Towards Deep Learning Models Resistant to Adversarial Attacks",
+        "url": "https://arxiv.org/abs/1706.06083v4"
+       },
+       {
+        "title": "OpenAI: AI-written text classifier (withdrawn July 20, 2023)",
+        "url": "https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/"
+       }
+      ]
+     },
+     {
+      "term": "Residual risk",
+      "text": "Regression test every fix, then monitor what's left and give it an owner."
+     }
+    ]
+   },
+   {
+    "title": "OWASP Top 10 for LLM Applications",
+    "domain": "",
+    "items": [
+     {
+      "term": "2025 edition",
+      "text": "LLM01 Prompt Injection · LLM02 Sensitive Information Disclosure · LLM03 Supply Chain · LLM04 Data and Model Poisoning · LLM05 Improper Output Handling · LLM06 Excessive Agency · LLM07 System Prompt Leakage · LLM08 Vector and Embedding Weaknesses · LLM09 Misinformation · LLM10 Unbounded Consumption.",
+      "sources": [
+       {
+        "title": "OWASP Top 10 for LLM Applications 2025",
+        "url": "https://genai.owasp.org/llm-top-10/"
+       }
+      ]
+     },
+     {
+      "term": "2026 edition",
+      "text": "Published Aug 4, 2026: 01 Prompt Injection · 02 Sensitive Information Disclosure · 03 Excessive Agency · 04 Supply Chain · 05 Data and Model Poisoning · 06 Unbounded Consumption · 07 Misinformation · 08 Hidden Context Exposure · 09 Vector and Embedding Weaknesses · 10 Improper Output Handling. Check which year a question names.",
+      "sources": [
+       {
+        "title": "OWASP Top 10 for LLM Applications 2026 (project README)",
+        "url": "https://raw.githubusercontent.com/GenAI-Security-Project/GenAI-LLM-Top10/main/README.md"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "reminders": [
+   "Read the whole question and every option before answering.",
+   "Watch the qualifier: FIRST, BEST, MOST, LEAST.",
+   "Prefer controls enforced outside the model over instructions to the model.",
+   "If harm is happening now, contain first. If not, assess and govern before a quick technical fix.",
+   "Place the attack in time: training or inference.",
+   "Know each framework's job: NIST AI RMF is voluntary guidance, ISO/IEC 42001 sets auditable requirements, the EU AI Act is law, OWASP and MITRE ATLAS are taxonomies.",
+   "Check the year on any OWASP or regulation reference."
+  ]
+ }
 }
