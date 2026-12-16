@@ -315,6 +315,11 @@ body.focus .top-inner{padding-bottom:1rem}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .big-done{font-family:var(--sans);font-weight:800;font-size:3rem;line-height:1;color:var(--gold)}
 @media (prefers-reduced-motion:no-preference){.progress i{transition:width .25s ease}.opt{transition:border-color .12s,background .12s}}
+.exam-switch{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1rem}
+.exam-switch .chip{cursor:pointer;font:inherit}
+.exam-switch .chip.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+details.scenario{border:1px solid var(--line2);border-left:4px solid var(--gold);border-radius:6px;padding:.6rem .8rem;margin:0 0 1rem;background:var(--surface)}
+details.scenario summary{cursor:pointer} details.scenario p{margin:.5rem 0 0;color:var(--muted)}
 /* Cram sheet */
 .cram-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
 .cram-sec{margin:1.4rem 0 0}
@@ -578,7 +583,7 @@ function switchDialog(){
 function setProfile(id){ profileId = id; store.set(K.profile, id); loadActive(); renderWho(); go("dashboard"); }
 
 /* ---------- packs ---------- */
-const builtIn = [JSON.parse(document.getElementById("default-pack").textContent)];
+const builtIn = (() => { const d = JSON.parse(document.getElementById("default-pack").textContent); return (Array.isArray(d) ? d : [d]).filter(p => p && typeof p === "object" && !Array.isArray(p)); })();
 let pack, progress, session, timerId = null;
 let currentView = "dashboard";
 try{ const h = (location.hash || "").slice(1); if(h) currentView = h.split("/")[0]; }catch(e){}
@@ -596,6 +601,7 @@ function allPacks(){
 function indexPack(p){
   const M = () => Object.create(null);
   p._dom = M(); p._sub = M(); p._ref = M(); p._q = M(); p._lesson = M(); p._card = M();
+  p._scn = M(); (Array.isArray(p.scenarios) ? p.scenarios : []).forEach(x => { if(x && typeof x.id === "string") p._scn[x.id] = {title: String(x.title || ""), text: String(x.text || "")}; });
   p.lessons = p.lessons || []; p.guides = p.guides || []; p.flashcards = p.flashcards || []; p.traps = p.traps || []; p.references = p.references || [];
   p.domains.forEach(d => { p._dom[d.id] = d; d.subdomains.forEach(s => { p._sub[s.id] = Object.assign({}, s, {domain:d.id}); }); });
   p.references.forEach(r => { p._ref[r.id] = r; });
@@ -650,6 +656,8 @@ function validatePack(p){
     if(l[k] != null && !(Array.isArray(l[k]) && l[k].every(isObj))) errs.push(`Lesson ${i + 1}: "${k}" must be a list of objects.`); }); });
   if(p.questions.some(q => isObj(q) && q.sources != null && !Array.isArray(q.sources))) errs.push("Question sources must be lists.");
   if(p.cram != null && (!isObj(p.cram) || (p.cram.sections != null && !(Array.isArray(p.cram.sections) && p.cram.sections.every(x => isObj(x) && (x.items == null || (Array.isArray(x.items) && x.items.every(isObj))))))) || (isObj(p.cram) && p.cram.reminders != null && !Array.isArray(p.cram.reminders))) errs.push('"cram" must be an object with a list of sections.');
+  if(p.scenarios != null && !(Array.isArray(p.scenarios) && p.scenarios.every(x => isObj(x) && typeof x.id === "string" && typeof x.title === "string" && typeof x.text === "string"))) errs.push('"scenarios" must be a list of objects with id, title and text.');
+  if(p.examOwner != null && typeof p.examOwner !== "string") errs.push('"examOwner" must be text.');
   (p.traps || []).forEach((t, i) => { if(isObj(t) && t.sources != null && !(Array.isArray(t.sources) && t.sources.every(isObj))) errs.push(`Trap pattern ${i + 1}: "sources" must be a list of objects.`); });
   if(p.questions.length > 20000) errs.push("A pack can hold at most 20,000 questions.");
   if(errs.length) return errs.slice(0, 12);
@@ -895,6 +903,7 @@ function dashboard(){
       <div class="row" style="margin-top:.8rem"><button class="btn gold" id="ban-ok">Got it</button><a class="btn quiet" href="#disclosure">Full disclosure</a></div></div></div>`;
   $app.innerHTML = `
     <h1 class="sr">Dashboard</h1>
+    ${examSwitchHtml()}
     ${banner}
     <div class="hero">
       <div class="hero-main">
@@ -1240,6 +1249,7 @@ function sessionView(){
         ${isExam ? `<span class="timer" id="timer" aria-label="Time remaining">${fmtTime((s.endsAt - Date.now()) / 1000)}</span>` : dots}</div>
       <div class="progress" aria-hidden="true"><i style="width:${(s.i / s.items.length) * 100}%"></i></div>
       ${isExam ? "" : `<div class="tag">${esc(sub.id)} ${esc(sub.name)}</div>`}
+      ${scenarioHtml(q)}
       <p class="stem" id="stem">${esc(q.stem)}</p>
       <ul class="opts" role="radiogroup" aria-labelledby="stem">${optHtml}</ul>
       ${fb}
@@ -1350,7 +1360,7 @@ function resultsView(){
   const review = items.map(it => {
     const q = pack._q[it.id], ok = it.pick === q.answer;
     return {ok, html:`<div class="review-item"><p class="tag">${esc(q.subdomain)} ${esc(pack._sub[q.subdomain].name)} · <span class="${ok ? "mark-ok" : "mark-bad"}">${ok ? "Correct" : it.pick == null ? "Not answered" : "Incorrect"}</span></p>
-      <p><b>${esc(q.stem)}</b></p>
+      ${scenarioHtml(q, true)}<p><b>${esc(q.stem)}</b></p>
       ${!ok && it.pick != null ? `<p>Your answer: ${esc(q.options[it.pick])}</p>` : ""}
       <p>Correct answer: ${esc(q.options[q.answer])}</p>
       <p class="small">${esc(q.explanation || "")} ${pack._lesson[q.subdomain] ? `<a href="#lesson/${esc(q.subdomain)}">Lesson ${esc(q.subdomain)}</a>` : ""}</p>${whyWrongHtml(q, null, it.pick)}${whereHtml(q)}<p class="small" style="color:var(--dim)">Question id ${esc(q.id)} · <a href="${questionReportHref(q)}">Report a problem</a></p></div>`};
@@ -1439,6 +1449,14 @@ function recallCard(){
   $("#rc-end").addEventListener("click", () => { recallI = recallQ.length; recallCard(); });
 }
 
+/* ---------- scenarios: shared context for a group of questions ---------- */
+function scenarioHtml(q, compact){
+  if(typeof q.scenario !== "string" || !pack._scn || !Object.prototype.hasOwnProperty.call(pack._scn, q.scenario)) return "";
+  const sc = pack._scn[q.scenario];
+  return compact ? `<p class="small" style="margin:0 0 .3rem"><b>Scenario:</b> ${esc(sc.title)}</p>`
+    : `<details class="scenario" open><summary><b>Scenario:</b> ${esc(sc.title)}</summary><p>${esc(sc.text)}</p></details>`;
+}
+
 /* ---------- cram sheet ---------- */
 function cramView(){
   const c = pack.cram && typeof pack.cram === "object" && !Array.isArray(pack.cram) ? pack.cram : null;
@@ -1463,10 +1481,10 @@ function cramView(){
       <button class="btn gold no-print" id="cram-print">Print or save as PDF</button></div>
     ${str(c.intro) ? `<p class="lede">${esc(c.intro)}</p>` : ""}
     <section class="cram-sec"><h2>Exam at a glance</h2><ul class="cram-ul">${facts.join("")}</ul>${weights ? `<p class="small" style="margin:.4rem 0 .2rem">Domain weights</p><ul class="cram-ul cram-cols">${weights}</ul>` : ""}</section>
-    ${rem ? `<section class="cram-sec"><h2>Last-hour reminders</h2><p class="small" style="margin:0 0 .3rem">Study advice, not ISC2 guidance.</p><ul class="cram-ul">${rem}</ul></section>` : ""}
+    ${rem ? `<section class="cram-sec"><h2>Last-hour reminders</h2><p class="small" style="margin:0 0 .3rem">Study advice, not guidance from ${esc(pack.examOwner || "the exam’s owner")}.</p><ul class="cram-ul">${rem}</ul></section>` : ""}
     ${sections}
     ${traps ? `<section class="cram-sec"><h2>Trap patterns</h2><p class="small" style="margin:0 0 .3rem">Study advice. Examples are made up for teaching.</p><ol class="cram-ul">${traps}</ol></section>` : ""}
-    <p class="small cram-legal">Unofficial study aid. Not affiliated with, endorsed by or reviewed by ISC2. Contains no exam content. Provided “as is”; not legal advice. © 2026 Mari K. Galloway (A&amp;M Strategies). Study content licensed CC BY-SA 4.0.</p>
+    <p class="small cram-legal">Unofficial study aid. Not affiliated with, endorsed by or reviewed by ${esc(pack.examOwner || "the exam’s owner")}. Contains no exam content. Provided “as is”; not legal advice. © 2026 Mari K. Galloway (A&amp;M Strategies). Study content licensed CC BY-SA 4.0.</p>
     ${refs.length ? `<section class="cram-sec cram-refs"><h2>Sources</h2><ol>${refs.map(r => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${esc(r.t)}</a></li>`).join("")}</ol></section>` : ""}
   </div>`;
   document.getElementById("cram-print").addEventListener("click", () => { try{ window.print(); }catch(e){} });
@@ -1479,7 +1497,7 @@ function trapSources(t){
 }
 function trapsView(){
   $app.innerHTML = `<h1>Trap patterns</h1>
-    <p class="lede">Common patterns behind plausible wrong answers. They are study advice written for this app, not guidance published by ISC2. Where a pattern rests on a fact, its source is linked. Each lesson also names a trap for its subdomain.</p>
+    <p class="lede">Common patterns behind plausible wrong answers. They are study advice written for this app, not guidance published by ${esc(pack.examOwner || "the exam’s owner")}. Where a pattern rests on a fact, its source is linked. Each lesson also names a trap for its subdomain.</p>
     ${pack.traps.length ? pack.traps.map((t, i) => `<div class="card"><p class="mono" style="color:var(--gold);margin:0 0 .3rem">Pattern ${i + 1}</p><h3 style="margin:0 0 .3rem">${esc(t.title)}</h3><p style="margin:0">${esc(t.body)}</p>${typeof t.example === "string" && t.example ? `<p class="small" style="margin:.5rem 0 0"><b>Example:</b> ${esc(t.example)}</p>` : ""}${trapSources(t)}</div>`).join("") : `<div class="empty">No trap patterns in this pack yet.</div>`}`;
 }
 
@@ -1622,7 +1640,7 @@ function disclosureView(){
       <li>Lessons, questions and flashcards were written for this trainer. They are not taken from the real exam or copied from the reference books. ${esc(pack.reviewNote || "")} Fact-checking reduces errors but can’t guarantee there are none; report anything that looks wrong.</li>
       <li>Content was drafted with the help of an AI model (Claude, by Anthropic) and checked against the sources it cites.</li>
       <li>Summaries of laws and standards are for exam study, not legal or compliance advice. Laws change; check the current official text.</li>
-      <li>Traps, study tips and trap patterns are study advice written for this trainer, not guidance from ISC2.</li>
+      <li>Traps, study tips and trap patterns are study advice written for this trainer, not guidance from ${esc(pack.examOwner || "the exam’s owner")}.</li>
       <li>The trainer is provided “as is”, without warranty of any kind.</li>
       <li>Using it can’t guarantee a passing result, and it doesn’t replace the official outline, the references or hands-on experience.</li>
       <li>After you sit the exam you are bound by the candidate confidentiality agreement. Don’t add or share real exam content here.</li>
@@ -1630,7 +1648,7 @@ function disclosureView(){
       <li>Your progress stays in this browser on this device. Nothing is sent to a server.</li>
     </ul>
     <h2>License</h2>
-    <p>App code: MIT License. Study content (questions, lessons, flashcards, trap patterns and the cram sheet): Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). The minifig images are Mari K. Galloway’s personal likeness: all rights reserved. ISC2 and other names belong to their owners. © 2026 Mari K. Galloway (A&amp;M Strategies). <a href="https://github.com/galloway03/ai-security-trainer/blob/main/LICENSING.md" target="_blank" rel="noopener noreferrer">Licensing details</a> · <a href="https://github.com/galloway03/ai-security-trainer/blob/main/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">Full disclaimer</a></p>
+    <p>App code: MIT License. Study content (questions, lessons, flashcards, trap patterns and the cram sheet): Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0). The minifig images are Mari K. Galloway’s personal likeness: all rights reserved. Exam names, and other trademarks belong to their owners. © 2026 Mari K. Galloway (A&amp;M Strategies). <a href="https://github.com/galloway03/ai-security-trainer/blob/main/LICENSING.md" target="_blank" rel="noopener noreferrer">Licensing details</a> · <a href="https://github.com/galloway03/ai-security-trainer/blob/main/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">Full disclaimer</a></p>
     <h2>Found a mistake?</h2>
     <p>Email it in from the <a href="#feedback">Feedback</a> page, or use “Report a problem” under any answer.</p>
     <h2>Found a security problem?</h2>
@@ -1793,6 +1811,13 @@ async function loadPackText(text){
   store.set(K.active, p.id); loadActive(); say(`Loaded ${p.name}.`); packsView();
 }
 function switchPack(id){ store.set(K.active, id); loadActive(); go("dashboard"); say(`Switched to ${pack.name}.`); }
+function examSwitchHtml(){
+  const list = allPacks();
+  if(list.length < 2) return "";
+  return `<div class="exam-switch" role="group" aria-label="Choose your exam"><span class="mono">Exam</span>${list.map(p =>
+    `<button class="chip${p.id === pack.id ? " on" : ""}" data-exam="${esc(p.id)}" aria-pressed="${p.id === pack.id}">${esc(p.shortName || p.name)}</button>`).join("")}</div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-exam]"); if(b && b.dataset.exam !== pack.id && allPacks().some(p => p.id === b.dataset.exam)) switchPack(b.dataset.exam); });
 
 /* ---------- fly-out menu ---------- */
 const byId = id => document.getElementById(id);
