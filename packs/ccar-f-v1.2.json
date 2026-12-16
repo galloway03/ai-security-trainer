@@ -974,6 +974,14 @@
    ],
    "sections": [
     {
+     "title": "New in v1.2",
+     "body": "These items are in the v1.2 exam guide. A video walkthrough of the December update names them as new; the v1.1 guide itself wasn't available to compare.",
+     "bullets": [
+      "Permission rules in settings files and hooks count as enforced configuration.",
+      "Choosing between a CLAUDE.md instruction, a permission rule and a hook: preference, prohibition, or an action that must run every time."
+     ]
+    },
+    {
      "title": "Guidance versus enforcement",
      "body": "The docs say Claude treats CLAUDE.md as context, not enforced configuration. Permission rules in settings files are enforced by Claude Code, not the model, and are checked in the order deny, then ask, then allow; the first match wins. Hooks run your own code at fixed points, so they suit actions that must happen every time, such as running a formatter after each edit."
     }
@@ -1009,6 +1017,10 @@
     {
      "title": "Claude Code docs: Configure permissions",
      "url": "https://code.claude.com/docs/en/permissions.md"
+    },
+    {
+     "title": "Manifold AI Learning (Nachiketh Murthy), YouTube walkthrough of Claude Architect guide v1.2 changes, Dec 2026",
+     "url": "https://youtu.be/Sj-gkbIDhio"
     }
    ]
   },
@@ -1239,6 +1251,15 @@
    ],
    "sections": [
     {
+     "title": "New in v1.2",
+     "body": "These items are in the v1.2 exam guide. A video walkthrough of the December update names them as new; the v1.1 guide itself wasn't available to compare.",
+     "bullets": [
+      "--max-turns and --max-budget-usd to cap a non-interactive run's turns and spend.",
+      "--system-prompt (replace the default) versus --append-system-prompt (add to it).",
+      "REVIEW.md as repository instructions used only for code review."
+     ]
+    },
+    {
      "title": "Review instructions",
      "body": "Claude Code's Code Review reads CLAUDE.md as project context and REVIEW.md as review-only instructions. The docs' example REVIEW.md caps nits, skips generated files, and lists checks to always run. The local /code-review command also follows the root REVIEW.md in Claude Code v2.1.333 or later.\n\nWhen re-reviewing after new commits, include the previous findings and ask for only new or still-open issues. For test generation, include the existing tests so Claude doesn't repeat covered cases."
     }
@@ -1278,6 +1299,10 @@
     {
      "title": "Claude Code docs: Customize Code Review (REVIEW.md)",
      "url": "https://code.claude.com/docs/en/code-review-customize.md"
+    },
+    {
+     "title": "Manifold AI Learning (Nachiketh Murthy), YouTube walkthrough of Claude Architect guide v1.2 changes, Dec 2026",
+     "url": "https://youtu.be/Sj-gkbIDhio"
     }
    ]
   },
@@ -1606,6 +1631,14 @@
    ],
    "sections": [
     {
+     "title": "New in v1.2",
+     "body": "These items are in the v1.2 exam guide. A video walkthrough of the December update names them as new; the v1.1 guide itself wasn't available to compare.",
+     "bullets": [
+      "Sliding windows over long conversation history and retrieved results.",
+      "Tool definitions also take up context."
+     ]
+    },
+    {
      "title": "Position matters",
      "body": "Liu et al. (\"Lost in the Middle\") found that models do best when relevant information is near the start or end of the input, and worse when it sits in the middle of a long context. In Claude Code, the agent loop docs note that context accumulates every turn and that large tool outputs can use thousands of tokens at once."
     }
@@ -1641,6 +1674,10 @@
     {
      "title": "Claude Agent SDK docs: How the agent loop works",
      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md"
+    },
+    {
+     "title": "Manifold AI Learning (Nachiketh Murthy), YouTube walkthrough of Claude Architect guide v1.2 changes, Dec 2026",
+     "url": "https://youtu.be/Sj-gkbIDhio"
     }
    ]
   },
@@ -13065,6 +13102,41 @@
   "title": "11th hour cram sheet",
   "intro": "A last look before the exam. Facts link to the sources they were checked against. Items without a source, the reminders and the trap patterns are study advice written for this app, not guidance from Anthropic.",
   "sections": [
+   {
+    "title": "New in v1.2",
+    "items": [
+     {
+      "term": "3.1 Enforcement choice",
+      "text": "CLAUDE.md for preferences, permission rules for prohibitions, hooks for must-run actions. Permission rules and hooks are enforced configuration.",
+      "sources": [
+       {
+        "title": "Manifold AI Learning (Nachiketh Murthy), YouTube walkthrough of Claude Architect guide v1.2 changes, Dec 2026",
+        "url": "https://youtu.be/Sj-gkbIDhio"
+       }
+      ]
+     },
+     {
+      "term": "3.6 CI flags",
+      "text": "--max-turns, --max-budget-usd, --system-prompt (replace), --append-system-prompt (add), and REVIEW.md for review-only rules.",
+      "sources": [
+       {
+        "title": "Manifold AI Learning (Nachiketh Murthy), YouTube walkthrough of Claude Architect guide v1.2 changes, Dec 2026",
+        "url": "https://youtu.be/Sj-gkbIDhio"
+       }
+      ]
+     },
+     {
+      "term": "5.1 Context",
+      "text": "Sliding windows over history and retrieved results; tool definitions use context too.",
+      "sources": [
+       {
+        "title": "Manifold AI Learning (Nachiketh Murthy), YouTube walkthrough of Claude Architect guide v1.2 changes, Dec 2026",
+        "url": "https://youtu.be/Sj-gkbIDhio"
+       }
+      ]
+     }
+    ]
+   },
    {
     "title": "D1 Agentic architecture and orchestration (27%)",
     "domain": "D1",

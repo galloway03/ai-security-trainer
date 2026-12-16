@@ -13,9 +13,28 @@ lessons, refs = [], {pack_base.GUIDE["id"]: pack_base.GUIDE}
 questions = []
 for name in QUESTION_MODULES:
     questions += importlib.import_module(name).B.items
+# What changed in v1.2. Each item is in the v1.2 guide text; that it is new comes from a video
+# walkthrough (transcript shared by Mimi), because the v1.1 guide itself wasn't available to compare.
+VIDEO = {"title": "Manifold AI Learning (Nachiketh Murthy), YouTube walkthrough of Claude Architect guide v1.2 changes, Dec 2026",
+         "url": "https://youtu.be/Sj-gkbIDhio"}
+NEW_NOTE = ("These items are in the v1.2 exam guide. A video walkthrough of the December update names them as new; "
+            "the v1.1 guide itself wasn't available to compare.")
+NEW_V12 = {
+ "3.1": ["Permission rules in settings files and hooks count as enforced configuration.",
+         "Choosing between a CLAUDE.md instruction, a permission rule and a hook: preference, prohibition, or an action that must run every time."],
+ "3.6": ["--max-turns and --max-budget-usd to cap a non-interactive run's turns and spend.",
+         "--system-prompt (replace the default) versus --append-system-prompt (add to it).",
+         "REVIEW.md as repository instructions used only for code review."],
+ "5.1": ["Sliding windows over long conversation history and retrieved results.",
+         "Tool definitions also take up context."],
+}
 for name in LESSON_MODULES:
     mod = importlib.import_module(name)
     for sid, body in mod.L.items():
+        body = dict(body)
+        if sid in NEW_V12:
+            body["sections"] = [{"title": "New in v1.2", "body": NEW_NOTE, "bullets": NEW_V12[sid]}] + body.get("sections", [])
+            body["sources"] = body.get("sources", []) + [VIDEO]
         lessons.append(dict(subdomain=sid, **body))
 
 pack = {
@@ -28,7 +47,10 @@ pack = {
                   "Where the guide and current docs differ, the lesson says so.",
  "reviewNote": "Questions, lessons, labs, flashcards and trap patterns were fact-checked against the exam guide v1.2 and Anthropic's docs on 2026-12-16.",
  "lessons": lessons, "labs": labs.LABS, "flashcards": extras.FLASHCARDS, "traps": extras.TRAPS, "questions": questions,
- "cram": {"title": "11th hour cram sheet", "intro": extras.CRAM_INTRO, "sections": extras.CRAM_SECTIONS, "reminders": extras.CRAM_REMINDERS},
+ "cram": {"title": "11th hour cram sheet", "intro": extras.CRAM_INTRO, "sections": [{"title": "New in v1.2", "items": [
+   {"term": "3.1 Enforcement choice", "text": "CLAUDE.md for preferences, permission rules for prohibitions, hooks for must-run actions. Permission rules and hooks are enforced configuration.", "sources": [VIDEO]},
+   {"term": "3.6 CI flags", "text": "--max-turns, --max-budget-usd, --system-prompt (replace), --append-system-prompt (add), and REVIEW.md for review-only rules.", "sources": [VIDEO]},
+   {"term": "5.1 Context", "text": "Sliding windows over history and retrieved results; tool definitions use context too.", "sources": [VIDEO]}]}] + extras.CRAM_SECTIONS, "reminders": extras.CRAM_REMINDERS},
 }
 out = os.path.join(HERE, "..", "..", "packs", "ccar-f-v1.2.json")
 with open(out, "w", encoding="utf-8", newline="\n") as f:
