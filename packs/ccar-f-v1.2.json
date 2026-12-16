@@ -1,0 +1,983 @@
+{
+ "schemaVersion": 1,
+ "id": "ccar-f-v1.2",
+ "name": "Claude Certified Architect – Foundations (CCAR-F) v1.2",
+ "shortName": "CCAR-F",
+ "version": "2026.12-draft",
+ "examOwner": "Anthropic",
+ "description": "Study pack for Anthropic's Claude Certified Architect – Foundations exam, built on exam guide v1.2.",
+ "exam": {
+  "itemCount": 60,
+  "timeLimitMinutes": 120,
+  "allowBack": true,
+  "allowFlag": true,
+  "passingPercent": null,
+  "notes": "60 scenario-based multiple-choice items in 120 minutes. 4 scenarios are drawn at random from a bank of 6. Pass mark: scaled score of 720 on a 100–1,000 scale; the score report also shows percent correct by domain. The guide doesn't say whether you can return to earlier items, so practice exams here let you."
+ },
+ "domains": [
+  {
+   "id": "D1",
+   "name": "Agentic Architecture & Orchestration",
+   "weight": 27,
+   "subdomains": [
+    {
+     "id": "1.1",
+     "name": "Design and implement agentic loops for autonomous task execution"
+    },
+    {
+     "id": "1.2",
+     "name": "Orchestrate multi-agent systems with coordinator-subagent patterns"
+    },
+    {
+     "id": "1.3",
+     "name": "Configure subagent invocation, context passing, and spawning"
+    },
+    {
+     "id": "1.4",
+     "name": "Implement multi-step workflows with enforcement and handoff patterns"
+    },
+    {
+     "id": "1.5",
+     "name": "Apply Agent SDK hooks for tool call interception and data normalization"
+    },
+    {
+     "id": "1.6",
+     "name": "Design task decomposition strategies for complex workflows"
+    },
+    {
+     "id": "1.7",
+     "name": "Manage session state, resumption, and forking"
+    }
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "Tool Design & MCP Integration",
+   "weight": 18,
+   "subdomains": [
+    {
+     "id": "2.1",
+     "name": "Design effective tool interfaces with clear descriptions and boundaries"
+    },
+    {
+     "id": "2.2",
+     "name": "Implement structured error responses for MCP tools"
+    },
+    {
+     "id": "2.3",
+     "name": "Distribute tools appropriately across agents and configure tool choice"
+    },
+    {
+     "id": "2.4",
+     "name": "Integrate MCP servers into Claude Code and agent workflows"
+    },
+    {
+     "id": "2.5",
+     "name": "Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively"
+    }
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "Claude Code Configuration & Workflows",
+   "weight": 20,
+   "subdomains": [
+    {
+     "id": "3.1",
+     "name": "Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization"
+    },
+    {
+     "id": "3.2",
+     "name": "Create and configure custom slash commands and skills"
+    },
+    {
+     "id": "3.3",
+     "name": "Apply path-specific rules for conditional convention loading"
+    },
+    {
+     "id": "3.4",
+     "name": "Determine when to use plan mode vs direct execution"
+    },
+    {
+     "id": "3.5",
+     "name": "Apply iterative refinement techniques for progressive improvement"
+    },
+    {
+     "id": "3.6",
+     "name": "Integrate Claude Code into CI/CD pipelines"
+    }
+   ]
+  },
+  {
+   "id": "D4",
+   "name": "Prompt Engineering & Structured Output",
+   "weight": 20,
+   "subdomains": [
+    {
+     "id": "4.1",
+     "name": "Design prompts with explicit criteria to improve precision and reduce false positives"
+    },
+    {
+     "id": "4.2",
+     "name": "Apply few-shot prompting to improve output consistency and quality"
+    },
+    {
+     "id": "4.3",
+     "name": "Enforce structured output using tool use and JSON schemas"
+    },
+    {
+     "id": "4.4",
+     "name": "Implement validation, retry, and feedback loops for extraction quality"
+    },
+    {
+     "id": "4.5",
+     "name": "Design efficient batch processing strategies"
+    },
+    {
+     "id": "4.6",
+     "name": "Design multi-instance and multi-pass review architectures"
+    }
+   ]
+  },
+  {
+   "id": "D5",
+   "name": "Context Management & Reliability",
+   "weight": 15,
+   "subdomains": [
+    {
+     "id": "5.1",
+     "name": "Manage conversation context to preserve critical information across long interactions"
+    },
+    {
+     "id": "5.2",
+     "name": "Design effective escalation and ambiguity resolution patterns"
+    },
+    {
+     "id": "5.3",
+     "name": "Implement error propagation strategies across multi-agent systems"
+    },
+    {
+     "id": "5.4",
+     "name": "Manage context effectively in large codebase exploration"
+    },
+    {
+     "id": "5.5",
+     "name": "Design human review workflows and confidence calibration"
+    },
+    {
+     "id": "5.6",
+     "name": "Preserve information provenance and handle uncertainty in multi-source synthesis"
+    }
+   ]
+  }
+ ],
+ "scenarios": [
+  {
+   "id": "s1",
+   "title": "Customer support resolution agent",
+   "domains": [
+    "D1",
+    "D2",
+    "D5"
+   ],
+   "text": "An Agent SDK support agent resolves ambiguous requests such as returns, billing disputes and account problems. It reaches backend systems through custom MCP tools (get_customer, lookup_order, process_refund, escalate_to_human). The goal is at least 80% first-contact resolution while escalating when it should."
+  },
+  {
+   "id": "s2",
+   "title": "Code generation with Claude Code",
+   "domains": [
+    "D3",
+    "D5"
+   ],
+   "text": "A team uses Claude Code for generating, refactoring, debugging and documenting code. You're fitting it into the team's workflow with custom slash commands and CLAUDE.md configuration, and deciding when to plan first versus execute directly."
+  },
+  {
+   "id": "s3",
+   "title": "Multi-agent research system",
+   "domains": [
+    "D1",
+    "D2",
+    "D5"
+   ],
+   "text": "An Agent SDK coordinator delegates to specialized subagents for web search, document analysis, synthesis and report writing. The system researches a topic and produces a thorough report with citations."
+  },
+  {
+   "id": "s4",
+   "title": "Developer productivity tools",
+   "domains": [
+    "D2",
+    "D3",
+    "D1"
+   ],
+   "text": "An Agent SDK agent helps engineers explore unfamiliar or legacy code, generate boilerplate and automate repetitive work, using the built-in tools (Read, Write, Bash, Grep, Glob) plus MCP servers."
+  },
+  {
+   "id": "s5",
+   "title": "Claude Code in CI/CD",
+   "domains": [
+    "D3",
+    "D4"
+   ],
+   "text": "Claude Code runs inside a CI/CD pipeline to review code, generate tests and comment on pull requests. Prompts must give actionable feedback with few false positives."
+  },
+  {
+   "id": "s6",
+   "title": "Structured data extraction",
+   "domains": [
+    "D4",
+    "D5"
+   ],
+   "text": "A Claude system pulls information out of unstructured documents, validates it against JSON schemas, handles edge cases gracefully and feeds downstream systems, while keeping accuracy high."
+  }
+ ],
+ "references": [
+  {
+   "id": "ccarf-guide-v1.2",
+   "title": "Claude Certified Architect – Foundations Exam Guide, Version 1.2",
+   "authors": "Anthropic",
+   "publisher": "Anthropic (Claude Certification Program)",
+   "date": "2026-12"
+  }
+ ],
+ "referenceNote": "Lessons follow the task statements in the exam guide v1.2 and link to the Anthropic docs used to check them. Where the guide and current docs differ, the lesson says so.",
+ "reviewNote": "Draft. Lessons and labs were checked against Anthropic's docs in December 2026. Questions are not written yet.",
+ "lessons": [
+  {
+   "subdomain": "1.1",
+   "summary": "An agent is a loop: call Claude, run the tools it asks for, send back the results, repeat. stop_reason tells you whether to keep going.",
+   "points": [
+    "When stop_reason is \"tool_use\", run each requested tool and send the results back in the next message. When it is \"end_turn\", Claude is done.",
+    "Tool results go back into the conversation, so Claude can reason about what it just learned before choosing the next step.",
+    "In an agent, Claude picks the next tool from what it has seen so far. In a fixed workflow, your code decides the order ahead of time.",
+    "A turn limit (max_turns) or spend limit (max_budget_usd) is a safety net for runaway loops, not the normal way to finish."
+   ],
+   "traps": [
+    "Ending the loop because the reply sounds finished (\"done\", \"all set\") or because it contains text. Claude can write text and ask for a tool in the same reply.",
+    "Using an iteration cap as the main stop signal. It cuts off work that was going fine."
+   ],
+   "tip": "If an option ends the loop by reading words in the reply, it's almost always wrong. Look for the one that checks stop_reason.",
+   "references": [
+    "ccarf-guide-v1.2"
+   ],
+   "sections": [
+    {
+     "title": "One pass through the loop",
+     "body": "Your code sends the conversation and the tool definitions. Claude answers with text, tool requests, or both. If it asked for tools, your code runs them and adds a tool_result for each one, matched by tool_use_id. Then it calls Claude again.\n\nIn the Agent SDK this loop is built in. It keeps going until Claude replies with no tool calls, then returns a result message with the final text, cost and session ID.",
+     "bullets": [
+      "\"tool_use\": run the tools, add results, call again.",
+      "\"end_turn\": show the final answer.",
+      "Other values such as \"max_tokens\" or \"refusal\" need their own handling, not another blind loop."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "title": "The reply that sounded finished",
+     "scenario": "A support agent's loop stops whenever the reply contains the word \"done\". A customer asks for a refund. Claude writes \"Done checking the order, now I'll process the refund\" and asks for process_refund in the same reply. The loop stops, and the refund never happens.",
+     "takeaway": "End the loop on stop_reason, not on wording."
+    }
+   ],
+   "code": [
+    {
+     "title": "Wording versus stop_reason",
+     "intro": "Three scripted turns. Stopping on the word \"done\" quits early; stopping on stop_reason finishes the job.",
+     "language": "Python",
+     "code": "# Why stop_reason, not the reply's wording, should end the loop.\n# Each turn is (stop_reason, text). Turn 1 sounds finished but\n# still asks for a tool.\nturns = [\n    (\"tool_use\", \"Done checking the order. Now I'll look up the refund.\"),\n    (\"tool_use\", \"\"),\n    (\"end_turn\", \"Your refund of $40 was issued.\"),\n]\n\ndef stop_on_words(turns):            # anti-pattern\n    for n, (_, text) in enumerate(turns, 1):\n        if \"done\" in text.lower():\n            return n\n\ndef stop_on_reason(turns):           # what the API tells you\n    for n, (reason, _) in enumerate(turns, 1):\n        if reason != \"tool_use\":     # end_turn, max_tokens, refusal...\n            return n, reason\n\nprint(\"Stops on wording at turn\", stop_on_words(turns),\n      \"- the refund never happens\")\nprint(\"Stops on stop_reason at turn %d (%s)\" % stop_on_reason(turns))",
+     "output": "Stops on wording at turn 1 - the refund never happens\nStops on stop_reason at turn 3 (end_turn)",
+     "note": ""
+    }
+   ],
+   "terms": [
+    {
+     "term": "stop_reason",
+     "definition": "The field in Claude's reply that says why it stopped: for example tool_use (wants a tool run) or end_turn (finished)."
+    },
+    {
+     "term": "tool_result",
+     "definition": "The message block your code sends back with a tool's output, linked to the request by tool_use_id."
+    }
+   ],
+   "check": [
+    {
+     "q": "Claude's reply has a text block and a tool_use block, and stop_reason is \"tool_use\". What should the loop do?",
+     "a": "Run the tool, add the result, and call Claude again. The text doesn't mean it's finished."
+    },
+    {
+     "q": "Is max_turns a good way to end a normal run?",
+     "a": "No. It's a safety limit. A normal run ends when Claude stops asking for tools."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Claude Agent SDK docs: How the agent loop works",
+     "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md"
+    },
+    {
+     "title": "Claude API docs: How to implement tool use",
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use"
+    }
+   ]
+  },
+  {
+   "subdomain": "1.2",
+   "summary": "In a hub-and-spoke design, one coordinator plans the work, hands pieces to subagents, and combines what comes back. All traffic goes through the coordinator.",
+   "points": [
+    "The coordinator splits the task, decides which subagents to use, collects results, and handles their errors.",
+    "Subagents start with their own fresh context. They don't see the coordinator's conversation unless it's put in their prompt.",
+    "Pick subagents to fit the question. A simple question shouldn't run every stage of the pipeline.",
+    "Give each subagent a distinct slice (a subtopic or source type) to avoid duplicated work, and check the combined result for gaps."
+   ],
+   "traps": [
+    "Splitting a broad topic too narrowly, so whole areas never get researched.",
+    "Letting subagents talk to each other directly. You lose one place to watch, log and handle errors."
+   ],
+   "tip": "When a report misses whole areas, suspect how the coordinator split the task before blaming the subagents.",
+   "references": [
+    "ccarf-guide-v1.2"
+   ],
+   "sections": [
+    {
+     "title": "Why the coordinator sits in the middle",
+     "body": "Routing everything through one coordinator gives you a single place to see what happened, retry or skip failed work, and decide what each subagent gets to see. After the first round, the coordinator can review the draft, notice what's missing, and send targeted follow-up tasks before writing the final answer.\n\nAnthropic's write-up of its own research system describes a lead agent that plans and starts subagents to search different aspects in parallel. It also notes the cost: in their data, multi-agent systems used about 15 times the tokens of a chat."
+    }
+   ],
+   "examples": [
+    {
+     "title": "A report with a hole in it",
+     "scenario": "Asked about AI in the creative industries, the coordinator only creates subtasks for digital art and graphic design. Every subagent does good work, but music, writing and film never appear in the report.",
+     "takeaway": "Broad questions need broad decomposition. Check coverage before synthesis."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Coordinator (orchestrator)",
+     "definition": "The agent that plans, delegates to subagents, and combines their results."
+    },
+    {
+     "term": "Hub and spoke",
+     "definition": "A design where all messages between subagents pass through one central coordinator."
+    }
+   ],
+   "check": [
+    {
+     "q": "Subagents return excellent results but the report misses major subtopics. Where is the likely fault?",
+     "a": "In the coordinator's task split. It never asked anyone to cover those subtopics."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Claude Agent SDK docs: Subagents in the SDK",
+     "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    },
+    {
+     "title": "Anthropic Engineering: How we built our multi-agent research system",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    }
+   ]
+  },
+  {
+   "subdomain": "1.3",
+   "summary": "Subagents are started with a tool call, and the prompt you pass is all they know. Put the findings, file paths and goals they need right in it.",
+   "points": [
+    "Claude starts a subagent with the Agent tool. The guide calls it \"Task\": it was renamed in Claude Code v2.1.63, and some SDK messages still say \"Task\".",
+    "To let a coordinator start subagents without prompts, include the tool in allowedTools.",
+    "Each AgentDefinition has a description (when to use it), a prompt (its system prompt), and optionally tools and a model.",
+    "Start several subagents in one reply to run them at the same time. Pass data with structure, such as claim, source and date, so attribution survives."
+   ],
+   "traps": [
+    "Assuming a subagent can see the coordinator's earlier messages or a previous subagent's results.",
+    "Giving subagents step-by-step scripts instead of a goal and what \"good\" looks like."
+   ],
+   "tip": "If a subagent \"forgot\" something, ask whether it was ever in the subagent's prompt.",
+   "references": [
+    "ccarf-guide-v1.2"
+   ],
+   "sections": [
+    {
+     "title": "What a subagent receives",
+     "body": "A normal subagent gets its own system prompt, the prompt string from the Agent tool call, the project CLAUDE.md (when settings are loaded), and its tool definitions. It doesn't get the parent's conversation, tool results or system prompt. A fork is the exception: it copies the conversation so far.\n\nIn current versions a subagent runs in the background by default and its report arrives later. Claude waits when it needs the report for its next step, and you can ask it to wait in the prompt.",
+     "bullets": [
+      "Only channel from parent to child: the prompt string.",
+      "Only thing back: the subagent's final message.",
+      "Name differences: tool_use blocks say \"Agent\"; the system:init tool list still says \"Task\"."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "title": "The synthesis agent with nothing to synthesize",
+     "scenario": "A coordinator tells its synthesis subagent \"combine the findings above\". The subagent can't see anything above, so it writes a generic summary with no sources.",
+     "takeaway": "Paste the findings, with their sources, into the subagent's prompt."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Agent tool",
+     "definition": "The tool Claude uses to start a subagent. Called \"Task\" before Claude Code v2.1.63, and in the exam guide."
+    },
+    {
+     "term": "AgentDefinition",
+     "definition": "The SDK settings for one subagent type: description, prompt, and optional tools, model and more."
+    }
+   ],
+   "check": [
+    {
+     "q": "How do you make three research subagents run at once?",
+     "a": "Have the coordinator request all three in a single reply, not one per turn."
+    },
+    {
+     "q": "The guide says allowedTools must include \"Task\". What do current docs say?",
+     "a": "Use \"Agent\". The tool was renamed in Claude Code v2.1.63; some SDK messages still show \"Task\"."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Claude Agent SDK docs: Subagents in the SDK",
+     "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    }
+   ]
+  },
+  {
+   "subdomain": "1.4",
+   "summary": "If a step must always happen first, enforce it in code. Prompts make it likely; code makes it certain. When you hand off to a person, send a summary they can act on.",
+   "points": [
+    "A prompt such as \"always verify identity first\" works most of the time, but not every time. For money, identity or compliance, block the next tool in code until the earlier step has succeeded.",
+    "Example: refuse process_refund until get_customer has returned a verified customer ID.",
+    "Split a message with several problems into separate items, look into each, then answer once.",
+    "A human who takes over can't see the transcript. Give them the customer ID, what went wrong, amounts, and what you recommend."
+   ],
+   "traps": [
+    "Fixing a skipped verification step by making the prompt more forceful. It lowers the failure rate; it doesn't remove it.",
+    "Escalating with \"see the conversation above\". The person on the other end doesn't have it."
+   ],
+   "tip": "Words like \"always\", \"must\" or \"financial\" in a question point to an answer that enforces the rule in code.",
+   "references": [
+    "ccarf-guide-v1.2"
+   ],
+   "sections": [
+    {
+     "title": "Prompt guidance versus enforcement",
+     "body": "Claude Code's own docs make the same point about CLAUDE.md: it is treated as context, not enforced configuration, and to block an action regardless of what Claude decides you use a hook. The same logic applies in your own agents: put must-happen rules in code that runs before the tool, and keep prompts for guidance and judgment."
+    }
+   ],
+   "examples": [
+    {
+     "title": "Refunds to the wrong account",
+     "scenario": "Logs show the agent sometimes calls process_refund straight after the customer gives a name, skipping get_customer. A few refunds went to the wrong account with the same name.",
+     "takeaway": "Add a gate that blocks process_refund until a verified customer ID exists."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Prerequisite gate",
+     "definition": "Code that blocks a tool until an earlier step has succeeded."
+    },
+    {
+     "term": "Handoff summary",
+     "definition": "A short, structured note for the human taking over: who, what happened, amounts, and the recommended next step."
+    }
+   ],
+   "check": [
+    {
+     "q": "Verification is skipped in 8% of conversations. Strongest fix?",
+     "a": "A programmatic gate that blocks the refund tool until verification succeeds."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Claude Code docs: How Claude remembers your project",
+     "url": "https://code.claude.com/docs/en/memory.md"
+    },
+    {
+     "title": "Claude Agent SDK docs: Intercept and control agent behavior with hooks",
+     "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    }
+   ]
+  },
+  {
+   "subdomain": "1.5",
+   "summary": "Hooks are your code running at fixed points in the loop. PreToolUse can block a call; PostToolUse can clean up a result before Claude sees it.",
+   "points": [
+    "A PreToolUse hook can deny a call (permissionDecision \"deny\" with a reason). The tool never runs and Claude gets the reason instead.",
+    "A PostToolUse hook can add context (additionalContext) or replace the tool's output (updatedToolOutput) before Claude reads it.",
+    "Use a matcher such as \"Write|Edit\" or a tool name so the hook runs only for the tools you care about.",
+    "Hooks give guaranteed behavior; prompt instructions give likely behavior. Pick hooks when a rule must hold every time."
+   ],
+   "traps": [
+    "Asking the model to \"convert all dates to ISO 8601\" when tools return mixed formats. Normalize them in a hook instead.",
+    "Thinking a hook on Write and Edit also catches a file written by a Bash command. It doesn't unless Bash is matched too."
+   ],
+   "tip": "Block or redirect before the call: PreToolUse. Clean up or reshape after the call: PostToolUse.",
+   "references": [
+    "ccarf-guide-v1.2"
+   ],
+   "sections": [
+    {
+     "title": "Two kinds of interception",
+     "body": "Before a call, a hook sees the tool name and input. It can allow, deny, or ask for approval. That's where business rules go, such as stopping refunds over a set amount and sending them to a person.\n\nAfter a call, a hook sees the result. That's where you make data consistent: different tools may return Unix timestamps, ISO dates or numeric status codes. Converting them in one place means Claude always reasons over the same format.",
+     "bullets": [
+      "Hooks run in your app, outside Claude's context, so they don't use context space.",
+      "updatedToolOutput works for built-in and MCP tools; the older updatedMCPToolOutput only for MCP tools."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "title": "Three date formats",
+     "scenario": "Orders come back with Unix timestamps, billing with ISO 8601 strings, and shipping with a numeric status code. The agent sometimes compares them wrongly and tells customers a refund is late when it isn't.",
+     "takeaway": "Normalize all three in a PostToolUse hook."
+    }
+   ],
+   "code": [
+    {
+     "title": "Making tool results look the same",
+     "intro": "The kind of change a PostToolUse hook makes: one date format and readable status names, whichever tool answered.",
+     "language": "Python",
+     "code": "# A PostToolUse-style step: make dates and statuses from different\n# tools look the same before Claude reads them.\nfrom datetime import datetime, timezone\n\nSTATUS = {0: \"open\", 1: \"shipped\", 2: \"refunded\"}\n\ndef normalize(tool, result):\n    out = dict(result)\n    when = out.pop(\"ts\", None) or out.pop(\"updated\", None)\n    if isinstance(when, (int, float)):                 # Unix seconds\n        when = datetime.fromtimestamp(when, timezone.utc).isoformat()\n    out[\"updated_utc\"] = when\n    if isinstance(out.get(\"status\"), int):             # numeric code\n        out[\"status\"] = STATUS.get(out[\"status\"], \"unknown\")\n    return out\n\nraw = [(\"orders_api\", {\"id\": \"A1\", \"ts\": 1767225600, \"status\": 1}),\n       (\"billing_mcp\", {\"id\": \"B7\",\n                        \"updated\": \"2026-01-01T00:00:00+00:00\",\n                        \"status\": \"refunded\"})]\nfor tool, result in raw:\n    print(f\"{tool:<12}\", normalize(tool, result))",
+     "output": "orders_api   {'id': 'A1', 'status': 'shipped', 'updated_utc': '2026-01-01T00:00:00+00:00'}\nbilling_mcp  {'id': 'B7', 'status': 'refunded', 'updated_utc': '2026-01-01T00:00:00+00:00'}",
+     "note": ""
+    }
+   ],
+   "terms": [
+    {
+     "term": "PreToolUse",
+     "definition": "Hook event before a tool runs. Can allow, deny or ask."
+    },
+    {
+     "term": "PostToolUse",
+     "definition": "Hook event after a tool returns. Can add context or replace the output."
+    }
+   ],
+   "check": [
+    {
+     "q": "Refunds over $500 must always go to a human. Where does that rule belong?",
+     "a": "In a PreToolUse hook (or equivalent code) that blocks the call and starts the escalation."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Claude Agent SDK docs: Intercept and control agent behavior with hooks",
+     "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    },
+    {
+     "title": "Claude Agent SDK docs: How the agent loop works",
+     "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md"
+    }
+   ]
+  },
+  {
+   "subdomain": "1.6",
+   "summary": "Use a fixed chain of steps when the work is predictable. Let the agent plan as it goes when you can't know the steps up front.",
+   "points": [
+    "Prompt chaining runs fixed steps in order, each using the last one's output. It trades some speed for accuracy by making each step easier.",
+    "Dynamic decomposition makes new subtasks based on what it finds. It suits open-ended work such as investigating a bug or a legacy codebase.",
+    "For a large code review, check each file on its own, then do a separate pass for problems that cross files. One giant pass spreads attention too thin.",
+    "For an open-ended task, map the structure first, find the high-impact areas, then make a plan you update as you learn."
+   ],
+   "traps": [
+    "Using a rigid pipeline for an investigation whose next step depends on what you just found.",
+    "Reviewing 14 files in one pass and getting uneven, contradictory feedback."
+   ],
+   "tip": "Known steps: chain. Unknown steps: decompose as you go.",
+   "references": [
+    "ccarf-guide-v1.2"
+   ],
+   "sections": [
+    {
+     "title": "Two patterns from Anthropic's guidance",
+     "body": "Anthropic's \"Building effective agents\" describes prompt chaining as splitting a task into a sequence where each call works on the previous output, best when the task splits cleanly into fixed subtasks. It describes orchestrator-workers as a central model breaking down the task as it goes, best when you can't predict the subtasks, such as how many files a coding change will touch."
+    }
+   ],
+   "examples": [
+    {
+     "title": "Tests for a legacy codebase",
+     "scenario": "Asked to \"add thorough tests\" to an old codebase, an agent starts writing tests for the first file it sees. A better plan: map the modules, find the riskiest and most-used code, test that first, and adjust when hidden dependencies turn up.",
+     "takeaway": "Open-ended work needs a plan that changes with what you find."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Prompt chaining",
+     "definition": "A fixed sequence of model calls, each working on the previous output."
+    },
+    {
+     "term": "Dynamic decomposition",
+     "definition": "Creating subtasks during the work, based on what has been found so far."
+    }
+   ],
+   "check": [
+    {
+     "q": "A PR changes 14 files and the single-pass review is inconsistent. Better design?",
+     "a": "Review each file separately, then run a separate pass for issues that cross files."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Anthropic Engineering: Building effective agents",
+     "url": "https://www.anthropic.com/research/building-effective-agents"
+    },
+    {
+     "title": "Anthropic Engineering: How we built our multi-agent research system",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    }
+   ]
+  },
+  {
+   "subdomain": "1.7",
+   "summary": "Resume a session when its earlier context is still true. Fork it to try another approach. Start fresh with a summary when old tool results are out of date.",
+   "points": [
+    "In Claude Code, name a session (claude -n name, or /rename) and come back with claude --resume name.",
+    "In the Agent SDK, resume takes a session ID; continue picks the most recent session; fork_session (forkSession in TypeScript) makes a new branch and leaves the original unchanged.",
+    "Sessions save the conversation, not your files. A forked agent's file edits are real for every session in that folder.",
+    "If files changed since the last session, tell the resumed session exactly what changed, or start a new one with a short summary."
+   ],
+   "traps": [
+    "Resuming a session whose file reads are now wrong and trusting its old conclusions.",
+    "Thinking a fork protects your files. It only branches the conversation."
+   ],
+   "tip": "Mostly still true: resume. Want to compare two approaches: fork. Mostly out of date: start fresh with a summary.",
+   "references": [
+    "ccarf-guide-v1.2"
+   ],
+   "sections": [
+    {
+     "title": "Resume, fork or start over",
+     "body": "Resuming brings back everything from before: files read, analysis done, decisions made. That's ideal when little has changed. It's risky when the code has moved on, because Claude may reason from stale tool results.\n\nForking copies the history into a new session with its own ID, so you can try, say, two refactoring approaches from the same analysis. Starting fresh with a structured summary costs a little setup but avoids stale context.",
+     "bullets": [
+      "Claude Code CLI: claude --continue (latest), claude --resume (picker), claude --resume name.",
+      "Agent SDK: continue, resume=session_id, fork_session=True.",
+      "SDK sessions are stored under ~/.claude/projects/."
+     ]
+    }
+   ],
+   "examples": [
+    {
+     "title": "Yesterday's analysis, today's code",
+     "scenario": "You analyzed a module yesterday, then a teammate refactored two of its files overnight. Resuming as-is, Claude cites functions that no longer exist.",
+     "takeaway": "Tell it which files changed so it re-reads them, or start fresh with a summary."
+    }
+   ],
+   "terms": [
+    {
+     "term": "Resume",
+     "definition": "Continue a specific earlier session with its full history."
+    },
+    {
+     "term": "Fork",
+     "definition": "Start a new session from a copy of an existing one's history. The original stays as it was."
+    }
+   ],
+   "check": [
+    {
+     "q": "You want to compare two testing strategies from the same codebase analysis. Which session feature fits?",
+     "a": "Fork the session once for each strategy."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Claude Agent SDK docs: Work with sessions",
+     "url": "https://code.claude.com/docs/en/agent-sdk/sessions"
+    },
+    {
+     "title": "Claude Code docs: Sessions (name, resume, branch)",
+     "url": "https://code.claude.com/docs/en/sessions.md"
+    }
+   ]
+  }
+ ],
+ "labs": [
+  {
+   "id": "lab1",
+   "kind": "Lab 1 · Domains 1, 2, 5",
+   "title": "Build a support agent that uses tools and knows when to escalate",
+   "goal": "Practice the agent loop, clear tool descriptions, structured tool errors, and rules enforced in code.",
+   "subdomains": [
+    "1.1",
+    "1.4",
+    "1.5",
+    "2.1",
+    "2.2",
+    "5.2"
+   ],
+   "steps": [
+    {
+     "id": "l1s1",
+     "text": "Write 3 or 4 tools (for example get_customer, lookup_order, process_refund, escalate_to_human). Give two of them similar jobs, then write descriptions sharp enough that Claude can tell them apart: what each does, what it needs, and when not to use it."
+    },
+    {
+     "id": "l1s2",
+     "text": "Write the loop: send the request, read stop_reason, run the tools when it is \"tool_use\", add the results to the conversation, and stop when it is \"end_turn\"."
+    },
+    {
+     "id": "l1s3",
+     "text": "Make every tool error structured: a category (transient, validation, permission or business), an isRetryable flag, and a plain message. Check the agent retries transient errors and explains the others to the customer."
+    },
+    {
+     "id": "l1s4",
+     "text": "Add a check in code that runs before each tool call (like a PreToolUse hook). Block refunds until the customer is verified, and send refunds over a limit to a human instead."
+    },
+    {
+     "id": "l1s5",
+     "text": "Send a message with two or three problems at once. Check the agent splits them up, handles each one, and replies with one combined answer."
+    }
+   ],
+   "note": "The starter code runs on its own with a stand-in for Claude, so you can practice the logic without an API key. Doing the full lab with real Claude needs a Claude account or API key, which may cost money.",
+   "code": [
+    {
+     "title": "Starter: the loop, the gate and the errors",
+     "intro": "A scripted stand-in plays Claude. It tries a refund before verifying the customer; the gate blocks it with a structured error, then the refund goes through after verification. The last line shows the same gate stopping a large refund.",
+     "language": "Python",
+     "code": "# Lab 1 starter: an agentic loop driven by stop_reason, with a\n# hook-style gate in code and structured tool errors. FakeClaude stands\n# in for the Messages API so this runs offline.\nclass FakeClaude:\n    \"\"\"Replays a scripted conversation, one response per call.\"\"\"\n    def __init__(self, script):\n        self.script = list(script)\n    def create(self, messages):\n        return self.script.pop(0)\n\ndef tool_use(name, args, tid):\n    return {\"stop_reason\": \"tool_use\", \"content\": [\n        {\"type\": \"tool_use\", \"id\": tid, \"name\": name, \"input\": args}]}\n\nverified = set()           # customer IDs that get_customer returned\n\ndef pre_tool_hook(name, args):\n    \"\"\"Runs before every tool call, like a PreToolUse hook.\n    Code enforces these rules; the prompt can't be talked out of them.\"\"\"\n    if name == \"process_refund\":\n        if args[\"customer_id\"] not in verified:\n            return {\"isError\": True, \"errorCategory\": \"validation\",\n                    \"isRetryable\": False,\n                    \"message\": \"Verify the customer first.\"}\n        if args[\"amount\"] > 500:          # business rule threshold\n            return {\"isError\": True, \"errorCategory\": \"business\",\n                    \"isRetryable\": False,\n                    \"message\": \"Over $500: escalated to a human.\"}\n    return None                            # allow\n\ndef run_tool(name, args):\n    blocked = pre_tool_hook(name, args)\n    if blocked:\n        return blocked\n    if name == \"get_customer\":\n        verified.add(\"C-17\")\n        return {\"customer_id\": \"C-17\", \"verified\": True}\n    if name == \"process_refund\":\n        return {\"refund_id\": \"R-88\", \"status\": \"issued\"}\n\nclaude = FakeClaude([\n    tool_use(\"process_refund\", {\"customer_id\": \"C-17\",\n                                \"amount\": 40}, \"t1\"),\n    tool_use(\"get_customer\", {\"email\": \"ana@example.com\"}, \"t2\"),\n    tool_use(\"process_refund\", {\"customer_id\": \"C-17\",\n                                \"amount\": 40}, \"t3\"),\n    {\"stop_reason\": \"end_turn\",\n     \"content\": [{\"type\": \"text\",\n                  \"text\": \"Your $40 refund is on its way.\"}]},\n])\n\nmessages = [{\"role\": \"user\", \"content\": \"Refund my $40 order.\"}]\nwhile True:\n    reply = claude.create(messages)\n    messages.append({\"role\": \"assistant\", \"content\": reply[\"content\"]})\n    if reply[\"stop_reason\"] != \"tool_use\":   # end_turn: we're done\n        print(\"Final:\", reply[\"content\"][0][\"text\"])\n        break\n    results = []\n    for block in reply[\"content\"]:\n        if block[\"type\"] == \"tool_use\":\n            out = run_tool(block[\"name\"], block[\"input\"])\n            print(f\"{block['name']:<15} -> {out}\")\n            results.append({\"type\": \"tool_result\",\n                            \"tool_use_id\": block[\"id\"],\n                            \"content\": str(out),\n                            \"is_error\": bool(out.get(\"isError\"))})\n    messages.append({\"role\": \"user\", \"content\": results})\n\n# The same hook stops a large refund before the tool runs:\nprint(\"Hook test:\", pre_tool_hook(\"process_refund\",\n                                  {\"customer_id\": \"C-17\",\n                                   \"amount\": 900})[\"message\"])",
+     "output": "process_refund  -> {'isError': True, 'errorCategory': 'validation', 'isRetryable': False, 'message': 'Verify the customer first.'}\nget_customer    -> {'customer_id': 'C-17', 'verified': True}\nprocess_refund  -> {'refund_id': 'R-88', 'status': 'issued'}\nFinal: Your $40 refund is on its way.\nHook test: Over $500: escalated to a human.",
+     "note": ""
+    }
+   ],
+   "sources": [
+    {
+     "title": "Claude Agent SDK docs: How the agent loop works",
+     "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md"
+    },
+    {
+     "title": "Claude Agent SDK docs: Intercept and control agent behavior with hooks",
+     "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    },
+    {
+     "title": "Claude API docs: How to implement tool use",
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use"
+    }
+   ]
+  },
+  {
+   "id": "lab2",
+   "kind": "Lab 2 · Domains 3, 2",
+   "title": "Set up Claude Code for a team",
+   "goal": "Practice the CLAUDE.md hierarchy, path-specific rules, project skills, MCP server setup, and choosing plan mode.",
+   "subdomains": [
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "2.4"
+   ],
+   "steps": [
+    {
+     "id": "l2s1",
+     "text": "Write a project CLAUDE.md (committed to the repo) with the team's coding and testing standards. Put a personal preference in CLAUDE.local.md or ~/.claude/CLAUDE.md and confirm it doesn't reach teammates."
+    },
+    {
+     "id": "l2s2",
+     "text": "Add files in .claude/rules/ with a paths list in the frontmatter, for example one for src/api/**/* and one for **/*.test.*. Open matching and non-matching files and check each rule loads only when it should."
+    },
+    {
+     "id": "l2s3",
+     "text": "Make a project skill in .claude/skills/<name>/SKILL.md with context: fork and an allowed-tools list. Run it and confirm its work stays out of your main conversation."
+    },
+    {
+     "id": "l2s4",
+     "text": "Add a shared MCP server to .mcp.json that reads its token with ${VAR} instead of a pasted secret. Add a personal test server at user scope (stored in ~/.claude.json). Check both show up in /mcp."
+    },
+    {
+     "id": "l2s5",
+     "text": "Try three tasks with and without plan mode: a one-file bug fix, a library migration across many files, and a new feature that could be built several ways. Note where planning first helped."
+    }
+   ],
+   "note": "The starter code runs on its own with a stand-in for Claude, so you can practice the logic without an API key. Doing the full lab with real Claude needs a Claude account or API key, which may cost money. The helper below only predicts which rule files apply; it doesn't run Claude Code.",
+   "code": [
+    {
+     "title": "Helper: which rules apply to which file?",
+     "intro": "Use it to predict results before step 2, then compare with what Claude Code actually loads.",
+     "language": "Python",
+     "code": "# Lab 2 helper: which .claude/rules/ files load when Claude\n# reads or edits a given file?\n# Each rule's frontmatter \"paths\" holds glob patterns; a rule with\n# no paths loads at launch. glob.translate needs Python 3.13+.\n# Python's glob is close to, not the same as, Claude Code's: there\n# a bare \"*.md\" matches .md files in any folder.\nimport glob, re\n\nRULES = {\n    \"testing.md\": [\"**/*.test.*\"],\n    \"api-conventions.md\": [\"src/api/**/*\"],\n    \"terraform.md\": [\"terraform/**/*\"],\n    \"style.md\": None,                       # no paths: always loads\n}\n\ndef loads(rule_paths, file):\n    if rule_paths is None:\n        return True\n    return any(re.fullmatch(glob.translate(p, recursive=True,\n                                          include_hidden=True), file)\n               for p in rule_paths)\n\nfor edited in [\"src/api/orders/handler.ts\",\n               \"src/ui/Button.test.tsx\",\n               \"terraform/prod/main.tf\",\n               \"README.md\"]:\n    active = [name for name, pats in RULES.items()\n              if loads(pats, edited)]\n    print(f\"{edited:<27} -> {', '.join(active)}\")",
+     "output": "src/api/orders/handler.ts   -> api-conventions.md, style.md\nsrc/ui/Button.test.tsx      -> testing.md, style.md\nterraform/prod/main.tf      -> terraform.md, style.md\nREADME.md                   -> style.md",
+     "note": ""
+    }
+   ],
+   "sources": [
+    {
+     "title": "Claude Code docs: How Claude remembers your project (CLAUDE.md and .claude/rules/)",
+     "url": "https://code.claude.com/docs/en/memory.md"
+    },
+    {
+     "title": "Claude Code docs: Skills",
+     "url": "https://code.claude.com/docs/en/skills.md"
+    },
+    {
+     "title": "Claude Code docs: Connect Claude Code to tools via MCP",
+     "url": "https://code.claude.com/docs/en/mcp"
+    }
+   ]
+  },
+  {
+   "id": "lab3",
+   "kind": "Lab 3 · Domains 4, 5",
+   "title": "Build a structured data extraction pipeline",
+   "goal": "Practice JSON schemas, tool use for structured output, validation with retries, batches, and routing doubtful results to people.",
+   "subdomains": [
+    "4.2",
+    "4.3",
+    "4.4",
+    "4.5",
+    "5.5"
+   ],
+   "steps": [
+    {
+     "id": "l3s1",
+     "text": "Write an extraction tool whose schema has required fields, optional fields, an enum with an \"other\" value plus a detail field, and nullable fields. Feed it documents with missing facts and check it returns null instead of inventing values."
+    },
+    {
+     "id": "l3s2",
+     "text": "Validate each result. When it fails, ask again with the document, the failed output and the exact error. Keep a list of which failures a retry fixes (format mistakes) and which it can't (the fact isn't in the document)."
+    },
+    {
+     "id": "l3s3",
+     "text": "Add a few examples to the prompt that show different document layouts (a table versus a paragraph, say). Check whether results improve on unusual layouts."
+    },
+    {
+     "id": "l3s4",
+     "text": "Plan a batch of 100 documents with the Message Batches API. Match results by custom_id, resend only the failures (splitting any that were too big), and work out whether the whole run fits your deadline."
+    },
+    {
+     "id": "l3s5",
+     "text": "Ask for a confidence score per field. Send low-confidence results to a person, then compare accuracy by document type and by field to check the scores mean something."
+    }
+   ],
+   "note": "The starter code runs on its own with a stand-in for Claude, so you can practice the logic without an API key. Doing the full lab with real Claude needs a Claude account or API key, which may cost money. Batches finish within 24 hours (most within an hour, per the docs), so they suit work that can wait.",
+   "code": [
+    {
+     "title": "Starter: validate and retry",
+     "intro": "The first answer misreads a line item, so the totals don't add up. The retry sends the exact error and gets a valid result. The PO number stays null because the document has none.",
+     "language": "Python",
+     "code": "# Lab 3 starter: validate an extraction, retry with the specific\n# errors, and know when a retry can't help. FakeClaude stands in\n# for a tool_use extraction call.\nREQUIRED = [\"invoice_no\", \"stated_total\", \"line_items\"]\n\ndef validate(x, source_text):\n    errs = []\n    for f in REQUIRED:\n        if f not in x:\n            errs.append(f\"missing field: {f}\")\n    if errs:\n        return errs\n    calc = round(sum(i[\"amount\"] for i in x[\"line_items\"]), 2)\n    if calc != x[\"stated_total\"]:\n        errs.append(f\"line items sum to {calc}, \"\n                    f\"stated_total is {x['stated_total']}\")\n    if x.get(\"po_number\") is None and \"PO\" in source_text:\n        errs.append(\"po_number is null but the document mentions a PO\")\n    return errs\n\nclass FakeClaude:\n    def __init__(self, attempts):\n        self.attempts = list(attempts)\n    def extract(self, doc, feedback=None):\n        return self.attempts.pop(0)\n\ndoc = \"Invoice 1042. Widgets 30.00, Bolts 12.50. Total 42.50.\"\nclaude = FakeClaude([\n    {\"invoice_no\": \"1042\", \"stated_total\": 42.5, \"po_number\": None,\n     \"line_items\": [{\"name\": \"Widgets\", \"amount\": 30.0},\n                    {\"name\": \"Bolts\", \"amount\": 2.5}]},     # misread\n    {\"invoice_no\": \"1042\", \"stated_total\": 42.5, \"po_number\": None,\n     \"line_items\": [{\"name\": \"Widgets\", \"amount\": 30.0},\n                    {\"name\": \"Bolts\", \"amount\": 12.5}]},\n])\n\nresult = claude.extract(doc)\nfor attempt in (1, 2):\n    errors = validate(result, doc)\n    print(f\"attempt {attempt}: {errors or 'valid'}\")\n    if not errors:\n        break\n    # Retry: send the document, the failed output and the errors.\n    result = claude.extract(doc, feedback={\"failed\": result,\n                                           \"errors\": errors})\n# po_number stays null: it isn't in the source, and a null is\n# better than a made-up value. Retrying can't add missing facts.\nprint(\"po_number:\", result[\"po_number\"])",
+     "output": "attempt 1: ['line items sum to 32.5, stated_total is 42.5']\nattempt 2: valid\npo_number: None",
+     "note": ""
+    },
+    {
+     "title": "Helper: handle batch failures by custom_id",
+     "intro": "Results come back in any order. Match them by custom_id and resend only what failed, splitting oversized documents first.",
+     "language": "Python",
+     "code": "# Lab 3 batch helper: match results to requests by custom_id and\n# resubmit only the failures, changed so they can succeed.\nrequests = [{\"custom_id\": f\"doc-{n:03}\", \"pages\": p}\n            for n, p in enumerate([3, 120, 8, 95, 4], start=1)]\n# Results come back in any order; match them by custom_id.\nresults = {\"doc-004\": \"errored\", \"doc-001\": \"succeeded\",\n           \"doc-003\": \"succeeded\", \"doc-002\": \"errored\",\n           \"doc-005\": \"succeeded\"}\n\nretry = []\nfor r in requests:\n    if results[r[\"custom_id\"]] == \"errored\":\n        if r[\"pages\"] > 50:     # too big for one request: chunk it\n            for start in range(0, r[\"pages\"], 50):\n                end = min(start + 50, r[\"pages\"])\n                retry.append({\"custom_id\":\n                              f\"{r['custom_id']}-p{start + 1}-{end}\"})\n        else:\n            retry.append({\"custom_id\": r[\"custom_id\"]})\n\nok = sum(1 for v in results.values() if v == \"succeeded\")\nprint(f\"{ok} of {len(requests)} succeeded first time\")\nprint(\"resubmit:\", [x[\"custom_id\"] for x in retry])",
+     "output": "3 of 5 succeeded first time\nresubmit: ['doc-002-p1-50', 'doc-002-p51-100', 'doc-002-p101-120', 'doc-004-p1-50', 'doc-004-p51-95']",
+     "note": ""
+    }
+   ],
+   "sources": [
+    {
+     "title": "Claude API docs: How to implement tool use",
+     "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use"
+    },
+    {
+     "title": "Claude API docs: Batch processing",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    }
+   ]
+  },
+  {
+   "id": "lab4",
+   "kind": "Lab 4 · Domains 1, 2, 5",
+   "title": "Design and debug a multi-agent research pipeline",
+   "goal": "Practice coordinating subagents, passing context on purpose, reporting errors upward, and keeping sources attached to claims.",
+   "subdomains": [
+    "1.2",
+    "1.3",
+    "5.3",
+    "5.6"
+   ],
+   "steps": [
+    {
+     "id": "l4s1",
+     "text": "Build a coordinator with at least two subagents (for example web search and document analysis). Allow the subagent tool in the coordinator's allowedTools. Put everything each subagent needs into its prompt, because subagents don't see the coordinator's conversation."
+    },
+    {
+     "id": "l4s2",
+     "text": "Have the coordinator start several subagents in one response so they run in parallel. Time it against running them one after another."
+    },
+    {
+     "id": "l4s3",
+     "text": "Make subagents return findings as data: the claim, a short evidence quote, the source and its date. Check the final report keeps each claim tied to its source."
+    },
+    {
+     "id": "l4s4",
+     "text": "Make one subagent time out. Check the coordinator gets a structured error (what failed, what was tried, any partial results), carries on, and lists the gap in the report."
+    },
+    {
+     "id": "l4s5",
+     "text": "Give it two good sources that disagree on a number. Check the report shows both, with sources and dates, and separates settled findings from disputed ones."
+    }
+   ],
+   "note": "The starter code runs on its own with a stand-in for Claude, so you can practice the logic without an API key. Doing the full lab with real Claude needs a Claude account or API key, which may cost money. The guide names the subagent tool \"Task\". Since Claude Code v2.1.63 it is called \"Agent\" (some SDK messages still say \"Task\"), so use \"Agent\" in allowedTools with current versions.",
+   "code": [
+    {
+     "title": "Starter: partial results, gaps and conflicts",
+     "intro": "One subagent times out and two sources disagree. The coordinator keeps what it has, lists the gap, and keeps both numbers with their sources.",
+     "language": "Python",
+     "code": "# Lab 4 starter: subagents return structured results, including\n# structured errors, and the coordinator keeps going with what it\n# has, marking gaps and conflicts instead of hiding them.\ndef web_search(topic):\n    if topic == \"film\":\n        return {\"status\": \"error\", \"failure\": \"timeout\",\n                \"attempted\": \"AI in film production 2026\",\n                \"partial\": [], \"alternatives\": [\"try news archive\"]}\n    return {\"status\": \"ok\", \"findings\": [\n        {\"claim\": f\"AI tools are widely used in {topic}\",\n         \"source\": f\"https://example.org/{topic}\",\n         \"published\": \"2026-05\"}]}\n\ndef doc_analysis(topic):\n    if topic == \"music\":\n        return {\"status\": \"ok\", \"findings\": [\n            {\"claim\": \"34% of studios use AI mastering\",\n             \"source\": \"Survey A\", \"published\": \"2026-03\"},\n            {\"claim\": \"51% of studios use AI mastering\",\n             \"source\": \"Survey B\", \"published\": \"2025-01\"}]}\n    return {\"status\": \"ok\", \"findings\": []}  # valid empty result\n\nreport, gaps = [], []\nfor topic in [\"music\", \"writing\", \"film\"]:    # broad decomposition\n    for agent in (web_search, doc_analysis):\n        r = agent(topic)\n        if r[\"status\"] == \"error\":\n            gaps.append(f\"{topic}: {r['failure']} on \"\n                        f\"'{r['attempted']}'\")\n            continue\n        report += [dict(f, topic=topic) for f in r[\"findings\"]]\n\nfor f in report:\n    print(f\"[{f['topic']}] {f['claim']} ({f['source']}, \"\n          f\"{f['published']})\")\nprint(\"Coverage gaps:\", gaps)\nprint(\"Note: the two music figures differ and have different dates;\"\n      \" report both with sources rather than picking one.\")",
+     "output": "[music] AI tools are widely used in music (https://example.org/music, 2026-05)\n[music] 34% of studios use AI mastering (Survey A, 2026-03)\n[music] 51% of studios use AI mastering (Survey B, 2025-01)\n[writing] AI tools are widely used in writing (https://example.org/writing, 2026-05)\nCoverage gaps: [\"film: timeout on 'AI in film production 2026'\"]\nNote: the two music figures differ and have different dates; report both with sources rather than picking one.",
+     "note": ""
+    }
+   ],
+   "sources": [
+    {
+     "title": "Claude Agent SDK docs: Subagents in the SDK",
+     "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    },
+    {
+     "title": "Anthropic Engineering: How we built our multi-agent research system",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    }
+   ]
+  },
+  {
+   "id": "prep",
+   "kind": "Prep checklist",
+   "title": "Hands-on practice the guide recommends",
+   "goal": "A checklist of practice areas from the guide's \"How to Prepare\" section, in our own words. Tick them off as you go.",
+   "subdomains": [
+    "1.1",
+    "1.3",
+    "1.7",
+    "2.2",
+    "3.1",
+    "4.2",
+    "4.4",
+    "4.6",
+    "5.1",
+    "5.2",
+    "5.5"
+   ],
+   "steps": [
+    {
+     "id": "p1",
+     "text": "Build an agent with the Claude Agent SDK: a full loop with tools, error handling and sessions. Spawn subagents and pass context to them on purpose."
+    },
+    {
+     "id": "p2",
+     "text": "Set up Claude Code on a real project: a CLAUDE.md hierarchy, path rules in .claude/rules/, a skill with context: fork and allowed-tools, and at least one MCP server."
+    },
+    {
+     "id": "p3",
+     "text": "Design MCP tools: descriptions that separate look-alike tools, structured errors with a category and a retry flag, and tests with vague requests to see which tool gets picked."
+    },
+    {
+     "id": "p4",
+     "text": "Build an extraction pipeline: tool use with a JSON schema, validation with retries, optional and nullable fields, and a batch run with the Message Batches API."
+    },
+    {
+     "id": "p5",
+     "text": "Practice prompts: few-shot examples for unclear cases, explicit review criteria to cut false alarms, and splitting a big code review into several passes."
+    },
+    {
+     "id": "p6",
+     "text": "Practice managing context: pull key facts out of long tool output, keep a scratchpad file in long sessions, and hand work to subagents to stay within limits."
+    },
+    {
+     "id": "p7",
+     "text": "Review escalation: when to hand off (no policy covers it, the customer asks, or the agent is stuck) versus solve it, and route low-confidence results to people."
+    }
+   ],
+   "note": "Source: the CCAR-F exam guide v1.2, section 7, reworded."
+  }
+ ],
+ "flashcards": [],
+ "traps": [],
+ "questions": []
+}
