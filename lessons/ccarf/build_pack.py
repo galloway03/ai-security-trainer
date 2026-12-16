@@ -1,15 +1,18 @@
 """Assemble the CCAR-F v1.2 draft pack from its parts. Usage: python3 lessons/ccarf/build_pack.py
 
-Writes packs/ccar-f-v1.2.json. The pack stays under "drafts" in packs/manifest.json until it has
-questions and Mimi has reviewed it. Anthropic content only: nothing from the ISC2 pack.
+Writes packs/ccar-f-v1.2.json. The pack is listed under "published" in packs/manifest.json. Anthropic content only: nothing from the ISC2 pack.
 """
 import importlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import pack_base, labs
+import pack_base, labs, extras
 
-LESSON_MODULES = ["d1"]                      # d2..d5 arrive in later pull requests
+LESSON_MODULES = ["d1", "d2", "d3", "d4", "d5"]
+QUESTION_MODULES = ["q1", "q2", "q3", "q4", "q5"]
 
 lessons, refs = [], {pack_base.GUIDE["id"]: pack_base.GUIDE}
+questions = []
+for name in QUESTION_MODULES:
+    questions += importlib.import_module(name).B.items
 for name in LESSON_MODULES:
     mod = importlib.import_module(name)
     for sid, body in mod.L.items():
@@ -17,14 +20,15 @@ for name in LESSON_MODULES:
 
 pack = {
  "schemaVersion": 1, "id": "ccar-f-v1.2", "name": "Claude Certified Architect – Foundations (CCAR-F) v1.2",
- "shortName": "CCAR-F", "version": "2026.12-draft", "examOwner": "Anthropic",
+ "shortName": "CCAR-F", "version": "2026.12", "examOwner": "Anthropic",
  "description": "Study pack for Anthropic's Claude Certified Architect – Foundations exam, built on exam guide v1.2.",
  "exam": pack_base.EXAM, "domains": pack_base.DOMAINS, "scenarios": pack_base.SCENARIOS,
  "references": list(refs.values()),
  "referenceNote": "Lessons follow the task statements in the exam guide v1.2 and link to the Anthropic docs used to check them. "
                   "Where the guide and current docs differ, the lesson says so.",
- "reviewNote": "Draft. Lessons and labs were checked against Anthropic's docs in December 2026. Questions are not written yet.",
- "lessons": lessons, "labs": labs.LABS, "flashcards": [], "traps": [], "questions": [],
+ "reviewNote": "Questions, lessons, labs, flashcards and trap patterns were fact-checked against the exam guide v1.2 and Anthropic's docs on 2026-12-16.",
+ "lessons": lessons, "labs": labs.LABS, "flashcards": extras.FLASHCARDS, "traps": extras.TRAPS, "questions": questions,
+ "cram": {"title": "11th hour cram sheet", "intro": extras.CRAM_INTRO, "sections": extras.CRAM_SECTIONS, "reminders": extras.CRAM_REMINDERS},
 }
 out = os.path.join(HERE, "..", "..", "packs", "ccar-f-v1.2.json")
 with open(out, "w", encoding="utf-8", newline="\n") as f:

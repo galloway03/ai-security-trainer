@@ -28,16 +28,18 @@ source it was checked against; items without a source are study advice. Apply it
 python3 lessons/apply_cram.py
 ```
 
-## CCAR-F pack (draft)
+## CCAR-F pack
 
 `ccarf/` builds the Claude Certified Architect – Foundations v1.2 pack. It holds only Anthropic exam content.
 
 - `pack_base.py`: exam details, domains, task statements and scenarios from the exam guide.
-- `d1.py` (more domains to come): lessons, checked against Anthropic's docs. Where the guide and the docs differ, the lesson says so.
+- `d1.py` to `d5.py`: lessons, checked against Anthropic's docs (`sources.py`). Where the guide and the docs differ, the lesson says so.
+- `q1.py` to `q5.py`: 300 original questions (81/54/60/60/45), written with `qhelp.py`. None are copied from the guide's sample questions.
+- `extras.py`: flashcards, trap patterns and the cram sheet.
 - `labs.py`: hands-on labs from the guide's preparation exercises, reworded. Starter code in `ccarf/code/` runs without an API key; its output is stored by running it.
 
 ```
 python3 lessons/ccarf/build_pack.py
 ```
 
-The pack stays under "drafts" in `packs/manifest.json`, so the site doesn't show it yet.
+The pack is listed under "published" in `packs/manifest.json`, so the site offers it next to the ISC2 pack.

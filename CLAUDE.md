@@ -9,6 +9,7 @@ https://galloway03.github.io/ai-security-trainer/. Mimi and two or three study p
 - Before you say a change is done, run these and confirm they pass:
   ```
   python3 tools/check_pack.py packs/isc2-ai-security-pilot.json
+  python3 tools/check_pack.py packs/ccar-f-v1.2.json
   python3 build.py
   python3 tools/pentest/pentest.py index.html packs/isc2-ai-security-pilot.json local   # all 14 must pass
   ```
@@ -18,7 +19,7 @@ https://galloway03.github.io/ai-security-trainer/. Mimi and two or three study p
   how it was checked, and any answer keys you're unsure of.
 - When `@claude` is triggered from an issue, do what the issue asks, and nothing else, in one focused PR.
 - Questions to import arrive in `incoming/`, which isn't committed. Use `tools/import_questions.py`.
-- The CCAR-F draft pack is generated: edit `lessons/ccarf/`, then run `python3 lessons/ccarf/build_pack.py`.
+- The CCAR-F pack is generated: edit `lessons/ccarf/`, then run `python3 lessons/ccarf/build_pack.py`.
 - Keep this file short; it's read on every run.
 
 ## Content rules

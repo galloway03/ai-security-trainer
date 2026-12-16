@@ -316,10 +316,10 @@ body.focus .top-inner{padding-bottom:1rem}
 .big-done{font-family:var(--sans);font-weight:800;font-size:3rem;line-height:1;color:var(--gold)}
 @media (prefers-reduced-motion:no-preference){.progress i{transition:width .25s ease}.opt{transition:border-color .12s,background .12s}}
 .exam-switch{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1rem}
-.exam-switch .chip{cursor:pointer;font:inherit}
+.exam-switch .chip{cursor:pointer;font:inherit;background:transparent;color:var(--text)}
 .exam-switch .chip.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
 details.scenario{border:1px solid var(--line2);border-left:4px solid var(--gold);border-radius:6px;padding:.6rem .8rem;margin:0 0 1rem;background:var(--surface)}
-details.scenario summary{cursor:pointer} details.scenario p{margin:.5rem 0 0;color:var(--muted)}
+details.scenario summary{cursor:pointer;gap:.35em} details.scenario p{margin:.5rem 0 0;color:var(--muted)}
 .lab{margin:0 0 1.2rem}
 .lab-steps{list-style:none;padding:0;margin:.6rem 0}
 .lab-steps li{margin:.45rem 0}
@@ -1496,7 +1496,7 @@ function scenarioHtml(q, compact){
   if(typeof q.scenario !== "string" || !pack._scn || !Object.prototype.hasOwnProperty.call(pack._scn, q.scenario)) return "";
   const sc = pack._scn[q.scenario];
   return compact ? `<p class="small" style="margin:0 0 .3rem"><b>Scenario:</b> ${esc(sc.title)}</p>`
-    : `<details class="scenario" open><summary><b>Scenario:</b> ${esc(sc.title)}</summary><p>${esc(sc.text)}</p></details>`;
+    : `<details class="scenario" open><summary><b>Scenario:</b><span>${esc(sc.title)}</span></summary><p>${esc(sc.text)}</p></details>`;
 }
 
 /* ---------- cram sheet ---------- */
