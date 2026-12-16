@@ -316,10 +316,15 @@ body.focus .top-inner{padding-bottom:1rem}
 .big-done{font-family:var(--sans);font-weight:800;font-size:3rem;line-height:1;color:var(--gold)}
 @media (prefers-reduced-motion:no-preference){.progress i{transition:width .25s ease}.opt{transition:border-color .12s,background .12s}}
 .exam-switch{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 1rem}
-.exam-switch .chip{cursor:pointer;font:inherit}
+.exam-switch .chip{cursor:pointer;font:inherit;background:transparent;color:var(--text)}
 .exam-switch .chip.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
 details.scenario{border:1px solid var(--line2);border-left:4px solid var(--gold);border-radius:6px;padding:.6rem .8rem;margin:0 0 1rem;background:var(--surface)}
-details.scenario summary{cursor:pointer} details.scenario p{margin:.5rem 0 0;color:var(--muted)}
+details.scenario summary{cursor:pointer;gap:.35em} details.scenario p{margin:.5rem 0 0;color:var(--muted)}
+.lab{margin:0 0 1.2rem}
+.lab-steps{list-style:none;padding:0;margin:.6rem 0}
+.lab-steps li{margin:.45rem 0}
+.lab-steps label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.lab-steps input{margin-top:.25rem;width:1.1rem;height:1.1rem;accent-color:var(--gold);flex:none}
 /* Cram sheet */
 .cram-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
 .cram-sec{margin:1.4rem 0 0}
@@ -389,6 +394,7 @@ details.scenario summary{cursor:pointer} details.scenario p{margin:.5rem 0 0;col
       <a href="#study" data-nav="study"><span>Domain drill</span><small>Questions by domain or subdomain</small></a>
       <a href="#recall" data-nav="recall"><span>Rapid recall</span><small>Flashcards</small></a>
       <a href="#traps" data-nav="traps"><span>Trap patterns</span><small>Common wrong-answer traps</small></a>
+      <a href="#labs" data-nav="labs" hidden><span>Labs</span><small>Hands-on exercises with a checklist</small></a>
       <p class="nav-group">Track</p>
       <a href="#progress" data-nav="progress"><span>Progress</span><small>Scores by domain</small></a>
       <a href="#blueprint" data-nav="blueprint"><span>Blueprint</span><small>The exam outline and weights</small></a>
@@ -496,6 +502,7 @@ function sanitizeProgress(o){
   p.cards = cleanMap(o.cards, r => r && typeof r === "object" ? {box:Math.max(0, Math.min(5, num(r.box) | 0)), last:!!r.last, t:num(r.t)} : undefined);
   p.days = cleanMap(o.days, d => d && typeof d === "object" ? {n:num(d.n), c:num(d.c), dn:num(d.dn), dc:num(d.dc), daily:!!d.daily} : undefined);
   p.plan = cleanMap(o.plan, v => v ? true : undefined);
+  p.labs = cleanMap(o.labs, m => { const r = cleanMap(m, v => v ? true : undefined); return Object.keys(r).length ? r : undefined; });
   p.read = cleanMap(o.read, v => num(v, Date.now()));
   p.sims = (Array.isArray(o.sims) ? o.sims : []).slice(-200).map(s => ({at:num(s && s.at), title:String((s && s.title) || "Practice exam").slice(0, 60), correct:num(s && s.correct), n:Math.max(1, num(s && s.n, 1)), seconds:num(s && s.seconds),
     byDom: cleanMap(s && s.byDom, v => Array.isArray(v) ? [num(v[0]), num(v[1])] : undefined)}));
@@ -621,6 +628,7 @@ function loadActive(){
   session = sanitizeSession(store.get(K.sess(profileId, pack.id), null));
   const sn = pack.shortName || pack.name;
   document.getElementById("brand-name").innerHTML = esc(sn) + " <span>Trainer</span>";
+  const labsLink = document.querySelector('a[data-nav="labs"]'); if(labsLink) labsLink.hidden = !(Array.isArray(pack.labs) && pack.labs.length);
   document.title = sn + " Trainer";
 }
 function sanitizeSession(s){
@@ -658,6 +666,7 @@ function validatePack(p){
   if(p.cram != null && (!isObj(p.cram) || (p.cram.sections != null && !(Array.isArray(p.cram.sections) && p.cram.sections.every(x => isObj(x) && (x.items == null || (Array.isArray(x.items) && x.items.every(isObj))))))) || (isObj(p.cram) && p.cram.reminders != null && !Array.isArray(p.cram.reminders))) errs.push('"cram" must be an object with a list of sections.');
   if(p.scenarios != null && !(Array.isArray(p.scenarios) && p.scenarios.every(x => isObj(x) && typeof x.id === "string" && typeof x.title === "string" && typeof x.text === "string"))) errs.push('"scenarios" must be a list of objects with id, title and text.');
   if(p.examOwner != null && typeof p.examOwner !== "string") errs.push('"examOwner" must be text.');
+  if(p.labs != null && !(Array.isArray(p.labs) && p.labs.every(x => isObj(x) && typeof x.id === "string" && typeof x.title === "string" && Array.isArray(x.steps) && x.steps.every(st => isObj(st) && typeof st.id === "string" && typeof st.text === "string")))) errs.push('"labs" must be a list of labs, each with an id, a title and a list of steps.');
   (p.traps || []).forEach((t, i) => { if(isObj(t) && t.sources != null && !(Array.isArray(t.sources) && t.sources.every(isObj))) errs.push(`Trap pattern ${i + 1}: "sources" must be a list of objects.`); });
   if(p.questions.length > 20000) errs.push("A pack can hold at most 20,000 questions.");
   if(errs.length) return errs.slice(0, 12);
@@ -801,7 +810,7 @@ function buildDrill(){
 /* ---------- routing ---------- */
 const VIEWS = {dashboard, today, plan: planView, learn: learnView, lesson: lessonView, exam: examStart, study: studyStart, drill: drillStart,
   recall: recallView, traps: trapsView, session: sessionView, results: resultsView, progress: progressView, blueprint: blueprintView,
-  cram: cramView, library: libraryView, packs: packsView, feedback: feedbackView, disclosure: disclosureView, security: securityView};
+  cram: cramView, labs: labsView, library: libraryView, packs: packsView, feedback: feedbackView, disclosure: disclosureView, security: securityView};
 const NAV_OF = {lesson:"learn", drill:"study", results:null, security:"disclosure"};
 function route(){
   stopTimer();
@@ -1449,12 +1458,45 @@ function recallCard(){
   $("#rc-end").addEventListener("click", () => { recallI = recallQ.length; recallCard(); });
 }
 
+/* ---------- labs: hands-on exercises with a saved checklist ---------- */
+function labsView(){
+  const labs = Array.isArray(pack.labs) ? pack.labs.filter(x => x && typeof x === "object" && typeof x.id === "string") : [];
+  if(!labs.length){ $app.innerHTML = `<h1>Labs</h1><div class="empty">This exam has no labs.</div>`; return; }
+  const str = x => typeof x === "string" ? x : "";
+  const done = id => progress.labs && Object.prototype.hasOwnProperty.call(progress.labs, id) ? progress.labs[id] : {};
+  const card = lab => {
+    const steps = (Array.isArray(lab.steps) ? lab.steps : []).filter(st => st && typeof st.id === "string");
+    const d = done(lab.id), n = steps.filter(st => d[st.id]).length;
+    const subs = (Array.isArray(lab.subdomains) ? lab.subdomains : []).filter(sid => typeof sid === "string" && Object.prototype.hasOwnProperty.call(pack._sub, sid));
+    const X = lessonExtrasHtml(lab);
+    return `<section class="card lab" id="lab-${esc(lab.id)}">
+      <p class="mono" style="color:var(--gold);margin:0">${esc(str(lab.kind) || "Lab")} · ${n} of ${steps.length} steps done</p>
+      <h2 style="margin:.2rem 0 .4rem">${esc(str(lab.title))}</h2>
+      ${str(lab.goal) ? `<p>${esc(lab.goal)}</p>` : ""}
+      ${subs.length ? `<p class="small">Lessons: ${subs.map(sid => `<a href="#lesson/${esc(sid)}" title="${esc(pack._sub[sid].name)}" aria-label="Lesson ${esc(sid)}: ${esc(pack._sub[sid].name)}">${esc(sid)}</a>`).join(" · ")}</p>` : ""}
+      <ul class="lab-steps">${steps.map(st => `<li><label><input type="checkbox" data-lab="${esc(lab.id)}" data-step="${esc(st.id)}"${d[st.id] ? " checked" : ""}> <span>${esc(st.text)}</span></label></li>`).join("")}</ul>
+      ${str(lab.note) ? `<p class="small">${esc(lab.note)}</p>` : ""}
+      ${X.code || ""}${X.sources || ""}</section>`;
+  };
+  $app.innerHTML = `<h1>Labs</h1>
+    <p class="lede">Hands-on practice for ${esc(pack.shortName || pack.name)}. Tick each step as you finish it; your ticks are saved with your progress on this device.</p>
+    ${labs.map(card).join("")}`;
+  $app.querySelectorAll("input[data-lab]").forEach(cb => cb.addEventListener("change", () => {
+    const lid = cb.dataset.lab, sid = cb.dataset.step;
+    if(!progress.labs || typeof progress.labs !== "object") progress.labs = {};
+    const m = Object.prototype.hasOwnProperty.call(progress.labs, lid) ? progress.labs[lid] : (progress.labs[lid] = {});
+    if(cb.checked) m[sid] = true; else delete m[sid];
+    saveProgress(); labsView();
+    const again = $app.querySelector(`input[data-lab="${CSS.escape(lid)}"][data-step="${CSS.escape(sid)}"]`); if(again) again.focus();
+  }));
+}
+
 /* ---------- scenarios: shared context for a group of questions ---------- */
 function scenarioHtml(q, compact){
   if(typeof q.scenario !== "string" || !pack._scn || !Object.prototype.hasOwnProperty.call(pack._scn, q.scenario)) return "";
   const sc = pack._scn[q.scenario];
   return compact ? `<p class="small" style="margin:0 0 .3rem"><b>Scenario:</b> ${esc(sc.title)}</p>`
-    : `<details class="scenario" open><summary><b>Scenario:</b> ${esc(sc.title)}</summary><p>${esc(sc.text)}</p></details>`;
+    : `<details class="scenario" open><summary><b>Scenario:</b><span>${esc(sc.title)}</span></summary><p>${esc(sc.text)}</p></details>`;
 }
 
 /* ---------- cram sheet ---------- */
