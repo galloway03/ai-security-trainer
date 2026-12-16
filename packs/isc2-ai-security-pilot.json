@@ -22269,5 +22269,6 @@
    "Know each framework's job: NIST AI RMF is voluntary guidance, ISO/IEC 42001 sets auditable requirements, the EU AI Act is law, OWASP and MITRE ATLAS are taxonomies.",
    "Check the year on any OWASP or regulation reference."
   ]
- }
+ },
+ "examOwner": "ISC2"
 }

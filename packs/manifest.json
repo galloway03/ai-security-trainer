@@ -1,0 +1,5 @@
+{
+ "published": ["isc2-ai-security-pilot.json"],
+ "drafts": ["ccar-f-v1.2.json"],
+ "note": "Packs under published are built into index.html in this order; the first opens by default. Drafts are checked but not built."
+}

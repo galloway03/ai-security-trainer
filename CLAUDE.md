@@ -34,7 +34,11 @@ https://galloway03.github.io/ai-security-trainer/. Mimi and two or three study p
 - Never add real exam questions or text copied from the reference books.
 - Avoid answer-length tells: the correct option should be the longest in about 25–35% of questions.
   Distractors must be plausible, not throwaway.
-- Keep the question mix at the exam weights: D1 10%, D2 17%, D3 19%, D4 18%, D5 19%, D6 17%.
+- Keep each pack's question mix at its exam weights (ISC2: D1 10%, D2 17%, D3 19%, D4 18%, D5 19%, D6 17%;
+  CCAR-F v1.2: D1 27%, D2 18%, D3 20%, D4 20%, D5 15%).
+- One exam per pack. Never mix exams: no ISC2 content in the CCAR-F pack, and no Claude certification
+  content in the ISC2 pack. Exam-specific wording comes from the pack (`examOwner`), not the engine.
+- `packs/manifest.json` lists which packs are built into the site ("published") and which are drafts.
 - Reference locations (`chapter`, `chapterTitle`, `section`) must come from the publisher's published
   table of contents. Leave them out rather than guess.
 - Remove duplicates of existing questions by concept, not just wording.

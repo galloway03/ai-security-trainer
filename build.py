@@ -1,6 +1,7 @@
 """Build index.html from the engine template and a pack.
 
-Usage: python3 build.py [packs/isc2-ai-security-pilot.json] [index.html]
+Usage: python3 build.py [index.html]            (all published packs in packs/manifest.json)
+       python3 build.py packs/x.json [index.html]  (one pack)
 
 What the build does (security notes in SECURITY.md):
 - Embeds the pack as JSON with every <, > and & written as \\u escapes, so pack
@@ -13,10 +14,18 @@ What the build does (security notes in SECURITY.md):
 import base64, hashlib, json, os, re, sys
 
 here = os.path.dirname(os.path.abspath(__file__))
-pack_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "packs", "isc2-ai-security-pilot.json")
-out_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, "index.html")
+# Packs: by default, every pack listed under "published" in packs/manifest.json, in that order.
+# The first one opens by default. Pass a pack path to build a single-pack page instead.
+args = [a for a in sys.argv[1:] if a]
+manifest = json.load(open(os.path.join(here, "packs", "manifest.json"), encoding="utf-8"))
+if args and args[0].endswith(".json"):
+    pack_paths, args = [args[0]], args[1:]
+else:
+    pack_paths = [os.path.join(here, "packs", f) for f in manifest["published"]]
+out_path = args[0] if args else os.path.join(here, "index.html")
 
-pack = json.load(open(pack_path, encoding="utf-8"))
+packs = [json.load(open(pp, encoding="utf-8")) for pp in pack_paths]
+pack = packs if len(packs) > 1 else packs[0]
 template = open(os.path.join(here, "engine.template.html"), encoding="utf-8").read()
 
 # 1. pack data: escape characters that matter to the HTML parser
@@ -61,5 +70,5 @@ if re.search(r"<[^>]*\son[a-z]+\s*=", template.split("<script>")[0]):
 
 # Always LF line endings: the CSP hash must match the bytes the browser receives on every OS.
 open(out_path, "w", encoding="utf-8", newline="\n").write(html)
-print(f"Built {os.path.relpath(out_path)} from {os.path.relpath(pack_path)}: {len(pack['questions'])} questions, "
+print(f"Built {os.path.relpath(out_path)} from " + ", ".join(f"{os.path.relpath(pp)} ({len(pk['questions'])} q)" for pp, pk in zip(pack_paths, packs)) + ", "
       f"{len(faces)} embedded fonts, script-src sha256-{digest[:12]}…")

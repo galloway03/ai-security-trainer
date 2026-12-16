@@ -27,11 +27,12 @@ jobs:
           python-version: "3.12"
 
       - name: Validate the exam pack
-        run: python3 tools/check_pack.py packs/isc2-ai-security-pilot.json
+        run: |
+          for f in $(python3 -c "import json;m=json.load(open('packs/manifest.json'));print(' '.join(m['published']))"); do python3 tools/check_pack.py "packs/$f" || exit 1; done
 
       - name: Confirm index.html matches the template and pack
         run: |
-          python3 build.py packs/isc2-ai-security-pilot.json "$RUNNER_TEMP/index.html"
+          python3 build.py "$RUNNER_TEMP/index.html"
           if ! cmp -s index.html "$RUNNER_TEMP/index.html"; then
             echo "::error file=index.html::index.html is out of date. Run 'python3 build.py' and commit the result."
             exit 1
