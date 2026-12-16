@@ -6,4 +6,5 @@ Mari Galloway's own custom minifig avatar, cut out from her artwork.
 - greeter.webp: waving figure on the dashboard
 - favicon.png: browser-tab icon
 
-Personal likeness. Please don't reuse it outside this project.
+Personal likeness. All rights reserved: don't reuse it outside this project without written permission.
+These images are not covered by the MIT or CC BY-SA licenses (see LICENSING.md).
