@@ -85,6 +85,12 @@ if c is not None:
                     if not str(x.get("url", "")).startswith("https://"):
                         errors.append(f"cram: source link must be https: {x.get('url')}")
         if "lego" in json.dumps(c).lower(): errors.append("cram contains 'lego'")
+for lab in p.get("labs", []) or []:
+    if not isinstance(lab, dict) or not isinstance(lab.get("steps"), list):
+        errors.append("each lab needs a list of steps"); continue
+    for x in lab.get("sources", []) or []:
+        if not str(x.get("url", "")).startswith("https://"):
+            errors.append(f"lab {lab.get('id')}: source link must be https: {x.get('url')}")
 for t in p.get("traps", []):
     v = t.get("sources")
     if v is None: continue

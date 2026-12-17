@@ -21,6 +21,6 @@ Suggested credit:
 > "ISC2 AI Security Trainer" by Mari K. Galloway (A&M Strategies), https://github.com/galloway03/ai-security-trainer, licensed under CC BY-SA 4.0.
 
 ## Not covered by these licenses
-- **Trademarks.** ISC2 and other product, framework and company names belong to their owners. The A&M Strategies name is not licensed either.
+- **Trademarks.** ISC2, Anthropic, Claude and other product, framework and company names belong to their owners. The A&M Strategies name is not licensed either.
 - **Material by others.** Lessons cite and link to laws, standards, papers and articles, and quote short passages from some of them. Those works belong to their owners and keep their own terms.
 - **The exam.** Nothing here is real exam content, and none may be added (see [DISCLAIMER.md](DISCLAIMER.md)).
