@@ -38,6 +38,9 @@ and lists any gaps under **Standard gaps**. With `--strict`, a gap fails the che
   four full-sentence options of similar length, and a reason why each wrong option is wrong. The pack sets
   `questionStyle` to `"scenario"`, and the check flags stems under 35 words.
 - **ISC2 question style.** The current style stays.
+- **SecAI+ question style.** CompTIA-style scenarios ("Which of the following is the BEST…"). Because the exam has
+  performance-based items, the pack also includes choose-two, put-in-order and match questions
+  (see the question types table in `lessons/README.md`).
 - **One exam per pack.** No content from one exam in another exam's pack.
 
 ## Optional
