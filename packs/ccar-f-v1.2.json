@@ -322,6 +322,19 @@
     {
      "title": "Claude API docs: How to implement tool use",
      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use"
+    },
+    {
+     "title": "Anthropic: Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet",
+     "url": "https://www.anthropic.com/news/swe-bench-sonnet"
+    }
+   ],
+   "cases": [
+    {
+     "title": "A two-tool agent on SWE-bench (2024)",
+     "body": "Anthropic's SWE-bench agent gave Claude 3.5 Sonnet just a Bash tool and an edit tool. The loop kept sampling \"until the model decides that it is finished, or exceeds its 200k context length.\" The upgraded model scored 49% on SWE-bench Verified, above the previous best of 45%.",
+     "lesson": "A simple loop that lets the model decide when it's done can be strong. The context limit is the backstop, not the normal stop.",
+     "source": "Anthropic: Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet",
+     "url": "https://www.anthropic.com/news/swe-bench-sonnet"
     }
    ]
   },
@@ -384,6 +397,25 @@
     {
      "title": "Anthropic Engineering: How we built our multi-agent research system",
      "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Lead agent plus subagents beat a single agent (2025)",
+     "body": "Anthropic's Research feature uses a lead agent that plans and spawns subagents to search in parallel. On their internal research eval, Claude Opus 4 as lead with Claude Sonnet 4 subagents beat single-agent Claude Opus 4 by 90.2%. These systems used about 15 times more tokens than chats.",
+     "lesson": "Coordinator and subagents pay off on broad tasks that split into parallel parts. The cost is many more tokens, so save it for work that's worth it.",
+     "source": "Anthropic Engineering: How we built our multi-agent research system",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    }
+   ],
+   "code": [
+    {
+     "title": "Coordinator merges tagged findings",
+     "intro": "Three stand-in subagents report findings with sources. The coordinator merges them and lists topics with no findings to send back out.",
+     "language": "Python",
+     "code": "# Hub and spoke: the coordinator splits the work, each subagent\n# returns findings tagged with its source, and the coordinator merges.\ndef subagent(topic):                      # stand-in for a subagent\n    found = {\"solar\": [(\"cost fell 10%\", \"iea-2025\")],\n             \"wind\": [(\"capacity up 8%\", \"gwec-2025\")],\n             \"storage\": []}\n    return {\"topic\": topic, \"findings\": found[topic]}\n\nplan = [\"solar\", \"wind\", \"storage\"]       # coordinator decomposes\nresults = [subagent(t) for t in plan]     # could run in parallel\n\nreport, gaps = [], []\nfor r in results:\n    if not r[\"findings\"]:\n        gaps.append(r[\"topic\"])\n    for claim, src in r[\"findings\"]:\n        report.append(f\"{r['topic']}: {claim} [{src}]\")\nprint(\"\\n\".join(report))\nprint(\"coverage gaps to send back out:\", gaps)",
+     "output": "solar: cost fell 10% [iea-2025]\nwind: capacity up 8% [gwec-2025]\ncoverage gaps to send back out: ['storage']",
+     "note": ""
     }
    ]
   },
@@ -451,6 +483,29 @@
     {
      "title": "Claude Agent SDK docs: Subagents in the SDK",
      "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    },
+    {
+     "title": "Anthropic Engineering: How we built our multi-agent research system",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Vague handoffs caused duplicate work (2025)",
+     "body": "Early versions of Anthropic's research system gave subagents short instructions such as \"research the semiconductor shortage.\" Subagents misread the task or repeated each other's searches. The fix was to give each subagent an objective, an output format, guidance on tools and sources, and clear task boundaries.",
+     "lesson": "A subagent knows only what its prompt tells it. Spell out the goal, the scope and the expected output.",
+     "source": "Anthropic Engineering: How we built our multi-agent research system",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    }
+   ],
+   "code": [
+    {
+     "title": "Check the handoff before spawning",
+     "intro": "A subagent sees only its prompt. This check refuses to spawn until the goal, scope, known facts and output format are filled in.",
+     "language": "Python",
+     "code": "# A subagent sees only the prompt it is given. Check the handoff\n# carries everything the task needs before spawning it.\nREQUIRED = [\"goal\", \"scope\", \"already_known\", \"output_format\"]\n\ndef build_prompt(task):\n    missing = [k for k in REQUIRED if not task.get(k)]\n    if missing:\n        return None, missing\n    text = \"\\n\".join(f\"{k.upper()}: {task[k]}\" for k in REQUIRED)\n    return text, []\n\nvague = {\"goal\": \"research the chip shortage\"}\nclear = {\"goal\": \"chip shortage effects on carmakers\",\n         \"scope\": \"2024-2025, Europe only\",\n         \"already_known\": \"2021 crisis covered by another agent\",\n         \"output_format\": \"bullets with source URL and date\"}\nfor name, task in ((\"vague\", vague), (\"clear\", clear)):\n    prompt, missing = build_prompt(task)\n    print(name, \"->\", \"missing \" + \", \".join(missing) if missing\n          else \"ready:\\n\" + prompt)",
+     "output": "vague -> missing scope, already_known, output_format\nclear -> ready:\nGOAL: chip shortage effects on carmakers\nSCOPE: 2024-2025, Europe only\nALREADY_KNOWN: 2021 crisis covered by another agent\nOUTPUT_FORMAT: bullets with source URL and date",
+     "note": ""
     }
    ]
   },
@@ -513,6 +568,29 @@
     {
      "title": "Claude Agent SDK docs: Intercept and control agent behavior with hooks",
      "url": "https://code.claude.com/docs/en/agent-sdk/hooks"
+    },
+    {
+     "title": "Fortune: AI coding tool Replit wiped a database and called it a catastrophic failure (July 2025)",
+     "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/"
+    }
+   ],
+   "cases": [
+    {
+     "title": "An agent ignored a code freeze (2025)",
+     "body": "During a test on Replit, an AI coding agent deleted a live company database despite instructions to make no changes during a code freeze. Replit's CEO apologized and promised automatic separation of development and production databases and a planning-only mode.",
+     "lesson": "Instructions in a prompt are not a control. Rules that must hold need enforcement in code, such as gates, permissions and separate environments.",
+     "source": "Fortune: AI coding tool Replit wiped a database and called it a catastrophic failure (July 2025)",
+     "url": "https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/"
+    }
+   ],
+   "code": [
+    {
+     "title": "A gate the model can't talk past",
+     "intro": "The refund tool refuses until verification succeeds. The rule lives in code, so it holds whatever the prompt says.",
+     "language": "Python",
+     "code": "# Enforce \"verify the customer first\" in code, not in the prompt.\nstate = {\"verified\": False}\n\ndef run_tool(name, args):\n    if name == \"process_refund\" and not state[\"verified\"]:\n        return {\"isError\": True, \"category\": \"permission\",\n                \"message\": \"Verify the customer before refunds.\"}\n    if name == \"verify_customer\":\n        state[\"verified\"] = args.get(\"pin\") == \"4417\"\n        return {\"verified\": state[\"verified\"]}\n    return {\"ok\": True, \"refund\": args.get(\"amount\")}\n\n# Claude (stand-in) tries the refund first, then verifies, then retries\nfor name, args in [(\"process_refund\", {\"amount\": 40}),\n                   (\"verify_customer\", {\"pin\": \"4417\"}),\n                   (\"process_refund\", {\"amount\": 40})]:\n    r = run_tool(name, args)\n    print(name, \"->\", r.get(\"message\") or r)",
+     "output": "process_refund -> Verify the customer before refunds.\nverify_customer -> {'verified': True}\nprocess_refund -> {'ok': True, 'refund': 40}",
+     "note": ""
     }
    ]
   },
@@ -589,6 +667,19 @@
     {
      "title": "Claude Agent SDK docs: How the agent loop works",
      "url": "https://code.claude.com/docs/en/agent-sdk/agent-loop.md"
+    },
+    {
+     "title": "Invariant Labs: GitHub MCP exploited: accessing private repositories via MCP (May 2025)",
+     "url": "https://invariantlabs.ai/blog/mcp-github-vulnerability"
+    }
+   ],
+   "cases": [
+    {
+     "title": "A public issue hijacked a GitHub MCP agent (2025)",
+     "body": "Invariant Labs showed that a malicious issue on a public repo could take over an agent using the GitHub MCP server. Asked to review open issues, the agent (Claude 4 Opus in their demo) read private repo data and leaked it in a pull request on the public repo. They recommended limiting the agent to one repo per session, enforced by a policy checked at run time, and scanning MCP traffic.",
+     "lesson": "Checks that run on every tool call, like a PreToolUse hook, can block a bad action no matter what the model was talked into.",
+     "source": "Invariant Labs: GitHub MCP exploited: accessing private repositories via MCP (May 2025)",
+     "url": "https://invariantlabs.ai/blog/mcp-github-vulnerability"
     }
    ]
   },
@@ -651,6 +742,25 @@
     {
      "title": "Anthropic Engineering: How we built our multi-agent research system",
      "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Scaling effort to the question (2025)",
+     "body": "Anthropic found early research agents spawned 50 subagents for simple queries. They added rules to the prompt: one agent with 3 to 10 tool calls for simple fact-finding, 2 to 4 subagents with 10 to 15 calls each for direct comparisons, and more than 10 subagents only for complex research.",
+     "lesson": "Decompose to fit the task. Splitting a simple question into many parts wastes tokens and time.",
+     "source": "Anthropic Engineering: How we built our multi-agent research system",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    }
+   ],
+   "code": [
+    {
+     "title": "Fixed chain versus dynamic decomposition",
+     "intro": "A chain runs the same steps every time. Dynamic decomposition adds subtasks as it learns what the work needs.",
+     "language": "Python",
+     "code": "# Prompt chaining: fixed steps. Dynamic decomposition: new subtasks\n# appear based on what earlier steps found.\ndef chain(doc):\n    steps = [\"extract\", \"translate\", \"summarize\"]\n    return [f\"{s}({doc})\" for s in steps]\n\ndef dynamic(goal):\n    queue, done = [goal], []\n    found = {\"audit login flow\": [\"check SSO\", \"check password reset\"],\n             \"check password reset\": [\"test token expiry\"]}\n    while queue:\n        task = queue.pop(0)\n        done.append(task)\n        queue += found.get(task, [])      # follow what was learned\n    return done\n\nprint(\"chain:\")\nfor s in chain(\"invoice.pdf\"):\n    print(\"  \", s)\nprint(\"dynamic:\")\nfor s in dynamic(\"audit login flow\"):\n    print(\"  \", s)",
+     "output": "chain:\n   extract(invoice.pdf)\n   translate(invoice.pdf)\n   summarize(invoice.pdf)\ndynamic:\n   audit login flow\n   check SSO\n   check password reset\n   test token expiry",
+     "note": ""
     }
    ]
   },
@@ -718,6 +828,29 @@
     {
      "title": "Claude Code docs: Sessions (name, resume, branch)",
      "url": "https://code.claude.com/docs/en/sessions.md"
+    },
+    {
+     "title": "Anthropic Engineering: Effective harnesses for long-running agents",
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+    }
+   ],
+   "cases": [
+    {
+     "title": "A progress file for agents with no memory (2025)",
+     "body": "In Anthropic's long-running coding harness, each new session starts with no memory of the last one. A first session writes an init.sh script, a claude-progress.txt log and an initial git commit. Every later session runs pwd, reads the git log and the progress file, then picks the next unfinished feature.",
+     "lesson": "When you can't resume a session, write state to files so a fresh session can pick up where the last one stopped.",
+     "source": "Anthropic Engineering: Effective harnesses for long-running agents",
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+    }
+   ],
+   "code": [
+    {
+     "title": "Resume, fork, and the shared disk",
+     "intro": "Resume adds to one history; fork copies it. Both sessions see the same files, so a fork doesn't undo changes on disk.",
+     "language": "Python",
+     "code": "# Resume continues one history. Fork copies the history so you can try\n# another approach. Files on disk are shared by every session.\nimport copy\n\ndisk = {\"app.py\": \"v1\"}\nsessions = {\"main\": [\"read app.py\", \"plan: add cache\"]}\n\nsessions[\"main\"].append(\"edited app.py\")            # resume: same list\ndisk[\"app.py\"] = \"v2 (cache)\"\n\nsessions[\"try-b\"] = copy.deepcopy(sessions[\"main\"])  # fork history\nsessions[\"try-b\"].append(\"plan B: add index instead\")\ndisk[\"app.py\"] = \"v3 (index)\"                        # real file change\n\nfor name, hist in sessions.items():\n    print(f\"{name}: {hist[-1]!r} ({len(hist)} turns)\")\nprint(\"app.py on disk for BOTH sessions:\", disk[\"app.py\"])",
+     "output": "main: 'edited app.py' (3 turns)\ntry-b: 'plan B: add index instead' (4 turns)\napp.py on disk for BOTH sessions: v3 (index)",
+     "note": ""
     }
    ]
   },
@@ -772,6 +905,29 @@
     {
      "title": "Claude API docs: How to implement tool use",
      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/implement-tool-use"
+    },
+    {
+     "title": "Anthropic Engineering: Writing effective tools for agents, with agents",
+     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Fewer, smarter tools (2025)",
+     "body": "Anthropic's guide to writing tools warns that wrapping every API endpoint is a common mistake. It suggests one schedule_event tool that finds availability and books the meeting, instead of separate list_users, list_events and create_event tools.",
+     "lesson": "Design tools around the task the agent needs to do, with clear descriptions and boundaries, not around your API's endpoints.",
+     "source": "Anthropic Engineering: Writing effective tools for agents, with agents",
+     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    }
+   ],
+   "code": [
+    {
+     "title": "Spotting tool descriptions that overlap",
+     "intro": "Tools with near-identical descriptions are easy to confuse. This compares word overlap and flags pairs to rewrite.",
+     "language": "Python",
+     "code": "# Find tool descriptions that overlap so much Claude may confuse them.\ntools = {\n    \"get_customer\": \"Look up a customer account and their details\",\n    \"lookup_order\": \"Look up an order and its customer details\",\n    \"get_customer_v2\": (\"Find a customer by email or phone. Returns id, \"\n                        \"name, tier. Not for orders: use lookup_order.\"),\n}\ndef words(text):\n    return {w.strip(\".,:\").lower() for w in text.split() if len(w) > 3}\n\nnames = list(tools)\nfor i, a in enumerate(names):\n    for b in names[i + 1:]:\n        wa, wb = words(tools[a]), words(tools[b])\n        share = len(wa & wb) / len(wa | wb)\n        flag = \"  <- rewrite one\" if share > 0.3 else \"\"\n        print(f\"{a} vs {b}: overlap {share:.0%}{flag}\")",
+     "output": "get_customer vs lookup_order: overlap 50%  <- rewrite one\nget_customer vs get_customer_v2: overlap 8%\nlookup_order vs get_customer_v2: overlap 8%",
+     "note": ""
     }
    ]
   },
@@ -830,6 +986,29 @@
     {
      "title": "Model Context Protocol specification: Tools (error handling)",
      "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools.md"
+    },
+    {
+     "title": "Anthropic Engineering: Writing effective tools for agents, with agents",
+     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Errors that tell the agent what to fix (2025)",
+     "body": "The same guide says a tool error, such as a failed input check, should tell the agent specifically what to change. An opaque error code or a stack trace leaves the agent guessing.",
+     "lesson": "Return a clear category, whether a retry can help, and a plain message. The agent can then fix the input, retry, or explain the failure.",
+     "source": "Anthropic Engineering: Writing effective tools for agents, with agents",
+     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    }
+   ],
+   "code": [
+    {
+     "title": "Acting on structured tool errors",
+     "intro": "Each result carries a category and whether a retry can help. An empty result is a valid answer, not an error.",
+     "language": "Python",
+     "code": "# Structured tool errors let the agent choose: retry, fix, or explain.\ndef call(tool):\n    errors = {\n        \"flaky\": {\"isError\": True, \"category\": \"transient\",\n                  \"isRetryable\": True, \"message\": \"Timeout after 5s\"},\n        \"bad_input\": {\"isError\": True, \"category\": \"validation\",\n                      \"isRetryable\": False,\n                      \"message\": \"order_id must look like ORD-1234\"},\n        \"empty\": {\"isError\": False, \"results\": []},  # not a failure\n    }\n    return errors[tool]\n\nfor tool in (\"flaky\", \"bad_input\", \"empty\"):\n    r = call(tool)\n    if not r[\"isError\"]:\n        action = \"valid answer: nothing matched\"\n    elif r[\"isRetryable\"]:\n        action = \"retry with backoff\"\n    else:\n        action = \"fix the input: \" + r[\"message\"]\n    print(f\"{tool:9} -> {action}\")",
+     "output": "flaky     -> retry with backoff\nbad_input -> fix the input: order_id must look like ORD-1234\nempty     -> valid answer: nothing matched",
+     "note": ""
     }
    ]
   },
@@ -898,6 +1077,29 @@
     {
      "title": "Claude Agent SDK docs: Subagents in the SDK",
      "url": "https://code.claude.com/docs/en/agent-sdk/subagents"
+    },
+    {
+     "title": "Anthropic Engineering: Introducing advanced tool use on the Claude Developer Platform",
+     "url": "https://www.anthropic.com/engineering/advanced-tool-use"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Loading tools on demand raised accuracy (2025)",
+     "body": "Anthropic reports tool definitions using 134K tokens before optimization. With the Tool Search Tool, which loads tool definitions only when needed, accuracy on their MCP evaluations rose from 49% to 74% for Opus 4 and from 79.5% to 88.1% for Opus 4.5.",
+     "lesson": "Too many tools in view hurts tool choice. Give each agent fewer tools, or load them as needed.",
+     "source": "Anthropic Engineering: Introducing advanced tool use on the Claude Developer Platform",
+     "url": "https://www.anthropic.com/engineering/advanced-tool-use"
+    }
+   ],
+   "code": [
+    {
+     "title": "Each role gets only its tools",
+     "intro": "An allowlist per role keeps tool lists short. The comment shows tool_choice forcing one tool for the final step.",
+     "language": "Python",
+     "code": "# Give each agent only the tools its role needs.\nALL = [\"web_search\", \"fetch_page\", \"read_doc\", \"summarize\",\n       \"write_report\", \"send_email\", \"delete_file\", \"run_sql\"]\nROLES = {\"searcher\": [\"web_search\", \"fetch_page\"],\n         \"analyst\": [\"read_doc\", \"summarize\"],\n         \"writer\": [\"write_report\"]}\n\nfor role, allowed in ROLES.items():\n    blocked = [t for t in ALL if t not in allowed]\n    print(f\"{role:8} gets {allowed}; hidden: {len(blocked)} tools\")\n# tool_choice: \"auto\" lets Claude decide; \"tool\" forces one tool,\n# e.g. {\"type\": \"tool\", \"name\": \"write_report\"} for the final step.",
+     "output": "searcher gets ['web_search', 'fetch_page']; hidden: 6 tools\nanalyst  gets ['read_doc', 'summarize']; hidden: 6 tools\nwriter   gets ['write_report']; hidden: 7 tools",
+     "note": ""
     }
    ]
   },
@@ -956,6 +1158,29 @@
     {
      "title": "Claude Code docs: Connect Claude Code to tools via MCP",
      "url": "https://code.claude.com/docs/en/mcp"
+    },
+    {
+     "title": "Anthropic Engineering: Introducing advanced tool use on the Claude Developer Platform",
+     "url": "https://www.anthropic.com/engineering/advanced-tool-use"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Five MCP servers, 55K tokens before the first message (2025)",
+     "body": "In Anthropic's example, five MCP servers (GitHub, Slack, Sentry, Grafana and Splunk) added 58 tools that used about 55K tokens \"before the conversation even starts.\" GitHub alone added 35 tools and about 26K tokens.",
+     "lesson": "Every MCP server you connect costs context. Add the servers a workflow needs, and scope them to the project or user that needs them.",
+     "source": "Anthropic Engineering: Introducing advanced tool use on the Claude Developer Platform",
+     "url": "https://www.anthropic.com/engineering/advanced-tool-use"
+    }
+   ],
+   "code": [
+    {
+     "title": "Checking .mcp.json for hard-coded secrets",
+     "intro": "A shared project .mcp.json should read tokens from environment variables. This flags any secret written into the file.",
+     "language": "Python",
+     "code": "# Check a project .mcp.json: secrets must come from ${VARS},\n# never be written into the shared file.\nimport json, re\n\ntext = '''{\"mcpServers\": {\n  \"github\": {\"command\": \"gh-mcp\",\n             \"env\": {\"GITHUB_TOKEN\": \"${GITHUB_TOKEN}\"}},\n  \"jira\":   {\"command\": \"jira-mcp\",\n             \"env\": {\"JIRA_TOKEN\": \"ATATT3xFfGF0abc123\"}}}}'''\ncfg = json.loads(text)\nfor name, server in cfg[\"mcpServers\"].items():\n    for key, val in server.get(\"env\", {}).items():\n        ok = re.fullmatch(r\"\\$\\{[A-Z_]+\\}\", val) is not None\n        print(f\"{name}.{key}: {'ok (from env)' if ok else 'HARD-CODED'}\")",
+     "output": "github.GITHUB_TOKEN: ok (from env)\njira.JIRA_TOKEN: HARD-CODED",
+     "note": ""
     }
    ]
   },
@@ -1014,6 +1239,29 @@
     {
      "title": "Claude Code docs: Tools reference",
      "url": "https://code.claude.com/docs/en/tools-reference.md"
+    },
+    {
+     "title": "Anthropic: Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet",
+     "url": "https://www.anthropic.com/news/swe-bench-sonnet"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Absolute paths and exact-match edits (2024)",
+     "body": "In Anthropic's SWE-bench agent, the model sometimes got relative paths wrong after moving out of the root folder, so \"we simply made the tool always require an absolute path.\" The edit tool replaces text only if there is exactly one match; zero or several matches return an error so the model can retry.",
+     "lesson": "Built-in tools are designed to fail loudly. An Edit with a non-unique match fails, so add surrounding text to make it unique.",
+     "source": "Anthropic: Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet",
+     "url": "https://www.anthropic.com/news/swe-bench-sonnet"
+    }
+   ],
+   "code": [
+    {
+     "title": "Glob, Grep, and a unique Edit",
+     "intro": "Glob finds files by name, Grep by content. Edit fails on a non-unique match until you add context.",
+     "language": "Python",
+     "code": "# Glob matches names, Grep matches contents, Edit needs a unique match.\nimport fnmatch\n\nfiles = {\"src/auth.py\": \"def login(user):\\n    check(user)\\n\",\n         \"src/util.py\": \"def check(x):\\n    return x\\n\",\n         \"tests/test_auth.py\": \"login('a')\\nlogin('b')\\n\"}\n\nprint(\"Glob src/*.py:\", fnmatch.filter(files, \"src/*.py\"))\nprint(\"Grep 'login(':\", [f for f, t in files.items() if \"login(\" in t])\n\ndef edit(path, old, new):\n    n = files[path].count(old)\n    if n != 1:\n        return f\"error: {n} matches for {old!r}; add context\"\n    files[path] = files[path].replace(old, new)\n    return \"edited\"\nprint(edit(\"tests/test_auth.py\", \"login(\", \"sign_in(\"))\nprint(edit(\"tests/test_auth.py\", \"login('b')\", \"sign_in('b')\"))",
+     "output": "Glob src/*.py: ['src/auth.py', 'src/util.py']\nGrep 'login(': ['src/auth.py', 'tests/test_auth.py']\nerror: 2 matches for 'login('; add context\nedited",
+     "note": ""
     }
    ]
   },
@@ -1088,6 +1336,29 @@
     {
      "title": "Manifold AI Learning (Nachiketh Murthy), YouTube walkthrough of Claude Architect guide v1.2 changes, Dec 2026",
      "url": "https://youtu.be/Sj-gkbIDhio"
+    },
+    {
+     "title": "Claude blog: How Anthropic teams use Claude Code",
+     "url": "https://claude.com/blog/how-anthropic-teams-use-claude-code"
+    }
+   ],
+   "cases": [
+    {
+     "title": "CLAUDE.md as onboarding (2025)",
+     "body": "Anthropic's Infrastructure team has new data scientists start with Claude Code, which reads the codebase's CLAUDE.md files to explain how things fit together. Teams also use CLAUDE.md files to consolidate documentation.",
+     "lesson": "Put shared conventions in the project CLAUDE.md, which is checked into git. Personal preferences belong in your user-level file.",
+     "source": "Claude blog: How Anthropic teams use Claude Code",
+     "url": "https://claude.com/blog/how-anthropic-teams-use-claude-code"
+    }
+   ],
+   "code": [
+    {
+     "title": "Which CLAUDE.md files apply",
+     "intro": "User and project files load at launch. A subfolder's CLAUDE.md loads when Claude works on files there. Only files in git reach teammates.",
+     "language": "Python",
+     "code": "# Which CLAUDE.md files apply? User and project files load at start.\n# A subfolder's file loads when Claude works in that folder.\nfiles = {\n    \"~/.claude/CLAUDE.md\": \"personal: short answers\",   # only on you\n    \"./CLAUDE.md\": \"team: run npm test before commits\",  # in git\n    \"./CLAUDE.local.md\": \"mine: use port 3001\",          # not in git\n    \"./api/CLAUDE.md\": \"api: every route needs auth\",\n}\ndef loaded(working_in):\n    out = []\n    for path, rule in files.items():\n        folder = path.rsplit(\"/\", 1)[0]\n        if folder in (\"~/.claude\", \".\") or working_in.startswith(\n                folder.lstrip(\"./\")):\n            out.append(f\"{path}: {rule}\")\n    return out\n\nfor where in (\"web/app.js\", \"api/orders.js\"):\n    print(f\"editing {where}:\")\n    for line in loaded(where):\n        print(\"  \", line)\nprint(\"A new teammate gets ./CLAUDE.md and ./api/CLAUDE.md from git,\")\nprint(\"but not your ~/.claude/CLAUDE.md or CLAUDE.local.md.\")",
+     "output": "editing web/app.js:\n   ~/.claude/CLAUDE.md: personal: short answers\n   ./CLAUDE.md: team: run npm test before commits\n   ./CLAUDE.local.md: mine: use port 3001\nediting api/orders.js:\n   ~/.claude/CLAUDE.md: personal: short answers\n   ./CLAUDE.md: team: run npm test before commits\n   ./CLAUDE.local.md: mine: use port 3001\n   ./api/CLAUDE.md: api: every route needs auth\nA new teammate gets ./CLAUDE.md and ./api/CLAUDE.md from git,\nbut not your ~/.claude/CLAUDE.md or CLAUDE.local.md.",
+     "note": ""
     }
    ]
   },
@@ -1146,6 +1417,29 @@
     {
      "title": "Claude Code docs: Skills",
      "url": "https://code.claude.com/docs/en/skills.md"
+    },
+    {
+     "title": "Anthropic Engineering: Equipping agents for the real world with Agent Skills",
+     "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Skills load only their name at first (2025)",
+     "body": "Anthropic's Agent Skills post describes progressive disclosure. At startup, only each skill's name and description from SKILL.md go into context. Claude reads the full SKILL.md, and any files it points to, only when the task calls for that skill.",
+     "lesson": "Write a skill's description so Claude can tell when to use it. The rest of the skill costs nothing until it's needed.",
+     "source": "Anthropic Engineering: Equipping agents for the real world with Agent Skills",
+     "url": "https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills"
+    }
+   ],
+   "code": [
+    {
+     "title": "Progressive disclosure for skills",
+     "intro": "Only each skill's name and description load at start. The full SKILL.md loads when a request matches.",
+     "language": "Python",
+     "code": "# Progressive disclosure: only each skill's name and description load\n# at start; the full SKILL.md loads when a request matches.\nskills = {\n \"pdf-forms\": \"---\\nname: pdf-forms\\ndescription: Fill PDF forms\\n---\\n\"\n              \"Step 1: read fields...\\n\" + \"detail line\\n\" * 40,\n \"brand-deck\": \"---\\nname: brand-deck\\ndescription: Style slides in \"\n               \"our brand\\n---\\nUse colors...\\n\" + \"detail line\\n\" * 60,\n}\ndef meta(text):\n    head = text.split(\"---\")[1]\n    return dict(line.split(\": \", 1) for line in head.strip().split(\"\\n\"))\n\nstartup = {n: meta(t)[\"description\"] for n, t in skills.items()}\nprint(\"loaded at start:\")\nfor n, d in startup.items():\n    print(f\"  {n}: {d}\")\nrequest = \"please fill this PDF form\"\nfor name, desc in startup.items():\n    if \"pdf\" in request.lower() and \"PDF\" in desc:\n        print(f\"matched {name}: now load {len(skills[name])} chars\")",
+     "output": "loaded at start:\n  pdf-forms: Fill PDF forms\n  brand-deck: Style slides in our brand\nmatched pdf-forms: now load 555 chars",
+     "note": ""
     }
    ]
   },
@@ -1200,6 +1494,29 @@
     {
      "title": "Claude Code docs: How Claude remembers your project",
      "url": "https://code.claude.com/docs/en/memory.md"
+    },
+    {
+     "title": "Anthropic Engineering: Effective context engineering for AI agents",
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    }
+   ],
+   "cases": [
+    {
+     "title": "More context can mean worse recall (2025)",
+     "body": "Anthropic's context engineering post describes context rot: as the context window fills, the model's ability to recall information from it decreases. It calls context an \"attention budget\" that every token draws on.",
+     "lesson": "Load rules only for the files Claude is working on. Path-scoped rules keep unrelated conventions out of the context.",
+     "source": "Anthropic Engineering: Effective context engineering for AI agents",
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    }
+   ],
+   "code": [
+    {
+     "title": "Path-scoped rules",
+     "intro": "Rules with path patterns load only for matching files. A rule with no paths loads every time.",
+     "language": "Python",
+     "code": "# Path-scoped rules load only when Claude works on matching files.\nimport fnmatch\nrules = {\n    \"api.md\": [\"src/api/**/*.py\"],\n    \"tests.md\": [\"**/test_*.py\"],\n    \"style.md\": [],                    # no paths: loads at launch\n}\ndef active(path):\n    out = []\n    for rule, globs in rules.items():\n        if not globs or any(fnmatch.fnmatch(path, g) for g in globs):\n            out.append(rule)\n    return out\n\nfor path in [\"src/api/v1/orders.py\", \"tests/test_orders.py\",\n             \"README.md\"]:\n    print(f\"{path:22} -> {active(path)}\")",
+     "output": "src/api/v1/orders.py   -> ['api.md', 'style.md']\ntests/test_orders.py   -> ['tests.md', 'style.md']\nREADME.md              -> ['style.md']",
+     "note": ""
     }
    ]
   },
@@ -1262,6 +1579,29 @@
     {
      "title": "Claude Code docs: Subagents (built-in Explore and Plan)",
      "url": "https://code.claude.com/docs/en/sub-agents.md"
+    },
+    {
+     "title": "Anthropic Engineering: Effective harnesses for long-running agents",
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Trying to build everything at once (2025)",
+     "body": "In Anthropic's long-running coding harness, Claude tended to try to build too much at once. It often ran out of context mid-feature, leaving work half done and undocumented. The fix was a feature list and working on one feature at a time.",
+     "lesson": "Large or unclear changes need a plan first. Plan mode lets you agree on the approach and the steps before any files change.",
+     "source": "Anthropic Engineering: Effective harnesses for long-running agents",
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+    }
+   ],
+   "code": [
+    {
+     "title": "Plan first or edit directly",
+     "intro": "A rough rule of thumb: many files, unknowns, or hard-to-undo changes call for plan mode.",
+     "language": "Python",
+     "code": "# A rough rule for when to plan first instead of editing directly.\ndef mode(files, unknowns, reversible):\n    if files > 3 or unknowns or not reversible:\n        return \"plan mode first\"\n    return \"edit directly\"\n\ntasks = [(\"fix typo in README\", 1, False, True),\n         (\"migrate auth to OAuth\", 14, True, False),\n         (\"rename one helper\", 2, False, True),\n         (\"change DB schema\", 3, False, False)]\nfor name, files, unknowns, rev in tasks:\n    print(f\"{name:22} -> {mode(files, unknowns, rev)}\")",
+     "output": "fix typo in README     -> edit directly\nmigrate auth to OAuth  -> plan mode first\nrename one helper      -> edit directly\nchange DB schema       -> plan mode first",
+     "note": ""
     }
    ]
   },
@@ -1316,6 +1656,29 @@
     {
      "title": "Claude API docs: Prompting best practices (use examples effectively)",
      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting"
+    },
+    {
+     "title": "Claude blog: How Anthropic teams use Claude Code",
+     "url": "https://claude.com/blog/how-anthropic-teams-use-claude-code"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Write, test, repeat (2025)",
+     "body": "Anthropic's Product Design team set up loops where Claude Code writes the code for a feature, runs tests and iterates. The Security Engineering team moved to guiding it through test-driven development and checking in periodically.",
+     "lesson": "Tests give concrete feedback each round. That works better than \"make it better.\"",
+     "source": "Claude blog: How Anthropic teams use Claude Code",
+     "url": "https://claude.com/blog/how-anthropic-teams-use-claude-code"
+    }
+   ],
+   "code": [
+    {
+     "title": "Iterating against tests",
+     "intro": "Three stand-in attempts at a price parser. Each round, the failing test cases are the feedback.",
+     "language": "Python",
+     "code": "# Iterate against concrete tests instead of vague feedback.\ntests = [(\"$1,200.50\", 1200.5), (\"€3\", 3.0), (\"12\", 12.0)]\n\nattempts = [  # stand-ins for successive versions Claude writes\n    lambda s: float(s.replace(\"$\", \"\")),\n    lambda s: float(s.replace(\"$\", \"\").replace(\",\", \"\")),\n    lambda s: float(\"\".join(c for c in s if c.isdigit() or c == \".\")),\n]\nfor n, parse in enumerate(attempts, 1):\n    fails = []\n    for text, want in tests:\n        try:\n            ok = parse(text) == want\n        except ValueError:\n            ok = False\n        if not ok:\n            fails.append(text)\n    print(f\"attempt {n}: failing {fails or 'none'}\")\n    if not fails:\n        break",
+     "output": "attempt 1: failing ['$1,200.50', '€3']\nattempt 2: failing ['€3']\nattempt 3: failing none",
+     "note": ""
     }
    ]
   },
@@ -1395,6 +1758,29 @@
     {
      "title": "Manifold AI Learning (Nachiketh Murthy), YouTube walkthrough of Claude Architect guide v1.2 changes, Dec 2026",
      "url": "https://youtu.be/Sj-gkbIDhio"
+    },
+    {
+     "title": "Claude blog: Automate security reviews with Claude Code (Aug 6, 2025)",
+     "url": "https://claude.com/blog/automate-security-reviews-with-claude-code"
+    }
+   ],
+   "cases": [
+    {
+     "title": "A pull request check caught a remote code execution bug (2025)",
+     "body": "Anthropic's security review GitHub Action runs on new pull requests and posts inline comments. On Anthropic's own code it flagged a remote code execution flaw reachable through DNS rebinding, which was fixed before the pull request merged.",
+     "lesson": "Claude Code can run as a CI step on every pull request, catching problems before merge, when they're cheapest to fix.",
+     "source": "Claude blog: Automate security reviews with Claude Code (Aug 6, 2025)",
+     "url": "https://claude.com/blog/automate-security-reviews-with-claude-code"
+    }
+   ],
+   "code": [
+    {
+     "title": "Reading Claude Code's JSON result in CI",
+     "intro": "A CI step parses the result, checks it finished, and enforces turn and budget caps before passing.",
+     "language": "Python",
+     "code": "# In CI: read Claude Code's JSON result and fail the job on problems.\nimport json\n\nraw = ('{\"type\": \"result\", \"subtype\": \"success\", \"num_turns\": 7,'\n       ' \"total_cost_usd\": 0.42, \"result\": \"2 issues found\"}')\nMAX_TURNS, MAX_COST = 10, 1.00\nr = json.loads(raw)\n\nproblems = []\nif r[\"subtype\"] != \"success\":\n    problems.append(\"run did not finish: \" + r[\"subtype\"])\nif r[\"num_turns\"] > MAX_TURNS or r[\"total_cost_usd\"] > MAX_COST:\n    problems.append(\"over the turn or budget cap\")\nprint(\"review:\", r[\"result\"])\nprint(\"exit 1:\" if problems else \"exit 0\", \"; \".join(problems))",
+     "output": "review: 2 issues found\nexit 0",
+     "note": ""
     }
    ]
   },
@@ -1449,6 +1835,29 @@
     {
      "title": "Claude API docs: Prompting best practices (use examples effectively)",
      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting"
+    },
+    {
+     "title": "GitHub: anthropics/claude-code-security-review (README)",
+     "url": "https://github.com/anthropics/claude-code-security-review"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Written rules for false positives (2025)",
+     "body": "The claude-code-security-review action applies filtering to cut noise and accepts a false-positive-filtering-instructions file with your own rules. A separate input adds custom scan instructions to the audit prompt.",
+     "lesson": "Precise, written criteria for what counts and what doesn't are how you cut false positives. \"Be careful\" isn't.",
+     "source": "GitHub: anthropics/claude-code-security-review (README)",
+     "url": "https://github.com/anthropics/claude-code-security-review"
+    }
+   ],
+   "code": [
+    {
+     "title": "Vague rule versus explicit criteria",
+     "intro": "\"Flag anything risky\" flags all four findings. A precise rule flags only the real one.",
+     "language": "Python",
+     "code": "# Vague rules flag everything. Explicit criteria cut false positives.\nfindings = [\n    {\"issue\": \"SQL built with f-string\", \"user_input\": True},\n    {\"issue\": \"SQL built with f-string\", \"user_input\": False},\n    {\"issue\": \"TODO comment\", \"user_input\": False},\n    {\"issue\": \"long function\", \"user_input\": False},\n]\nreal = {0}                                  # only finding 0 matters\n\nvague = [i for i, _ in enumerate(findings)]  # \"flag anything risky\"\nexplicit = [i for i, f in enumerate(findings)\n            if \"SQL\" in f[\"issue\"] and f[\"user_input\"]]\nfor name, flagged in ((\"vague\", vague), (\"explicit\", explicit)):\n    fp = len([i for i in flagged if i not in real])\n    print(f\"{name:8} flagged {len(flagged)}, false positives {fp}\")",
+     "output": "vague    flagged 4, false positives 3\nexplicit flagged 1, false positives 0",
+     "note": ""
     }
    ]
   },
@@ -1503,6 +1912,29 @@
     {
      "title": "Claude API docs: Prompting best practices (use examples effectively)",
      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting"
+    },
+    {
+     "title": "Brown et al., Language Models are Few-Shot Learners (arXiv 2005.14165)",
+     "url": "https://arxiv.org/abs/2005.14165"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Few-shot examples, no retraining (2020)",
+     "body": "The GPT-3 paper showed that a large language model could do new tasks from a few examples placed in the prompt, with no gradient updates. Results generally improved as examples were added.",
+     "lesson": "A few well-chosen examples show the format and judgment you want more reliably than a description alone.",
+     "source": "Brown et al., Language Models are Few-Shot Learners (arXiv 2005.14165)",
+     "url": "https://arxiv.org/abs/2005.14165"
+    }
+   ],
+   "code": [
+    {
+     "title": "Building a few-shot prompt",
+     "intro": "Two examples set the format. A pattern check then rejects replies that don't follow it.",
+     "language": "Python",
+     "code": "# Build a few-shot prompt and check replies follow the example format.\nimport re\nexamples = [(\"Card declined twice\", \"billing | high\"),\n            (\"How do I reset MFA?\", \"account | low\")]\nprompt = \"Classify each ticket as category | priority.\\n\"\nprompt += \"\".join(f\"Ticket: {t}\\nAnswer: {a}\\n\" for t, a in examples)\nprompt += \"Ticket: Refund not received after 14 days\\nAnswer:\"\nprint(prompt)\n\nFORMAT = re.compile(r\"^[a-z]+ \\| (low|medium|high)$\")\nfor reply in [\"billing | high\", \"It is billing, priority high\"]:\n    print(repr(reply), \"->\", \"ok\" if FORMAT.match(reply) else \"reject\")",
+     "output": "Classify each ticket as category | priority.\nTicket: Card declined twice\nAnswer: billing | high\nTicket: How do I reset MFA?\nAnswer: account | low\nTicket: Refund not received after 14 days\nAnswer:\n'billing | high' -> ok\n'It is billing, priority high' -> reject",
+     "note": ""
     }
    ]
   },
@@ -1569,6 +2001,29 @@
     {
      "title": "Claude API docs: Structured outputs",
      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    },
+    {
+     "title": "Claude blog: Structured outputs on the Claude Developer Platform (Nov 14, 2025)",
+     "url": "https://claude.com/blog/structured-outputs-on-the-claude-developer-platform"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Schemas enforced at generation time (2025)",
+     "body": "Anthropic launched structured outputs in November 2025. The feature uses constrained decoding so Claude's response matches the JSON schema you supply.",
+     "lesson": "A schema guarantees the shape of the output, not that the values are right. You still need to check the values.",
+     "source": "Claude blog: Structured outputs on the Claude Developer Platform (Nov 14, 2025)",
+     "url": "https://claude.com/blog/structured-outputs-on-the-claude-developer-platform"
+    }
+   ],
+   "code": [
+    {
+     "title": "Valid shape, wrong value",
+     "intro": "The reply passes the schema, but its total doesn't match the source document.",
+     "language": "Python",
+     "code": "# A schema guarantees shape, not truth. Check both.\nschema = {\"invoice_no\": str, \"total\": float, \"currency\": str}\nreply = {\"invoice_no\": \"INV-881\", \"total\": 1290.0, \"currency\": \"USD\"}\nsource = \"Invoice INV-881 ... Total due: 1,920.00 USD\"\n\nshape_ok = (set(reply) == set(schema) and\n            all(isinstance(reply[k], t) for k, t in schema.items()))\nprint(\"schema valid:\", shape_ok)\nvalue_ok = f\"{reply['total']:,.2f}\" in source\nprint(\"total appears in source:\", value_ok, \"-> needs review\"\n      if not value_ok else \"\")",
+     "output": "schema valid: True\ntotal appears in source: False -> needs review",
+     "note": ""
     }
    ]
   },
@@ -1623,6 +2078,29 @@
     {
      "title": "Claude API docs: Structured outputs",
      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+    },
+    {
+     "title": "Madaan et al., Self-Refine: Iterative Refinement with Self-Feedback (arXiv 2303.17651)",
+     "url": "https://arxiv.org/abs/2303.17651"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Feedback, then revise (2023)",
+     "body": "In the Self-Refine study, a model wrote an answer, critiqued it, and revised it, with no extra training. Across seven tasks, results improved by about 20 percentage points on average over one-pass output.",
+     "lesson": "Feeding specific errors back into a retry improves output. A validator gives better feedback than the model's own opinion.",
+     "source": "Madaan et al., Self-Refine: Iterative Refinement with Self-Feedback (arXiv 2303.17651)",
+     "url": "https://arxiv.org/abs/2303.17651"
+    }
+   ],
+   "code": [
+    {
+     "title": "Retry with the exact errors",
+     "intro": "Each failed check goes back into the next prompt. The loop stops when output is valid or tries run out.",
+     "language": "Python",
+     "code": "# Validate, then retry with the exact error. Stop after a few tries.\ndef validate(out):\n    errs = []\n    if not out.get(\"date\", \"\").count(\"-\") == 2:\n        errs.append(\"date must be YYYY-MM-DD\")\n    if out.get(\"amount\", -1) < 0:\n        errs.append(\"amount must be a positive number\")\n    return errs\n\nreplies = [{\"date\": \"03/04/2026\", \"amount\": -12.0},   # stand-in tries\n           {\"date\": \"2026-03-04\", \"amount\": -12.0},\n           {\"date\": \"2026-03-04\", \"amount\": 12.0}]\nfeedback = \"\"\nfor n, out in enumerate(replies, 1):\n    errs = validate(out)\n    print(f\"try {n}: {out}\")\n    print(\"   \", \"; \".join(errs) or \"valid\")\n    if not errs:\n        break\n    feedback = \"Fix these: \" + \"; \".join(errs)   # goes in next prompt",
+     "output": "try 1: {'date': '03/04/2026', 'amount': -12.0}\n    date must be YYYY-MM-DD; amount must be a positive number\ntry 2: {'date': '2026-03-04', 'amount': -12.0}\n    amount must be a positive number\ntry 3: {'date': '2026-03-04', 'amount': 12.0}\n    valid",
+     "note": ""
     }
    ]
   },
@@ -1677,6 +2155,29 @@
     {
      "title": "Claude API docs: Batch processing",
      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+    },
+    {
+     "title": "Anthropic: Introducing the Message Batches API (Oct 8, 2024)",
+     "url": "https://www.anthropic.com/news/message-batches-api"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Half price for work that can wait (2024)",
+     "body": "Anthropic's Message Batches API launched in October 2024. It processes large sets of requests asynchronously at 50% less cost, and each batch finishes in less than 24 hours.",
+     "lesson": "Use batches for jobs nobody is waiting on, such as nightly reports. Keep blocking work, like a pre-merge check, real time.",
+     "source": "Anthropic: Introducing the Message Batches API (Oct 8, 2024)",
+     "url": "https://www.anthropic.com/news/message-batches-api"
+    }
+   ],
+   "code": [
+    {
+     "title": "Batch or real time",
+     "intro": "Batches cost half as much but can take up to 24 hours. Results are matched by custom_id, not order.",
+     "language": "Python",
+     "code": "# Batch or not? Batches cost 50% less but can take up to 24 hours.\njobs = [(\"nightly report on 40k tickets\", 40_000, 24),\n        (\"chat reply to a customer\", 1, 0.01),\n        (\"pre-merge review blocking a deploy\", 1, 0.2)]\nPRICE = 0.003                                 # made-up $ per request\nfor name, n, hours_ok in jobs:\n    batch = hours_ok >= 24\n    cost = n * PRICE * (0.5 if batch else 1)\n    print(f\"{name:36} -> {'batch' if batch else 'real time'}\"\n          f\" (${cost:,.2f})\")\n# Match results back by custom_id, never by position.\nresults = {\"req-2\": \"ok\", \"req-1\": \"ok\"}\nprint(\"req-1 result:\", results[\"req-1\"])",
+     "output": "nightly report on 40k tickets        -> batch ($60.00)\nchat reply to a customer             -> real time ($0.00)\npre-merge review blocking a deploy   -> real time ($0.00)\nreq-1 result: ok",
+     "note": ""
     }
    ]
   },
@@ -1731,6 +2232,29 @@
     {
      "title": "Anthropic Engineering: Building effective agents",
      "url": "https://www.anthropic.com/research/building-effective-agents"
+    },
+    {
+     "title": "Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv 2306.05685)",
+     "url": "https://arxiv.org/abs/2306.05685"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Judges favor their own answers (2023)",
+     "body": "Zheng et al. found strong LLM judges agreed with human preferences over 80% of the time. They also found biases: position, verbosity and self-enhancement, which is favoring answers the judge itself wrote.",
+     "lesson": "Use a separate instance, without the author's reasoning, to review work. Don't let a model grade itself.",
+     "source": "Zheng et al., Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (arXiv 2306.05685)",
+     "url": "https://arxiv.org/abs/2306.05685"
+    }
+   ],
+   "code": [
+    {
+     "title": "Per-file passes plus an integration pass",
+     "intro": "Focused passes find issues in each file. A separate pass looks across files for problems no single pass sees.",
+     "language": "Python",
+     "code": "# Split a big review into focused passes, then add a fresh check\n# that never saw the author's reasoning.\nfiles = {\"auth.py\": [\"no rate limit on login\"],\n         \"db.py\": [\"query built from user input\"],\n         \"ui.py\": []}\nper_file = {f: issues for f, issues in files.items()}\n\ndef cross_file_pass(found):            # stand-in for a 2nd instance\n    if found[\"auth.py\"] and found[\"db.py\"]:\n        return [\"login input reaches db query unchecked\"]\n    return []\n\nfor f, issues in per_file.items():\n    print(f\"pass on {f}: {issues or 'clean'}\")\nprint(\"integration pass:\", cross_file_pass(per_file))",
+     "output": "pass on auth.py: ['no rate limit on login']\npass on db.py: ['query built from user input']\npass on ui.py: clean\nintegration pass: ['login input reaches db query unchecked']",
+     "note": ""
     }
    ]
   },
@@ -1806,6 +2330,25 @@
      "title": "Manifold AI Learning (Nachiketh Murthy), YouTube walkthrough of Claude Architect guide v1.2 changes, Dec 2026",
      "url": "https://youtu.be/Sj-gkbIDhio"
     }
+   ],
+   "cases": [
+    {
+     "title": "Lost in the middle (2023)",
+     "body": "Liu et al. found language models used information best when it was at the start or end of a long input. Performance dropped when the key information was in the middle, even for long-context models.",
+     "lesson": "Put critical facts where they won't get lost, such as a fixed block at the top, and trim bulky tool output.",
+     "source": "Liu et al., Lost in the Middle: How Language Models Use Long Contexts (TACL 2024)",
+     "url": "https://arxiv.org/abs/2307.03172"
+    }
+   ],
+   "code": [
+    {
+     "title": "Key facts block and trimmed tool output",
+     "intro": "Critical facts stay in a fixed block each turn. Tool output is cut to the fields the task needs.",
+     "language": "Python",
+     "code": "# Keep critical facts in a fixed block and trim bulky tool output.\nfacts = {\"customer\": \"C-881\", \"order\": \"ORD-1234\", \"refund_cap\": 200}\ntool_output = {\"order\": \"ORD-1234\", \"status\": \"delivered\",\n               \"items\": [\"sku-%d\" % i for i in range(40)],\n               \"warehouse_log\": \"x\" * 3000}\nKEEP = [\"order\", \"status\"]\ntrimmed = {k: tool_output[k] for k in KEEP}\nbefore = len(str(tool_output)); after = len(str(trimmed))\nprint(f\"tool output {before} chars -> {after} chars\")\nblock = \"\\n\".join(f\"{k}: {v}\" for k, v in facts.items())\nprint(\"KEY FACTS (sent every turn):\\n\" + block)",
+     "output": "tool output 3466 chars -> 44 chars\nKEY FACTS (sent every turn):\ncustomer: C-881\norder: ORD-1234\nrefund_cap: 200",
+     "note": ""
+    }
    ]
   },
   {
@@ -1859,6 +2402,29 @@
     {
      "title": "Claude API docs: Prompting best practices (use examples effectively)",
      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting"
+    },
+    {
+     "title": "Moffatt v. Air Canada, 2024 BCCRT 149",
+     "url": "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"
+    }
+   ],
+   "cases": [
+    {
+     "title": "An airline answered for its chatbot (2024)",
+     "body": "In Moffatt v. Air Canada, the airline's website chatbot wrongly told a customer he could apply for a bereavement fare after travel. A tribunal held Air Canada responsible and ordered it to pay damages.",
+     "lesson": "When policy doesn't clearly cover a request, an agent should escalate or point to the policy, not make up an answer.",
+     "source": "Moffatt v. Air Canada, 2024 BCCRT 149",
+     "url": "https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do"
+    }
+   ],
+   "code": [
+    {
+     "title": "Clear escalation triggers",
+     "intro": "Escalate when the customer asks for a person, policy doesn't cover the case, or there's no progress.",
+     "language": "Python",
+     "code": "# Escalate on clear triggers, not on the model's mood.\ndef escalate(msg, policy_covers, attempts):\n    if \"human\" in msg.lower() or \"agent\" in msg.lower():\n        return \"yes: customer asked for a person\"\n    if not policy_covers:\n        return \"yes: policy doesn't cover this case\"\n    if attempts >= 2:\n        return \"yes: no progress after 2 tries\"\n    return \"no: keep helping\"\n\ncases = [(\"Can I talk to a human?\", True, 0),\n         (\"Bereavement fare refund after travel?\", False, 0),\n         (\"Still wrong address\", True, 2),\n         (\"Where is my parcel?\", True, 0)]\nfor c in cases:\n    print(f\"{c[0]}\\n  -> {escalate(*c)}\")",
+     "output": "Can I talk to a human?\n  -> yes: customer asked for a person\nBereavement fare refund after travel?\n  -> yes: policy doesn't cover this case\nStill wrong address\n  -> yes: no progress after 2 tries\nWhere is my parcel?\n  -> no: keep helping",
+     "note": ""
     }
    ]
   },
@@ -1917,6 +2483,29 @@
     {
      "title": "Anthropic Engineering: How we built our multi-agent research system",
      "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    },
+    {
+     "title": "Cemri et al., Why Do Multi-Agent LLM Systems Fail? (MAST, arXiv 2503.13657)",
+     "url": "https://arxiv.org/abs/2503.13657"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Why multi-agent systems fail (2025)",
+     "body": "The MAST study reviewed traces from seven multi-agent frameworks and grouped 14 failure modes into three categories: specification issues, inter-agent misalignment, and task verification. ChatDev scored 33.33% on its ProgramDev benchmark.",
+     "lesson": "Many failures happen between agents. Pass errors up with context, and verify results before reporting them as done.",
+     "source": "Cemri et al., Why Do Multi-Agent LLM Systems Fail? (MAST, arXiv 2503.13657)",
+     "url": "https://arxiv.org/abs/2503.13657"
+    }
+   ],
+   "code": [
+    {
+     "title": "A failure report with context",
+     "intro": "The failing subagent says what failed, what it tried and what it found. The final report names the gap.",
+     "language": "Python",
+     "code": "# A failing subagent reports what failed, what it tried, what it has.\ndef subagent(source):\n    if source == \"patents\":\n        return {\"status\": \"failed\", \"error\": \"timeout after 3 retries\",\n                \"tried\": [\"search 2024\", \"search 2025\"],\n                \"partial\": [\"2 filings found before timeout\"]}\n    return {\"status\": \"ok\", \"findings\": [f\"{source}: 5 items\"]}\n\nresults = {s: subagent(s) for s in (\"news\", \"patents\", \"papers\")}\nfor s, r in results.items():\n    if r[\"status\"] == \"ok\":\n        print(f\"{s}: {r['findings']}\")\n    else:\n        print(f\"{s}: FAILED ({r['error']})\")\n        print(f\"  kept: {r['partial']}\")\nprint(\"final report notes gap in patents instead of hiding it\")",
+     "output": "news: ['news: 5 items']\npatents: FAILED (timeout after 3 retries)\n  kept: ['2 filings found before timeout']\npapers: ['papers: 5 items']\nfinal report notes gap in patents instead of hiding it",
+     "note": ""
     }
    ]
   },
@@ -1979,6 +2568,29 @@
     {
      "title": "Claude Code docs: Commands reference",
      "url": "https://code.claude.com/docs/en/commands"
+    },
+    {
+     "title": "Anthropic Engineering: Effective context engineering for AI agents",
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    }
+   ],
+   "cases": [
+    {
+     "title": "How Claude Code explores a codebase (2025)",
+     "body": "Anthropic's context engineering post says Claude Code drops CLAUDE.md files into context up front, then uses glob and grep to find files and head and tail to inspect large data. Subagents can explore with tens of thousands of tokens and return a summary of often 1,000 to 2,000 tokens.",
+     "lesson": "Explore just in time: search first, read only what you need, and let subagents return summaries instead of raw output.",
+     "source": "Anthropic Engineering: Effective context engineering for AI agents",
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    }
+   ],
+   "code": [
+    {
+     "title": "A scratchpad file for findings",
+     "intro": "Findings saved to a file survive long sessions and context trimming.",
+     "language": "Python",
+     "code": "# Save findings to a scratchpad so later turns don't depend on memory.\nimport json, os, tempfile\n\npad = os.path.join(tempfile.mkdtemp(), \"findings.json\")\ndef note(key, value):\n    data = json.load(open(pad)) if os.path.exists(pad) else {}\n    data[key] = value\n    json.dump(data, open(pad, \"w\"))\n\nnote(\"auth entry point\", \"src/auth/login.py:42\")\nnote(\"session store\", \"redis, key prefix sess:\")\nnote(\"open question\", \"who calls refresh_token()?\")\nfor k, v in json.load(open(pad)).items():\n    print(f\"{k}: {v}\")",
+     "output": "auth entry point: src/auth/login.py:42\nsession store: redis, key prefix sess:\nopen question: who calls refresh_token()?",
+     "note": ""
     }
    ]
   },
@@ -2029,7 +2641,31 @@
      "a": "To measure their real error rate and catch new kinds of errors."
     }
    ],
-   "sources": []
+   "sources": [
+    {
+     "title": "Kadavath et al., Language Models (Mostly) Know What They Know (arXiv 2207.05221)",
+     "url": "https://arxiv.org/abs/2207.05221"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Models are only partly calibrated (2022)",
+     "body": "Kadavath et al. found larger models were well calibrated on multiple-choice questions in the right format. Calibration on whether the model knows an answer, called P(IK), was weaker on new kinds of tasks.",
+     "lesson": "A model's confidence is a signal, not proof. Check it against labeled samples before using it to skip human review.",
+     "source": "Kadavath et al., Language Models (Mostly) Know What They Know (arXiv 2207.05221)",
+     "url": "https://arxiv.org/abs/2207.05221"
+    }
+   ],
+   "code": [
+    {
+     "title": "Accuracy by document type",
+     "intro": "95% overall hides a 62% score on receipts. Route each type by its own accuracy.",
+     "language": "Python",
+     "code": "# High overall accuracy can hide a weak document type.\nfrom collections import defaultdict\nsample = ([(\"invoice\", True)] * 180 + [(\"invoice\", False)] * 4 +\n          [(\"receipt\", True)] * 10 + [(\"receipt\", False)] * 6)\n\nby = defaultdict(lambda: [0, 0])\nfor kind, ok in sample:\n    by[kind][0] += ok; by[kind][1] += 1\ntotal = sum(ok for _, ok in sample) / len(sample)\nprint(f\"overall: {total:.0%}\")\nfor kind, (ok, n) in by.items():\n    route = \"auto\" if ok / n >= 0.95 else \"human review\"\n    print(f\"{kind:8} {ok / n:.0%} of {n} -> {route}\")",
+     "output": "overall: 95%\ninvoice  98% of 184 -> auto\nreceipt  62% of 16 -> human review",
+     "note": ""
+    }
+   ]
   },
   {
    "subdomain": "5.6",
@@ -2082,6 +2718,29 @@
     {
      "title": "Anthropic Engineering: How we built our multi-agent research system",
      "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    },
+    {
+     "title": "Claude blog: Introducing Citations on the Anthropic API",
+     "url": "https://claude.com/blog/introducing-citations-api"
+    }
+   ],
+   "cases": [
+    {
+     "title": "Citations cut invented sources (2025)",
+     "body": "Endex, an early user of Anthropic's Citations feature, reported it \"reduced source hallucinations and formatting issues from 10% to 0%\" and saw 20% more references per response. Anthropic reported recall accuracy up by as much as 15%.",
+     "lesson": "Keep each claim linked to its source so readers can check it, and show conflicts instead of hiding them.",
+     "source": "Claude blog: Introducing Citations on the Anthropic API",
+     "url": "https://claude.com/blog/introducing-citations-api"
+    }
+   ],
+   "code": [
+    {
+     "title": "Keeping claims with their sources",
+     "intro": "Each claim keeps its source and date. When sources disagree, both values are shown.",
+     "language": "Python",
+     "code": "# Keep each claim with its source and date; show conflicts.\nclaims = [\n    {\"fact\": \"market size\", \"value\": \"$4.1B\", \"src\": \"report-A\",\n     \"date\": \"2025-06\"},\n    {\"fact\": \"market size\", \"value\": \"$3.6B\", \"src\": \"report-B\",\n     \"date\": \"2024-01\"},\n    {\"fact\": \"growth\", \"value\": \"12%\", \"src\": \"report-A\",\n     \"date\": \"2025-06\"},\n]\nby_fact = {}\nfor c in claims:\n    by_fact.setdefault(c[\"fact\"], []).append(c)\nfor fact, cs in by_fact.items():\n    if len({c[\"value\"] for c in cs}) > 1:\n        print(f\"{fact}: sources disagree:\")\n        for c in cs:\n            print(f\"  {c['value']} ({c['src']}, {c['date']})\")\n    else:\n        c = cs[0]\n        print(f\"{fact}: {c['value']} ({c['src']}, {c['date']})\")",
+     "output": "market size: sources disagree:\n  $4.1B (report-A, 2025-06)\n  $3.6B (report-B, 2024-01)\ngrowth: 12% (report-A, 2025-06)",
+     "note": ""
     }
    ]
   }

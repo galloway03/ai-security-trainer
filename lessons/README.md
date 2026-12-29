@@ -37,6 +37,7 @@ python3 lessons/apply_cram.py
 - `q1.py` to `q5.py`: 300 original questions (81/54/60/60/45), written with `qhelp.py`. None are copied from the guide's sample questions.
 - `extras.py`: flashcards, trap patterns and the cram sheet.
 - `labs.py`: hands-on labs from the guide's preparation exercises, reworded. Starter code in `ccarf/code/` runs without an API key; its output is stored by running it.
+- `cases.py`: one real-world case per lesson (each links to a source that was opened) and the code examples for lessons other than 1.1 and 1.5. `build_pack.py` merges them into the lessons and adds each case's source to the lesson's sources.
 
 ```
 python3 lessons/ccarf/build_pack.py

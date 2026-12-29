@@ -4,7 +4,7 @@ Writes packs/ccar-f-v1.2.json. The pack is listed under "published" in packs/man
 """
 import importlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import pack_base, labs, extras
+import pack_base, labs, extras, cases
 
 LESSON_MODULES = ["d1", "d2", "d3", "d4", "d5"]
 QUESTION_MODULES = ["q1", "q2", "q3", "q4", "q5"]
@@ -35,6 +35,13 @@ for name in LESSON_MODULES:
         if sid in NEW_V12:
             body["sections"] = [{"title": "New in v1.2", "body": NEW_NOTE, "bullets": NEW_V12[sid]}] + body.get("sections", [])
             body["sources"] = body.get("sources", []) + [VIDEO]
+        for k, v in cases.extras(sid).items():          # real-world cases and code
+            body[k] = body.get(k, []) + v
+        seen = {x["url"] for x in body.get("sources", [])}
+        for c in body["cases"]:
+            if c["url"] not in seen:
+                body["sources"] = body.get("sources", []) + [{"title": c["source"], "url": c["url"]}]
+                seen.add(c["url"])
         lessons.append(dict(subdomain=sid, **body))
 
 # "Where to find it": domain and task statement from the guide's own outline, with its PDF page.
