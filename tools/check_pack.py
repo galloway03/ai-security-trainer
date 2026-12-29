@@ -28,16 +28,28 @@ for q in p["questions"]:
     if q.get("subdomain") not in subs: errors.append(f"{qid}: unknown subdomain {q.get('subdomain')}")
     opts = q.get("options", [])
     if len(opts) < 2 or len(set(opts)) != len(opts): errors.append(f"{qid}: options missing or repeated")
-    if not (isinstance(q.get("answer"), int) and 0 <= q["answer"] < len(opts)): errors.append(f"{qid}: answer index out of range")
+    kind = q.get("kind", "single")
+    ans = q.get("answer")
+    if kind not in ("single", "multi", "order", "match"): errors.append(f"{qid}: unknown kind {kind}")
+    elif kind == "single" and not (isinstance(ans, int) and 0 <= ans < len(opts)): errors.append(f"{qid}: answer index out of range")
+    elif kind == "multi" and not (isinstance(ans, list) and 2 <= len(ans) < len(opts) and len(set(ans)) == len(ans) and all(isinstance(i, int) and 0 <= i < len(opts) for i in ans)): errors.append(f"{qid}: multi answer must list 2+ distinct option indexes")
+    elif kind == "order" and len(opts) < 3: errors.append(f"{qid}: order question needs 3+ steps")
+    elif kind == "match":
+        t = q.get("targets") or []
+        if not (2 <= len(t) <= 8 and isinstance(ans, list) and len(ans) == len(opts) and all(isinstance(i, int) and 0 <= i < len(t) for i in ans)): errors.append(f"{qid}: match needs targets and one target index per option")
+    if len(opts) > 8: errors.append(f"{qid}: at most 8 options")
+    right = set(ans) if kind == "multi" and isinstance(ans, list) else ({ans} if isinstance(ans, int) else set())
     ww = q.get("whyWrong")
-    if ww is None:
+    if kind in ("order", "match"):
+        if not q.get("explanation"): errors.append(f"{qid}: needs an explanation")
+    elif ww is None:
         missing_ww.append(qid)
     elif not (isinstance(ww, list) and len(ww) == len(opts)):
         errors.append(f"{qid}: whyWrong needs one entry per option")
     else:
         for i, w in enumerate(ww):
-            if i == q.get("answer") and w: errors.append(f"{qid}: whyWrong has text for the correct answer")
-            if i != q.get("answer") and not (isinstance(w, str) and len(w.strip()) >= 15): errors.append(f"{qid}: whyWrong is missing for option {i}")
+            if i in right and w: errors.append(f"{qid}: whyWrong has text for a correct answer")
+            if i not in right and not (isinstance(w, str) and len(w.strip()) >= 15): errors.append(f"{qid}: whyWrong is missing for option {i}")
     stem = re.sub(r"\W+", " ", q.get("stem", "").lower()).strip()
     if stem in seen_stems: errors.append(f"{qid}: same stem as {seen_stems[stem]}")
     seen_stems[stem] = qid
@@ -52,9 +64,9 @@ for q in p["questions"]:
 for r in p.get("references", []):
     if r.get("url") and urlparse(r["url"]).scheme != "https": errors.append(f"reference {r['id']}: URL must be https")
 
-qs = p["questions"]
+qs = [q for q in p["questions"] if q.get("kind", "single") == "single"]
 longest = sum(1 for q in qs if len(q["options"][q["answer"]]) == max(len(o) for o in q["options"]))
-share = longest / len(qs)
+share = longest / max(1, len(qs))
 if share > 0.35: warnings.append(f"Correct answer is the longest option in {share:.0%} of questions (aim for about 25%).")
 pos = collections.Counter(q["answer"] for q in qs)
 if max(pos.values()) - min(pos.values()) > max(3, len(qs) // 20): warnings.append(f"Answer positions are unbalanced: {dict(sorted(pos.items()))}")
@@ -103,7 +115,8 @@ for t in p.get("traps", []):
         if not str(x.get("url", "")).startswith("https://"):
             errors.append(f"trap {t.get('id')}: source link must be https: {x.get('url')}")
 if missing_ww: warnings.append(f"{len(missing_ww)} questions have no wrong-answer explanations (whyWrong), e.g. {', '.join(missing_ww[:3])}")
-print(f"{len(qs)} questions | by domain: {dict(sorted(counts.items()))} | correct-is-longest {share:.0%}")
+kinds = collections.Counter(q.get("kind", "single") for q in p["questions"])
+print(f"{len(p['questions'])} questions | by domain: {dict(sorted(counts.items()))} | kinds: {dict(kinds)} | correct-is-longest {share:.0%} (single-answer)")
 
 # ---- STANDARD.md checks
 gaps = []

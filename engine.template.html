@@ -211,6 +211,20 @@ textarea{width:100%;min-height:12rem;font-family:var(--mono);font-size:.8rem}
 .opt.correct .key{background:var(--ok);border-color:var(--ok);color:#0B1A11}
 .opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
 .opt.wrong .key{background:var(--bad);border-color:var(--bad);color:#200B06}
+.kind-hint{margin:.2rem 0 .6rem;color:var(--muted)}
+.order-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.order-item{display:flex;align-items:center;gap:.75rem;padding:.6rem .8rem;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface)}
+.order-n{font-family:var(--mono);color:var(--gold);min-width:1.4rem}
+.order-t{flex:1;line-height:1.45}
+.order-btns{display:flex;gap:.35rem}
+.order-btns .btn{min-height:40px;min-width:44px;padding:.3rem .6rem}
+.order-item.correct,.match-row.correct{border-color:var(--ok);background:var(--ok-bg)}
+.order-item.wrong,.match-row.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.match-list{display:flex;flex-direction:column;gap:.5rem}
+.match-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.6rem .8rem;border:1.5px solid var(--line2);border-radius:6px;background:var(--surface)}
+.match-t{flex:1 1 16rem;line-height:1.45}
+.match-row select{min-height:44px;max-width:100%}
+.match-row select:disabled{color:var(--ink);opacity:1}
 .opt[disabled]{cursor:default}
 .lx{margin:1rem 0;padding:.9rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:6px}
 .lx h3{margin:0 0 .4rem;font-size:1.05rem}
@@ -444,6 +458,39 @@ const $ = sel => $app.querySelector(sel);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const pct = x => x == null ? "–" : Math.round(x * 100) + "%";
 const LETTERS = "ABCDEFGH";
+/* Question kinds. single: one answer (default). multi: choose several. order: put steps in order
+   (options are stored in the correct order). match: pair each option with one of q.targets. */
+const QKINDS = new Set(["single", "multi", "order", "match"]);
+function qkind(q){ return q && typeof q.kind === "string" && QKINDS.has(q.kind) ? q.kind : "single"; }
+function correctPick(q){
+  const k = qkind(q);
+  if(k === "order") return q.options.map((_, i) => i);
+  return q.answer;
+}
+function isCorrect(q, pick){
+  const k = qkind(q);
+  if(k === "single") return Number.isInteger(pick) && pick === q.answer;
+  if(!Array.isArray(pick)) return false;
+  if(k === "multi"){ const a = q.answer.slice().sort((x, y) => x - y), b = pick.slice().sort((x, y) => x - y); return a.length === b.length && a.every((v, i) => v === b[i]); }
+  if(k === "order") return pick.length === q.options.length && pick.every((v, i) => v === i);
+  if(k === "match") return pick.length === q.answer.length && pick.every((v, i) => v === q.answer[i]);
+  return false;
+}
+function pickComplete(q, pick){
+  const k = qkind(q);
+  if(k === "single") return Number.isInteger(pick);
+  if(!Array.isArray(pick)) return false;
+  if(k === "multi") return pick.length === q.answer.length;
+  return pick.length === q.options.length && pick.every(Number.isInteger);
+}
+function answerText(q, pick){
+  const k = qkind(q), opt = i => (Number.isInteger(i) && i >= 0 && i < q.options.length) ? String(q.options[i]) : "(none)";
+  if(k === "single") return opt(pick);
+  if(!Array.isArray(pick)) return "(none)";
+  if(k === "multi") return pick.map(opt).join("; ");
+  if(k === "order") return pick.map((i, n) => `${n + 1}. ${opt(i)}`).join("  ");
+  return q.options.map((o, i) => `${o} → ${Number.isInteger(pick[i]) && q.targets[pick[i]] != null ? q.targets[pick[i]] : "(none)"}`).join("; ");
+}
 const DAY = 86400000;
 const SECURITY_CONTACT = "mgalloway@amstrategiesnv.com";
 const FEEDBACK_CONTACT = "mgalloway@amstrategiesnv.com";
@@ -636,6 +683,8 @@ function sanitizeSession(s){
     if(!s || typeof s !== "object" || Array.isArray(s) || !Array.isArray(s.items) || !s.items.length) return null;
     if(!Number.isInteger(s.i) || s.i < 0 || s.i > s.items.length) return null;
     if(!s.items.every(it => it && typeof it === "object" && typeof it.id === "string" && Object.prototype.hasOwnProperty.call(pack._q, it.id) && Array.isArray(it.order) && it.order.every(Number.isInteger))) return null;
+    const okPick = v => v == null || Number.isInteger(v) || (Array.isArray(v) && v.length <= 20 && v.every(x => x == null || Number.isInteger(x)));
+    if(!s.items.every(it => okPick(it.pick) && (it.work == null || (Array.isArray(it.work) && it.work.length <= 20 && it.work.every(Number.isInteger))))) return null;
     s.title = String(s.title || "Session").slice(0, 80);
     return s;
   }catch(e){ return null; }
@@ -685,8 +734,14 @@ function validatePack(p){
     ids.add(q.id);
     if(!doms.has(q.domain)) errs.push(`Question ${tag}: unknown domain "${q.domain}".`);
     if(!subs.has(q.subdomain)) errs.push(`Question ${tag}: unknown subdomain "${q.subdomain}".`);
-    if(!Array.isArray(q.options) || q.options.length < 2) errs.push(`Question ${tag}: needs at least 2 options.`);
-    else if(!(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length)) errs.push(`Question ${tag}: "answer" must be an option index.`);
+    const kind = q.kind == null ? "single" : q.kind;
+    const isIdx = v => Number.isInteger(v) && Array.isArray(q.options) && v >= 0 && v < q.options.length;
+    if(!QKINDS.has(kind)) errs.push(`Question ${tag}: unknown kind "${kind}".`);
+    else if(!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 8 || !q.options.every(o => typeof o === "string")) errs.push(`Question ${tag}: needs 2 to 8 text options.`);
+    else if(kind === "single" && !isIdx(q.answer)) errs.push(`Question ${tag}: "answer" must be an option index.`);
+    else if(kind === "multi" && !(Array.isArray(q.answer) && q.answer.length >= 2 && q.answer.length < q.options.length && q.answer.every(isIdx) && new Set(q.answer).size === q.answer.length)) errs.push(`Question ${tag}: "answer" must list 2 or more distinct option indexes.`);
+    else if(kind === "order" && q.options.length < 3) errs.push(`Question ${tag}: an order question needs at least 3 steps.`);
+    else if(kind === "match" && !(Array.isArray(q.targets) && q.targets.length >= 2 && q.targets.length <= 8 && q.targets.every(t => typeof t === "string") && Array.isArray(q.answer) && q.answer.length === q.options.length && q.answer.every(v => Number.isInteger(v) && v >= 0 && v < q.targets.length))) errs.push(`Question ${tag}: a match question needs "targets" and one target index per option in "answer".`);
     if(q.whyWrong != null && !(Array.isArray(q.whyWrong) && Array.isArray(q.options) && q.whyWrong.length === q.options.length && q.whyWrong.every(w => w == null || typeof w === "string"))) errs.push(`Question ${tag}: "whyWrong" must be a list with one entry per option.`);
     if(!q.stem) errs.push(`Question ${tag}: missing stem.`);
   });
@@ -736,7 +791,11 @@ function weakestSubs(n){
 }
 
 /* ---------- session builders ---------- */
-function mkItem(q){ return {id:q.id, order: q.lockOptions ? q.options.map((_, i) => i) : shuffle(q.options.map((_, i) => i)), pick:null, done:false}; }
+function mkItem(q){
+  const ids = q.options.map((_, i) => i);
+  if(qkind(q) === "order"){ let o = shuffle(ids.slice()); for(let t = 0; t < 5 && o.every((v, i) => v === i); t++) o = shuffle(ids.slice()); return {id:q.id, order:o, work:o.slice(), pick:null, done:false}; }
+  return {id:q.id, order: q.lockOptions ? ids : shuffle(ids.slice()), pick:null, done:false};
+}
 function buildExam(length){
   const ex = pack.exam;
   const byDom = {};
@@ -1208,17 +1267,62 @@ function drillStart(){
 /* Why each wrong option is wrong. order = display order (original indexes); pick = the person's answer. */
 function whyWrongHtml(q, order, pick){
   const why = Array.isArray(q.whyWrong) ? q.whyWrong : null;
-  if(!why) return "";
-  const idx = (order || q.options.map((_, i) => i)).filter(o => o !== q.answer && typeof why[o] === "string" && why[o].trim());
+  const kind = qkind(q);
+  if(!why || kind === "order" || kind === "match") return "";
+  const right = new Set(kind === "multi" ? q.answer : [q.answer]);
+  const picked = new Set(Array.isArray(pick) ? pick : [pick]);
+  const idx = (order || q.options.map((_, i) => i)).filter(o => !right.has(o) && typeof why[o] === "string" && why[o].trim());
   if(!idx.length) return "";
   const rows = idx.map(o => {
     const letter = order ? `<span class="mono">${LETTERS[order.indexOf(o)]}</span> ` : "";
-    return `<li>${letter}<b>${esc(q.options[o])}</b>${o === pick ? ` <span class="chip">Your answer</span>` : ""}<br><span>${esc(why[o])}</span></li>`;
+    return `<li>${letter}<b>${esc(q.options[o])}</b>${picked.has(o) ? ` <span class="chip">Your answer</span>` : ""}<br><span>${esc(why[o])}</span></li>`;
   }).join("");
   return `<div class="whywrong"><h4>Why the other answers are wrong</h4><ul>${rows}</ul></div>`;
 }
 
 /* ---------- session ---------- */
+/* Answer area for multi, order and match questions. */
+function interactHtml(q, it, isExam){
+  const k = qkind(q), locked = it.done && !isExam;
+  if(k === "multi"){
+    const sel = new Set(Array.isArray(it.pick) ? it.pick : []), right = new Set(q.answer);
+    return `<p class="small kind-hint">Choose ${q.answer.length}.</p><ul class="opts" role="group" aria-labelledby="stem">${it.order.map((orig, n) => {
+      let cls = ""; if(locked){ if(right.has(orig)) cls = "correct"; else if(sel.has(orig)) cls = "wrong"; }
+      return `<li><button class="opt ${cls}" role="checkbox" aria-checked="${sel.has(orig)}" data-m="${orig}" ${locked ? "disabled" : ""}><span class="key">${LETTERS[n]}</span><span>${esc(q.options[orig])}</span></button></li>`;
+    }).join("")}</ul>`;
+  }
+  if(k === "order"){
+    const work = Array.isArray(it.work) && it.work.length === q.options.length ? it.work : it.order;
+    return `<p class="small kind-hint">Put these in the right order. Use the arrows to move a step.</p><ol class="order-list">${work.map((orig, pos) => {
+      const cls = locked ? (orig === pos ? "correct" : "wrong") : "";
+      const btns = locked ? "" : `<span class="order-btns"><button class="btn quiet" data-up="${pos}" aria-label="Move up: ${esc(q.options[orig])}" ${pos === 0 ? "disabled" : ""}>↑</button><button class="btn quiet" data-down="${pos}" aria-label="Move down: ${esc(q.options[orig])}" ${pos === work.length - 1 ? "disabled" : ""}>↓</button></span>`;
+      return `<li class="order-item ${cls}"><span class="order-n">${pos + 1}</span><span class="order-t">${esc(q.options[orig])}</span>${btns}</li>`;
+    }).join("")}</ol>`;
+  }
+  const pick = Array.isArray(it.pick) ? it.pick : [];
+  return `<p class="small kind-hint">Match each item to one choice.</p><div class="match-list">${it.order.map(orig => {
+    const v = pick[orig], ok = v === q.answer[orig];
+    const cls = locked ? (ok ? "correct" : "wrong") : "";
+    return `<label class="match-row ${cls}"><span class="match-t">${esc(q.options[orig])}</span><select data-mi="${orig}" ${locked ? "disabled" : ""}><option value="">Choose…</option>${q.targets.map((t, ti) => `<option value="${ti}"${v === ti ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>${locked && !ok ? `<span class="small">Answer: ${esc(q.targets[q.answer[orig]])}</span>` : ""}</label>`;
+  }).join("")}</div>`;
+}
+function setPick(it, q, pick){
+  const s = session;
+  it.pick = pick; saveSession();
+  if(s.kind === "exam"){ const act = $("#act"); if(act && !s.allowBack) act.disabled = !pickComplete(q, it.pick) && qkind(q) !== "order"; }
+  else { const c = $("#chk"); if(c) c.disabled = !(pickComplete(q, it.pick) || qkind(q) === "order"); }
+}
+function checkAnswer(){
+  const s = session, it = s.items[s.i], q = pack._q[it.id];
+  if(it.done) return;
+  if(qkind(q) === "order") it.pick = (it.work || it.order).slice();
+  if(!pickComplete(q, it.pick)) return;
+  it.done = true;
+  const ok = isCorrect(q, it.pick);
+  record(q.id, ok); saveProgress(); saveSession();
+  say(ok ? "Correct." : "Incorrect.");
+  sessionView();
+}
 function sessionView(){
   const s = session, it = s.items[s.i], q = pack._q[it.id];
   const isExam = s.kind === "exam";
@@ -1229,11 +1333,14 @@ function sessionView(){
     return `<li><button class="opt ${cls}" role="radio" aria-checked="${it.pick === orig}" data-o="${orig}" ${it.done && !isExam ? "disabled" : ""}>
       <span class="key">${LETTERS[k]}</span><span>${esc(q.options[orig])}</span></button></li>`;
   }).join("");
+  const kind = qkind(q);
   let fb = "";
   if(it.done && !isExam){
-    const ok = it.pick === q.answer;
+    const ok = isCorrect(q, it.pick);
+    const head = ok ? "Correct" : kind === "single" ? "Not quite. The answer is " + LETTERS[it.order.indexOf(q.answer)] + "." : "Not quite.";
     fb = `<div class="feedback ${ok ? "" : "bad"}" tabindex="-1" id="fb">
-      <h3>${ok ? "Correct" : "Not quite. The answer is " + LETTERS[it.order.indexOf(q.answer)] + "."}</h3>
+      <h3>${head}</h3>
+      ${!ok && (kind === "multi" || kind === "order") ? `<p><b>Correct answer:</b> ${esc(answerText(q, correctPick(q)))}</p>` : ""}
       <p>${esc(q.explanation || "")}</p>
       ${whyWrongHtml(q, it.order, it.pick)}
       ${q.anchor ? `<p class="anchor"><span class="mono">Build it</span> ${esc(q.anchor)}</p>` : ""}
@@ -1246,12 +1353,14 @@ function sessionView(){
   if(isExam){
     primary = s.allowBack
       ? `<button class="btn gold" id="act">${last ? "Finish exam" : "Next question"}</button>`
-      : `<button class="btn gold" id="act" ${it.pick == null ? "disabled" : ""}>${last ? "Submit and finish" : "Submit answer"}</button>`;
+      : `<button class="btn gold" id="act" ${!pickComplete(q, it.pick) && kind !== "order" ? "disabled" : ""}>${last ? "Submit and finish" : "Submit answer"}</button>`;
+  } else if(it.done){
+    primary = `<button class="btn gold" id="act">${last ? "See results" : "Next question"}</button>`;
   } else {
-    primary = it.done ? `<button class="btn gold" id="act">${last ? "See results" : "Next question"}</button>` : "";
+    primary = kind === "single" ? "" : `<button class="btn gold" id="chk" ${pickComplete(q, it.pick) || kind === "order" ? "" : "disabled"}>Check answer</button>`;
   }
   const dots = s.kind === "exam" ? "" : `<div class="dots" aria-hidden="true">${s.items.map((x, k) => {
-    const qq = pack._q[x.id]; const c = x.done ? (x.pick === qq.answer ? "ok" : "bad") : ""; return `<i class="${c} ${k === s.i ? "cur" : ""}"></i>`; }).join("")}</div>`;
+    const qq = pack._q[x.id]; const c = x.done ? (isCorrect(qq, x.pick) ? "ok" : "bad") : ""; return `<i class="${c} ${k === s.i ? "cur" : ""}"></i>`; }).join("")}</div>`;
   $app.innerHTML = `
     <div class="qwrap">
       <div class="qbar"><span class="mono">${esc(s.title)} · ${s.i + 1} of ${s.items.length}</span>
@@ -1260,7 +1369,7 @@ function sessionView(){
       ${isExam ? "" : `<div class="tag">${esc(sub.id)} ${esc(sub.name)}</div>`}
       ${scenarioHtml(q)}
       <p class="stem" id="stem">${esc(q.stem)}</p>
-      <ul class="opts" role="radiogroup" aria-labelledby="stem">${optHtml}</ul>
+      ${kind === "single" ? `<ul class="opts" role="radiogroup" aria-labelledby="stem">${optHtml}</ul>` : interactHtml(q, it, isExam)}
       ${fb}
       <div class="actions">
         <div class="row">
@@ -1269,17 +1378,43 @@ function sessionView(){
         </div>
         ${primary}
       </div>
-      <p class="small" style="margin-top:1.4rem">Keyboard: A–${LETTERS[it.order.length - 1]} or 1–${it.order.length} to answer, Enter to continue.</p>
+      ${kind === "single" || kind === "multi" ? `<p class="small" style="margin-top:1.4rem">Keyboard: A–${LETTERS[it.order.length - 1]} or 1–${it.order.length} to ${kind === "multi" ? "choose" : "answer"}, Enter to continue.</p>` : ""}
     </div>`;
-  $app.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => choose(+b.dataset.o)));
+  $app.querySelectorAll(".opt[data-o]").forEach(b => b.addEventListener("click", () => choose(+b.dataset.o)));
+  $app.querySelectorAll(".opt[data-m]").forEach(b => b.addEventListener("click", () => toggleMulti(+b.dataset.m)));
+  const moveStep = (from, to) => {
+    if(it.done && !isExam) return;
+    const w = (Array.isArray(it.work) && it.work.length === q.options.length ? it.work : it.order).slice();
+    if(to < 0 || to >= w.length) return;
+    [w[from], w[to]] = [w[to], w[from]]; it.work = w; setPick(it, q, w.slice()); sessionView();
+    const again = $app.querySelector(`[data-${to < from ? "up" : "down"}="${to}"]`) || $app.querySelector(`[data-${to < from ? "down" : "up"}="${to}"]`); if(again) again.focus();
+  };
+  $app.querySelectorAll("[data-up]").forEach(b => b.addEventListener("click", () => moveStep(+b.dataset.up, +b.dataset.up - 1)));
+  $app.querySelectorAll("[data-down]").forEach(b => b.addEventListener("click", () => moveStep(+b.dataset.down, +b.dataset.down + 1)));
+  $app.querySelectorAll("select[data-mi]").forEach(sel => sel.addEventListener("change", () => {
+    const pk = Array.isArray(it.pick) && it.pick.length === q.options.length ? it.pick.slice() : q.options.map(() => null);
+    pk[+sel.dataset.mi] = sel.value === "" ? null : +sel.value;
+    setPick(it, q, pk);
+  }));
+  const chk = $("#chk"); if(chk) chk.addEventListener("click", checkAnswer);
   const act = $("#act"); if(act) act.addEventListener("click", advance);
   $("#quit").addEventListener("click", quit);
   const pv = $("#prev"); if(pv) pv.addEventListener("click", () => { s.i--; saveSession(); sessionView(); });
   if(isExam) startTimer();
   const f = document.getElementById("fb"); if(f){ f.focus({preventScroll:true}); f.scrollIntoView({block:"nearest", behavior:"smooth"}); }
 }
+function toggleMulti(orig){
+  const s = session, it = s.items[s.i], q = pack._q[it.id];
+  if(qkind(q) !== "multi" || (it.done && (s.kind !== "exam" || !s.allowBack))) return;
+  const sel = new Set(Array.isArray(it.pick) ? it.pick : []);
+  if(sel.has(orig)) sel.delete(orig); else { if(sel.size >= q.answer.length) return say(`Choose ${q.answer.length}. Unselect one first.`); sel.add(orig); }
+  setPick(it, q, [...sel]);
+  $app.querySelectorAll(".opt[data-m]").forEach(b => b.setAttribute("aria-checked", sel.has(+b.dataset.m) ? "true" : "false"));
+}
 function choose(orig){
   const s = session, it = s.items[s.i], q = pack._q[it.id];
+  if(qkind(q) === "multi") return toggleMulti(orig);
+  if(qkind(q) !== "single") return;
   if(s.kind === "exam"){
     if(!s.allowBack && it.done) return;
     it.pick = orig; saveSession();
@@ -1297,7 +1432,9 @@ function choose(orig){
 function advance(){
   const s = session, it = s.items[s.i];
   if(s.kind === "exam"){
-    if(!s.allowBack){ if(it.pick == null) return; it.done = true; }
+    const q = pack._q[it.id];
+    if(qkind(q) === "order" && !pickComplete(q, it.pick)) it.pick = (it.work || it.order).slice();
+    if(!s.allowBack){ if(!pickComplete(q, it.pick)) return; it.done = true; }
     if(s.i === s.items.length - 1) return finish();
     s.i++; saveSession(); sessionView(); return;
   }
@@ -1307,7 +1444,7 @@ function advance(){
 }
 async function quit(){
   const s = session;
-  const answered = s.items.filter(it => s.kind === "exam" ? it.pick != null : it.done).length;
+  const answered = s.items.filter(it => s.kind === "exam" ? pickComplete(pack._q[it.id], it.pick) : it.done).length;
   if(s.kind === "exam"){
     const ok = await confirmBox("End the exam now?", `You’ve answered ${answered} of ${s.items.length}. Unanswered questions count as incorrect.`, "End and score exam", true);
     if(ok) finish();
@@ -1323,8 +1460,8 @@ function finish(){
   if(s.kind === "exam"){
     const byDom = {}; let correct = 0;
     s.items.forEach(it => {
-      const q = pack._q[it.id]; const ok = it.pick === q.answer;
-      if(it.pick != null) record(q.id, ok);
+      const q = pack._q[it.id]; const ok = isCorrect(q, it.pick);
+      if(pickComplete(q, it.pick)) record(q.id, ok);
       if(ok) correct++;
       byDom[q.domain] = byDom[q.domain] || [0, 0]; byDom[q.domain][1]++; if(ok) byDom[q.domain][0]++;
     });
@@ -1335,7 +1472,7 @@ function finish(){
     const k = dkey(); const d = progress.days[k] || {n:0, c:0};
     if(done.length >= Math.min(5, s.items.length)){
       d.daily = true;
-      d.dn = (d.dn || 0) + done.length; d.dc = (d.dc || 0) + done.filter(it => it.pick === pack._q[it.id].answer).length;
+      d.dn = (d.dn || 0) + done.length; d.dc = (d.dc || 0) + done.filter(it => isCorrect(pack._q[it.id], it.pick)).length;
     }
     progress.days[k] = d;
   }
@@ -1360,18 +1497,18 @@ function resultsView(){
   if(!s || !s.finished){ go("dashboard"); return; }
   const isExam = s.kind === "exam";
   const items = isExam ? s.items : s.items.filter(it => it.done);
-  const correct = items.filter(it => it.pick === pack._q[it.id].answer).length;
+  const correct = items.filter(it => isCorrect(pack._q[it.id], it.pick)).length;
   const n = isExam ? s.items.length : items.length;
   const byDom = {};
-  items.forEach(it => { const q = pack._q[it.id]; byDom[q.domain] = byDom[q.domain] || [0, 0]; byDom[q.domain][1]++; if(it.pick === q.answer) byDom[q.domain][0]++; });
+  items.forEach(it => { const q = pack._q[it.id]; byDom[q.domain] = byDom[q.domain] || [0, 0]; byDom[q.domain][1]++; if(isCorrect(q, it.pick)) byDom[q.domain][0]++; });
   const domRows = pack.domains.filter(d => byDom[d.id]).map(d => { const [c, t] = byDom[d.id]; return `<tr><td>${esc(d.id)} ${esc(d.name)}</td><td class="num">${c} / ${t}</td><td class="num">${pct(c / t)}</td></tr>`; }).join("");
   const pass = pack.exam.passingPercent;
   const review = items.map(it => {
-    const q = pack._q[it.id], ok = it.pick === q.answer;
+    const q = pack._q[it.id], ok = isCorrect(q, it.pick);
     return {ok, html:`<div class="review-item"><p class="tag">${esc(q.subdomain)} ${esc(pack._sub[q.subdomain].name)} · <span class="${ok ? "mark-ok" : "mark-bad"}">${ok ? "Correct" : it.pick == null ? "Not answered" : "Incorrect"}</span></p>
       ${scenarioHtml(q, true)}<p><b>${esc(q.stem)}</b></p>
-      ${!ok && it.pick != null ? `<p>Your answer: ${esc(q.options[it.pick])}</p>` : ""}
-      <p>Correct answer: ${esc(q.options[q.answer])}</p>
+      ${!ok && it.pick != null ? `<p>Your answer: ${esc(answerText(q, it.pick))}</p>` : ""}
+      <p>Correct answer: ${esc(answerText(q, correctPick(q)))}</p>
       <p class="small">${esc(q.explanation || "")} ${pack._lesson[q.subdomain] ? `<a href="#lesson/${esc(q.subdomain)}">Lesson ${esc(q.subdomain)}</a>` : ""}</p>${whyWrongHtml(q, null, it.pick)}${whereHtml(q)}<p class="small" style="color:var(--dim)">Question id ${esc(q.id)} · <a href="${questionReportHref(q)}">Report a problem</a></p></div>`};
   });
   const missed = review.filter(r => !r.ok);
@@ -1904,7 +2041,8 @@ document.addEventListener("keydown", e => {
   const k = e.key.toUpperCase();
   let idx = LETTERS.indexOf(k);
   if(idx < 0 && /^[1-8]$/.test(e.key)) idx = +e.key - 1;
-  if(idx >= 0 && idx < it.order.length && k.length === 1){ e.preventDefault(); choose(it.order[idx]); return; }
+  const kq = qkind(pack._q[it.id]);
+  if((kq === "single" || kq === "multi") && idx >= 0 && idx < it.order.length && k.length === 1){ e.preventDefault(); choose(it.order[idx]); return; }
   if(e.key === "Enter" && !(e.target && e.target.tagName === "BUTTON")){ const a = document.getElementById("act"); if(a && !a.disabled){ e.preventDefault(); a.click(); } }
 });
 
