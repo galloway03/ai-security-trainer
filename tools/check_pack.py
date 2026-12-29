@@ -73,10 +73,10 @@ if max(pos.values()) - min(pos.values()) > max(3, len(qs) // 20): warnings.appen
 
 text = json.dumps(p, ensure_ascii=False)
 if re.search(r"lego", text, re.I): errors.append('The word "Lego" appears in the pack. Use "building blocks" instead.')
-empty = sorted(subs - {q["subdomain"] for q in qs})
+empty = sorted(subs - {q["subdomain"] for q in p["questions"]})
 if empty: warnings.append(f"Subdomains with no questions: {', '.join(empty)}")
 
-counts = collections.Counter(q["domain"] for q in qs)
+counts = collections.Counter(q["domain"] for q in p["questions"])
 for l in p.get("lessons", []):
     for k in ("sections", "examples", "cases", "code", "terms", "check", "sources"):
         v = l.get(k)
