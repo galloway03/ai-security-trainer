@@ -97,6 +97,10 @@ body.drawer-open{overflow:hidden}
 .nav a{display:flex;flex-direction:column;gap:.05rem;font-family:var(--sans);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none;padding:.5rem .7rem .5rem .8rem;border-left:3px solid transparent;border-radius:0 6px 6px 0}
 .nav a small{font-weight:400;font-size:.82rem;color:var(--dim)}
 .nav a:hover{background:var(--surface)}
+.nav a[hidden]{display:none}
+.drawer-home{display:flex;align-items:center;gap:.6rem;text-decoration:none;border-radius:6px}
+.drawer-home img.avatar{flex:none;height:48px;width:auto;padding:3px;background:radial-gradient(circle at 50% 62%,var(--plum) 0 57%,transparent 58%)}
+.drawer-home:hover .drawer-title{color:var(--gold)}
 .nav a[aria-current="page"]{color:var(--gold);border-left-color:var(--gold);background:var(--surface)}
 .tools{display:flex;gap:.5rem;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .tool{font-family:var(--mono);letter-spacing:.12em;font-size:.78rem;background:transparent;border:1px solid var(--line2);border-radius:6px;padding:.45rem .7rem;min-height:40px;cursor:pointer;color:var(--ink)}
@@ -379,7 +383,7 @@ details.scenario summary{cursor:pointer;gap:.35em} details.scenario p{margin:.5r
 <div class="scrim" id="scrim" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Main menu" aria-hidden="true" inert>
   <div class="drawer-head">
-    <span class="drawer-title">Menu</span>
+    <a class="drawer-home" href="#dashboard" aria-label="Go to the dashboard"><img class="avatar" src="__AVATAR__" alt="" width="36" height="48"><span class="drawer-title">Menu</span></a>
     <button class="drawer-close" id="drawer-close" aria-label="Close menu">×</button>
   </div>
   <nav class="nav" aria-label="Main">
