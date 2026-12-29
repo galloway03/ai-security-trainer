@@ -1,11 +1,14 @@
 """Check a pack before publishing. Exits non-zero on errors.
 
-Usage: python3 tools/check_pack.py packs/isc2-ai-security-pilot.json
+Usage: python3 tools/check_pack.py packs/isc2-ai-security-pilot.json [--strict]
+Gaps against STANDARD.md are listed; --strict makes them errors.
 """
 import json, re, sys, collections
 from urllib.parse import urlparse
 
-path = sys.argv[1] if len(sys.argv) > 1 else "packs/isc2-ai-security-pilot.json"
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+strict = "--strict" in sys.argv
+path = args[0] if args else "packs/isc2-ai-security-pilot.json"
 p = json.load(open(path, encoding="utf-8"))
 errors, warnings = [], []
 subs = {s["id"] for d in p["domains"] for s in d["subdomains"]}
@@ -101,6 +104,52 @@ for t in p.get("traps", []):
             errors.append(f"trap {t.get('id')}: source link must be https: {x.get('url')}")
 if missing_ww: warnings.append(f"{len(missing_ww)} questions have no wrong-answer explanations (whyWrong), e.g. {', '.join(missing_ww[:3])}")
 print(f"{len(qs)} questions | by domain: {dict(sorted(counts.items()))} | correct-is-longest {share:.0%}")
+
+# ---- STANDARD.md checks
+gaps = []
+lessons = {l.get("subdomain"): l for l in p.get("lessons", []) if isinstance(l, dict)}
+ex = p.get("exam", {})
+for k in ("itemCount", "timeLimitMinutes"):
+    if not ex.get(k): gaps.append(f"1 Exam facts: exam.{k} is missing")
+if not p.get("examOwner"): gaps.append("1 Exam facts: examOwner is missing")
+no_lesson = sorted(s_ for s_ in subs if s_ not in lessons)
+if no_lesson: gaps.append(f"2 Lessons: no lesson for {', '.join(no_lesson)}")
+for sid, l in sorted(lessons.items()):
+    miss = [k for k in ("summary", "points", "traps", "tip", "examples", "terms", "check", "sources") if not l.get(k)]
+    if miss: gaps.append(f"2 Lessons: {sid} is missing {', '.join(miss)}")
+no_case = sorted(sid for sid, l in lessons.items() if not l.get("cases"))
+if no_case: gaps.append(f"3 Real-world cases: none in {len(no_case)} lessons ({', '.join(no_case[:8])}{'...' if len(no_case) > 8 else ''})")
+no_code = sorted(sid for sid, l in lessons.items() if not l.get("code") and not l.get("noCode"))
+if no_code: gaps.append(f"4 Code examples: none in {len(no_code)} lessons ({', '.join(no_code[:8])}{'...' if len(no_code) > 8 else ''})")
+def has_loc(q):
+    return any(isinstance(r, dict) and (r.get("chapter") or r.get("section")) for r in q.get("references", []))
+no_loc = sum(1 for q in p["questions"] if not has_loc(q))
+if no_loc: warnings.append(f"Where to find it: {no_loc} of {len(p['questions'])} questions have no location yet (allowed when none is known; see STANDARD.md item 6)")
+cards = collections.Counter(c.get("subdomain") for c in p.get("flashcards", []))
+no_card = sorted(s_ for s_ in subs if not cards[s_])
+if no_card: gaps.append(f"8 Flashcards: none for {', '.join(no_card)}")
+tr = p.get("traps", [])
+if len(tr) < 8: gaps.append(f"9 Trap patterns: {len(tr)} (need at least 8)")
+if any(not t.get("example") for t in tr): gaps.append("9 Trap patterns: some have no example")
+cram = p.get("cram") or {}
+cram_doms = {sec.get("domain") for sec in cram.get("sections", [])}
+if not cram: gaps.append("10 Cram sheet: missing")
+elif not doms <= cram_doms: gaps.append(f"10 Cram sheet: no section for {', '.join(sorted(doms - cram_doms))}")
+elif not cram.get("reminders"): gaps.append("10 Cram sheet: no reminders")
+if ex.get("kind") == "skills":
+    covered = {d for lab in p.get("labs", []) for sid in lab.get("subdomains", []) for d in doms if sid.split(".")[0] == d.lstrip("D")}
+    if not p.get("labs"): gaps.append("12 Labs: skills-based exam has no labs")
+    elif not doms <= covered: gaps.append(f"12 Labs: no lab covers {', '.join(sorted(doms - covered))}")
+if p.get("questionStyle") == "scenario":
+    short = [q.get("id") for q in p["questions"] if len(str(q.get("stem", "")).split()) < 35]
+    if short: gaps.append(f"CCAR-F style: {len(short)} question stems under 35 words (e.g. {', '.join(short[:3])})")
+if gaps:
+    print("Standard gaps (see STANDARD.md):")
+    for g in gaps: print("  -", g)
+    if strict: errors.extend(gaps)
+else:
+    print("Meets STANDARD.md.")
+
 for w in warnings: print("WARNING:", w)
 for e in errors: print("ERROR:", e)
 sys.exit(1 if errors else 0)

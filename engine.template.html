@@ -481,14 +481,14 @@ function refLoc(x){
   const parts = [];
   if(x.chapter != null) parts.push(`<span class="loc-ch">${esc(chLabel(x.chapter))}${x.chapterTitle ? `: ${esc(x.chapterTitle)}` : ""}</span>`);
   if(x.section) parts.push(`<span class="loc-sec">Section: ${esc(x.section)}</span>`);
-  if(x.pages) parts.push(`<span class="loc-sec">Pages ${esc(x.pages)}</span>`);
+  if(x.pages) parts.push(`<span class="loc-sec">${/[-–,]/.test(String(x.pages)) ? "Pages" : "Page"} ${esc(x.pages)}</span>`);
   return parts.join("");
 }
 function whereHtml(q){
   const rs = refList(q.references);
   if(!rs.length && !(q.sources || []).length) return "";
   const src = (q.sources || []).map(s => ({t: s.title, u: safeUrl(s.url)})).filter(s => s.u);
-  return `<div class="where"><span class="mono">Where to find it</span><ul>${rs.map(x => `<li>${refTitle(x)}${refLoc(x) || `<span class="loc-sec">Chapter not mapped yet</span>`}</li>`).join("")}</ul>
+  return `<div class="where"><span class="mono">Where to find it</span><ul>${rs.map(x => `<li>${refTitle(x)}${refLoc(x) || `<span class="loc-sec">Location not mapped yet</span>`}</li>`).join("")}</ul>
     ${src.length ? `<span class="mono">Fact check</span><ul>${src.map(s => `<li><a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a></li>`).join("")}</ul>` : ""}</div>`;
 }
 function safeUrl(u){ try{ const x = new URL(String(u)); return x.protocol === "https:" ? x.href : null; }catch(e){ return null; } }
@@ -1095,7 +1095,7 @@ function lessonView(sid){
   const prev = all[idx - 1], next = all[idx + 1];
   const qn = pack.questions.filter(q => q.subdomain === sid).length;
   const cn = pack.flashcards.filter(c => c.subdomain === sid).length;
-  const refs = l ? (l.references || []).map(r => pack._ref[r]).filter(Boolean) : [];
+  const refs = l ? (l.references || []).map(r => pack._ref[typeof r === "string" ? r : (r && typeof r.id === "string" ? r.id : "")]).filter(Boolean) : [];
   const X = l ? lessonExtrasHtml(l) : {};
   $app.innerHTML = `<div class="lesson">
     ${session && !session.finished ? `<p><a class="btn" href="#session">Back to question ${session.i + 1}</a></p>` : ""}

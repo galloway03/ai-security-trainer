@@ -12,8 +12,10 @@
   "allowBack": true,
   "allowFlag": true,
   "passingPercent": null,
-  "notes": "60 scenario-based multiple-choice items in 120 minutes. 4 scenarios are drawn at random from a bank of 6. Pass mark: scaled score of 720 on a 100–1,000 scale; the score report also shows percent correct by domain. The guide doesn't say whether you can return to earlier items, so practice exams here let you."
+  "notes": "60 scenario-based multiple-choice items in 120 minutes. 4 scenarios are drawn at random from a bank of 6. Pass mark: scaled score of 720 on a 100–1,000 scale; the score report also shows percent correct by domain. The guide doesn't say whether you can return to earlier items, so practice exams here let you.",
+  "kind": "skills"
  },
+ "questionStyle": "scenario",
  "domains": [
   {
    "id": "D1",
@@ -257,7 +259,12 @@
    ],
    "tip": "If an option ends the loop by reading words in the reply, it's almost always wrong. Look for the one that checks stop_reason.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sections": [
     {
@@ -333,7 +340,12 @@
    ],
    "tip": "When a report misses whole areas, suspect how the coordinator split the task before blaming the subagents.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sections": [
     {
@@ -390,7 +402,12 @@
    ],
    "tip": "If a subagent \"forgot\" something, ask whether it was ever in the subagent's prompt.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sections": [
     {
@@ -452,7 +469,12 @@
    ],
    "tip": "Words like \"always\", \"must\" or \"financial\" in a question point to an answer that enforces the rule in code.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sections": [
     {
@@ -509,7 +531,12 @@
    ],
    "tip": "Block or redirect before the call: PreToolUse. Clean up or reshape after the call: PostToolUse.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sections": [
     {
@@ -580,7 +607,12 @@
    ],
    "tip": "Known steps: chain. Unknown steps: decompose as you go.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sections": [
     {
@@ -637,7 +669,12 @@
    ],
    "tip": "Mostly still true: resume. Want to compare two approaches: fork. Mostly out of date: start fresh with a summary.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sections": [
     {
@@ -699,7 +736,12 @@
    ],
    "tip": "When Claude keeps choosing the wrong one of two similar tools, the first fix is almost always clearer names and descriptions.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sections": [
     {
@@ -748,7 +790,12 @@
    ],
    "tip": "Ask two questions about any failure: will trying again help, and what should the customer be told?",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sections": [
     {
@@ -801,7 +848,12 @@
    ],
    "tip": "The guide teaches \"any\" to guarantee a tool call and a named tool to force a first step. Learn those for the exam, and know that current docs point to \"auto\" plus strict tools on models that reject forcing.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sections": [
     {
@@ -864,7 +916,12 @@
    ],
    "tip": "Shared with the team: .mcp.json. Just for me: user scope.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sections": [
     {
@@ -917,7 +974,12 @@
    ],
    "tip": "Inside files: Grep. File names: Glob. One unique spot: Edit. Whole file: Write.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+     "pages": "11"
+    }
    ],
    "sections": [
     {
@@ -970,7 +1032,12 @@
    ],
    "tip": "Preference: CLAUDE.md. Prohibition: a permission rule. Must run every time: a hook.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+     "pages": "12"
+    }
    ],
    "sections": [
     {
@@ -1039,7 +1106,12 @@
    ],
    "tip": "The guide describes allowed-tools as restricting tools during a skill. For the exam, expect that wording; in practice, block with disallowed-tools.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.2: Create and configure custom slash commands and skills",
+     "pages": "13"
+    }
    ],
    "sections": [
     {
@@ -1092,7 +1164,12 @@
    ],
    "tip": "Same kind of file in many folders: path rule. One folder's special rules: that folder's CLAUDE.md.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+     "pages": "13"
+    }
    ],
    "sections": [
     {
@@ -1141,7 +1218,12 @@
    ],
    "tip": "Several valid approaches or many files: plan. One obvious fix: just do it.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+     "pages": "14"
+    }
    ],
    "sections": [
     {
@@ -1198,7 +1280,12 @@
    ],
    "tip": "Show, don't describe: an example or a failing test beats another paragraph of instructions.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+     "pages": "15"
+    }
    ],
    "sections": [
     {
@@ -1247,7 +1334,12 @@
    ],
    "tip": "Replace the whole system prompt: --system-prompt. Add a few rules to it: --append-system-prompt.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.6: Integrate Claude Code into CI/CD pipelines",
+     "pages": "15"
+    }
    ],
    "sections": [
     {
@@ -1321,7 +1413,12 @@
    ],
    "tip": "Look for the option that names categories and examples, not the one that asks for more caution.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+     "pages": "16"
+    }
    ],
    "sections": [
     {
@@ -1370,7 +1467,12 @@
    ],
    "tip": "Inconsistent format or judgment on edge cases points to few-shot examples.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+     "pages": "17"
+    }
    ],
    "sections": [
     {
@@ -1419,7 +1521,12 @@
    ],
    "tip": "Guide answer for \"must return structured data\": tool use with a schema, often with tool_choice \"any\" or a named tool. Know that some current models reject forced tool choice.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+     "pages": "17"
+    }
    ],
    "sections": [
     {
@@ -1480,7 +1587,12 @@
    ],
    "tip": "Ask: is the information in the source? If not, no retry will find it.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+     "pages": "18"
+    }
    ],
    "sections": [
     {
@@ -1529,7 +1641,12 @@
    ],
    "tip": "Someone waiting on the answer: normal API. Answer can wait hours: batch.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.5: Design efficient batch processing strategies",
+     "pages": "19"
+    }
    ],
    "sections": [
     {
@@ -1578,7 +1695,12 @@
    ],
    "tip": "Independent instance for review; per-file passes plus an integration pass for size.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.6: Design multi-instance and multi-pass review architectures",
+     "pages": "20"
+    }
    ],
    "sections": [
     {
@@ -1627,7 +1749,12 @@
    ],
    "tip": "Facts that must survive go in a structured block, not in the running summary.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+     "pages": "20"
+    }
    ],
    "sections": [
     {
@@ -1696,7 +1823,12 @@
    ],
    "tip": "Explicit request for a human: escalate now. Policy gap: escalate. Just annoyed: offer to resolve.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.2: Design effective escalation and ambiguity resolution patterns",
+     "pages": "21"
+    }
    ],
    "sections": [
     {
@@ -1745,7 +1877,12 @@
    ],
    "tip": "Recover locally from transient errors; pass up only what you can't fix, with context.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.3: Implement error propagation strategies across multi-agent systems",
+     "pages": "22"
+    }
    ],
    "sections": [
     {
@@ -1798,7 +1935,12 @@
    ],
    "tip": "Verbose discovery belongs in a subagent; durable findings belong in a file.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.4: Manage context effectively in large codebase exploration",
+     "pages": "22"
+    }
    ],
    "sections": [
     {
@@ -1855,7 +1997,12 @@
    ],
    "tip": "Before automating, ask: accurate for every document type and every field?",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.5: Design human review workflows and confidence calibration",
+     "pages": "23"
+    }
    ],
    "sections": [
     {
@@ -1899,7 +2046,12 @@
    ],
    "tip": "If an option drops one source's number to make the report tidy, it's probably wrong.",
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.6: Preserve information provenance and handle uncertainty in multi-source synthesis",
+     "pages": "24"
+    }
    ],
    "sections": [
     {
@@ -2752,7 +2904,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -2792,7 +2949,12 @@
     "Tool results go back as tool_result blocks in the conversation, not in the system prompt."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -2828,7 +2990,12 @@
     "Appending results is correct and required. It doesn't cause tools to be skipped."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -2864,7 +3031,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -2900,7 +3072,12 @@
     "Retries are your code's job; appending results is about Claude seeing them."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -2940,7 +3117,12 @@
     "That breaks tasks that need several tool calls."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -2976,7 +3158,12 @@
     "Restarting throws away valid context; handle the truncation instead."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3012,7 +3199,12 @@
     "That is the correct way to end."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3048,7 +3240,12 @@
     "The docs list no default turn limit; max_turns is unlimited unless you set it."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3084,7 +3281,12 @@
     "Without feeding results back, Claude can't adjust its plan."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3124,7 +3326,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3160,7 +3367,12 @@
     "Guessing could run the wrong action, such as a refund instead of a lookup."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.1: Design and implement agentic loops for autonomous task execution",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3196,7 +3408,12 @@
     "History wouldn't add missing subtasks; the decomposition was incomplete."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3232,7 +3449,12 @@
     "Subagents keep isolated contexts either way."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3268,7 +3490,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3304,7 +3531,12 @@
     "Fewer results doesn't stop the overlap."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3340,7 +3572,12 @@
     "Re-running everything wastes work; targeted follow-up is better."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3376,7 +3613,12 @@
     "The parent's system prompt isn't passed to a normal subagent."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3412,7 +3654,12 @@
     "It says multi-agent systems excel at breadth-first queries."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3448,7 +3695,12 @@
     "That's a focused subtask."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3484,7 +3736,12 @@
     "The system should attempt recovery before involving the user."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3520,7 +3777,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3556,7 +3818,12 @@
     "A heading without research is empty."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3592,7 +3859,12 @@
     "The coordinator needs shipping data to answer accurately."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns",
+     "pages": "5"
+    }
    ],
    "sources": [
     {
@@ -3628,7 +3900,12 @@
     "Search permission doesn't cover spawning subagents."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -3664,7 +3941,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -3700,7 +3982,12 @@
     "max_turns limits turns; it doesn't create parallelism."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -3736,7 +4023,12 @@
     "The prompt is a string; structure is a design choice."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -3772,7 +4064,12 @@
     "Over-fragmenting adds overhead without improving judgment."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -3808,7 +4105,12 @@
     "model selects which model runs it."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -3844,7 +4146,12 @@
     "The description affects when it's used, not what it can do."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -3880,7 +4187,12 @@
     "Only the final message returns to the parent."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -3916,7 +4228,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -3952,7 +4269,12 @@
     "That mixes the approaches instead of exploring each cleanly."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -3988,7 +4310,12 @@
     "A bigger model can't know what it wasn't told."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -4024,7 +4351,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.3: Configure subagent invocation, context passing, and spawning",
+     "pages": "6"
+    }
    ],
    "sources": [
     {
@@ -4060,7 +4392,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4100,7 +4437,12 @@
     "Compliance requirements need guarantees."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4136,7 +4478,12 @@
     "Too long and unstructured for a quick handoff."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [],
    "review": {
@@ -4167,7 +4514,12 @@
     "Each issue needs its own investigation."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [],
    "review": {
@@ -4198,7 +4550,12 @@
     "Descriptions influence choices but don't block calls."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4234,7 +4591,12 @@
     "It matters for every financial operation."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4270,7 +4632,12 @@
     "Helps the human act quickly."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [],
    "review": {
@@ -4301,7 +4668,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4341,7 +4713,12 @@
     "Guessing risks a wrong answer."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4377,7 +4754,12 @@
     "Claude can't tell what to do next."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4417,7 +4799,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [],
    "review": {
@@ -4448,7 +4835,12 @@
     "\"Usually\" allows exceptions."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.4: Implement multi-step workflows with enforcement and handoff patterns",
+     "pages": "7"
+    }
    ],
    "sources": [],
    "review": {
@@ -4479,7 +4871,12 @@
     "Descriptions don't block calls."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4515,7 +4912,12 @@
     "That loses data you need."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4551,7 +4953,12 @@
     "That ends the run rather than blocking one call."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4587,7 +4994,12 @@
     "There's no such built-in protection in this setup."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4623,7 +5035,12 @@
     "Hooks work for built-in tools too."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4659,7 +5076,12 @@
     "additionalContext is the documented way to append to the tool result."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4695,7 +5117,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4731,7 +5158,12 @@
     "Matchers don't change this."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4767,7 +5199,12 @@
     "It will never be allowed."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4803,7 +5240,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4839,7 +5281,12 @@
     "That fires before context compaction."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.5: Apply Agent SDK hooks for tool call interception and data normalization",
+     "pages": "7"
+    }
    ],
    "sources": [
     {
@@ -4879,7 +5326,12 @@
     "Fewer comments doesn't fix shallow analysis."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -4915,7 +5367,12 @@
     "Open-ended; next steps depend on results."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -4951,7 +5408,12 @@
     "Too large and unplanned."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -4987,7 +5449,12 @@
     "Fixed chains are more predictable."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5023,7 +5490,12 @@
     "Chaining is sequential."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5059,7 +5531,12 @@
     "It was just narrowed down."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5095,7 +5572,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5131,7 +5613,12 @@
     "The same task isn't run several times to compare."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5167,7 +5654,12 @@
     "No design guarantees that."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5203,7 +5695,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5239,7 +5736,12 @@
     "Caching isn't the core issue."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.6: Design task decomposition strategies for complex workflows",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5275,7 +5777,12 @@
     "-p runs a new non-interactive prompt."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5311,7 +5818,12 @@
     "Forking copies the same stale context."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5347,7 +5859,12 @@
     "Compaction summarizes stale information too."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5383,7 +5900,12 @@
     "It creates a branch; you decide what runs."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5419,7 +5941,12 @@
     "Edits go to the real files."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5455,7 +5982,12 @@
     "That limits turns."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5491,7 +6023,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5527,7 +6064,12 @@
     "Resuming may repeat the problem; investigate first."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5563,7 +6105,12 @@
     "--resume is a launch flag."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5599,7 +6146,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5635,7 +6187,12 @@
     "IDs aren't permissions."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 1: Agentic Architecture & Orchestration",
+     "section": "Task Statement 1.7: Manage session state, resumption, and forking",
+     "pages": "8"
+    }
    ],
    "sources": [
     {
@@ -5671,7 +6228,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -5707,7 +6269,12 @@
     "Alternating ignores which tool actually fits the input."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -5743,7 +6310,12 @@
     "That's even broader."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -5779,7 +6351,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -5815,7 +6392,12 @@
     "Edge cases help Claude interpret results."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -5851,7 +6433,12 @@
     "Pleading without explaining capability is weak."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -5891,7 +6478,12 @@
     "Database detail doesn't help choose between them."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -5927,7 +6519,12 @@
     "That's not the purpose."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -5963,7 +6560,12 @@
     "Randomness doesn't improve selection."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -5999,7 +6601,12 @@
     "Quality matters, not length alone."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -6035,7 +6642,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.1: Design effective tool interfaces with clear descriptions and boundaries",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -6071,7 +6683,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -6107,7 +6724,12 @@
     "That isn't how tool failures are reported."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -6143,7 +6765,12 @@
     "That hides why, so the agent can't explain it."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sources": [],
    "review": {
@@ -6174,7 +6801,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -6210,7 +6842,12 @@
     "The result succeeded and should be returned."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sources": [],
    "review": {
@@ -6241,7 +6878,12 @@
     "One failure shouldn't end the workflow."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sources": [],
    "review": {
@@ -6272,7 +6914,12 @@
     "Policy won't change on retry."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sources": [],
    "review": {
@@ -6303,7 +6950,12 @@
     "Logging isn't the main purpose."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sources": [],
    "review": {
@@ -6334,7 +6986,12 @@
     "The spec treats invalid input data as a tool execution error the model should see."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -6370,7 +7027,12 @@
     "It's about deciding next steps, not hiding."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sources": [],
    "review": {
@@ -6401,7 +7063,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.2: Implement structured error responses for MCP tools",
+     "pages": "9"
+    }
    ],
    "sources": [
     {
@@ -6437,7 +7104,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sources": [
     {
@@ -6473,7 +7145,12 @@
     "That loses specialization."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sources": [
     {
@@ -6509,7 +7186,12 @@
     "More data isn't the goal."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sources": [],
    "review": {
@@ -6540,7 +7222,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sources": [
     {
@@ -6576,7 +7263,12 @@
     "That blocks tool use."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sources": [
     {
@@ -6612,7 +7304,12 @@
     "Manual extended thinking also rejects \"any\"."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sources": [
     {
@@ -6652,7 +7349,12 @@
     "Requires a name and isn't default."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sources": [
     {
@@ -6688,7 +7390,12 @@
     "Pushes work onto the user."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sources": [
     {
@@ -6724,7 +7431,12 @@
     "Descriptions still apply."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sources": [
     {
@@ -6760,7 +7472,12 @@
     "Tools aren't lost that way."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sources": [],
    "review": {
@@ -6791,7 +7508,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.3: Distribute tools appropriately across agents and configure tool choice",
+     "pages": "10"
+    }
    ],
    "sources": [
     {
@@ -6827,7 +7549,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -6863,7 +7590,12 @@
     "Rules carry instructions, not server config."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -6899,7 +7631,12 @@
     "The docs say entries aren't merged across scopes."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -6935,7 +7672,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -6971,7 +7713,12 @@
     "Stale and bloated."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sources": [],
    "review": {
@@ -7002,7 +7749,12 @@
     "Not practical or relevant."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7042,7 +7794,12 @@
     "Tools are discovered at connection."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7078,7 +7835,12 @@
     "Timeouts don't change which tool Claude prefers."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7114,7 +7876,12 @@
     "Windows-style variables aren't used."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7150,7 +7917,12 @@
     "Instructions only."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7186,7 +7958,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.4: Integrate MCP servers into Claude Code and agent workflows",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7222,7 +7999,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7258,7 +8040,12 @@
     "Destructive and unrelated."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7294,7 +8081,12 @@
     "Destructive and unnecessary."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7330,7 +8122,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7366,7 +8163,12 @@
     "Finds files, not usages."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+     "pages": "11"
+    }
    ],
    "sources": [],
    "review": {
@@ -7397,7 +8199,12 @@
     "Write doesn't bypass protections."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7433,7 +8240,12 @@
     "The reason is the default tool set."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7469,7 +8281,12 @@
     "That's Write, not Edit."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7505,7 +8322,12 @@
     "Edit replaces text."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+     "pages": "11"
+    }
    ],
    "sources": [
     {
@@ -7541,7 +8363,12 @@
     "Pointless and slow."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 2: Tool Design & MCP Integration",
+     "section": "Task Statement 2.5: Select and apply built-in tools (Read, Write, Edit, Bash, Grep, Glob) effectively",
+     "pages": "11"
+    }
    ],
    "sources": [],
    "review": {
@@ -7572,7 +8399,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+     "pages": "12"
+    }
    ],
    "sources": [
     {
@@ -7608,7 +8440,12 @@
     "Managed policy is set by IT, not edited by developers."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+     "pages": "12"
+    }
    ],
    "sources": [
     {
@@ -7644,7 +8481,12 @@
     "Duplication drifts and still loads everything."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+     "pages": "12"
+    }
    ],
    "sources": [
     {
@@ -7680,7 +8522,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+     "pages": "12"
+    }
    ],
    "sources": [
     {
@@ -7720,7 +8567,12 @@
     "Rules are instructions, not enforcement."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+     "pages": "12"
+    }
    ],
    "sources": [
     {
@@ -7756,7 +8608,12 @@
     "Depends on someone remembering."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+     "pages": "12"
+    }
    ],
    "sources": [
     {
@@ -7796,7 +8653,12 @@
     "Order is by rule type, not file date."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+     "pages": "12"
+    }
    ],
    "sources": [
     {
@@ -7832,7 +8694,12 @@
     "Imports use @path in CLAUDE.md."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+     "pages": "12"
+    }
    ],
    "sources": [
     {
@@ -7868,7 +8735,12 @@
     "Not an instruction file."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+     "pages": "12"
+    }
    ],
    "sources": [
     {
@@ -7904,7 +8776,12 @@
     "Overkill for a preference."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.1: Configure CLAUDE.md files with appropriate hierarchy, scoping, and modular organization",
+     "pages": "12"
+    }
    ],
    "sources": [
     {
@@ -7940,7 +8817,12 @@
     "Rules are instructions, not invokable commands."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.2: Create and configure custom slash commands and skills",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -7976,7 +8858,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.2: Create and configure custom slash commands and skills",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8012,7 +8899,12 @@
     "Model choice is unrelated."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.2: Create and configure custom slash commands and skills",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8048,7 +8940,12 @@
     "Breaks teammates' workflow."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.2: Create and configure custom slash commands and skills",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8084,7 +8981,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.2: Create and configure custom slash commands and skills",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8120,7 +9022,12 @@
     "Just an autocomplete hint."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.2: Create and configure custom slash commands and skills",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8156,7 +9063,12 @@
     "Commands don't turn into rules."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.2: Create and configure custom slash commands and skills",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8192,7 +9104,12 @@
     "Universal fact."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.2: Create and configure custom slash commands and skills",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8232,7 +9149,12 @@
     "The skill body is the prompt."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.2: Create and configure custom slash commands and skills",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8268,7 +9190,12 @@
     "Not where skills are defined."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.2: Create and configure custom slash commands and skills",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8304,7 +9231,12 @@
     "Duplicated and hard to maintain."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8340,7 +9272,12 @@
     "Unrelated to compaction."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8376,7 +9313,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8412,7 +9354,12 @@
     "You can still have one; that's not the benefit."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8448,7 +9395,12 @@
     "Rules use globs, not regex."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8484,7 +9436,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8520,7 +9477,12 @@
     "That's skill frontmatter."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8556,7 +9518,12 @@
     "Not a rule field."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8592,7 +9559,12 @@
     "Patterns are relative."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8628,7 +9600,12 @@
     "Personal preference."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.3: Apply path-specific rules for conditional convention loading",
+     "pages": "13"
+    }
    ],
    "sources": [
     {
@@ -8664,7 +9641,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+     "pages": "14"
+    }
    ],
    "sources": [
     {
@@ -8700,7 +9682,12 @@
     "Disproportionate."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+     "pages": "14"
+    }
    ],
    "sources": [],
    "review": {
@@ -8731,7 +9718,12 @@
     "Plan mode doesn't delete files to simplify anything."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+     "pages": "14"
+    }
    ],
    "sources": [
     {
@@ -8767,7 +9759,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+     "pages": "14"
+    }
    ],
    "sources": [],
    "review": {
@@ -8798,7 +9795,12 @@
     "Doesn't isolate output."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+     "pages": "14"
+    }
    ],
    "sources": [
     {
@@ -8834,7 +9836,12 @@
     "No coherent approach."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+     "pages": "14"
+    }
    ],
    "sources": [],
    "review": {
@@ -8865,7 +9872,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+     "pages": "14"
+    }
    ],
    "sources": [
     {
@@ -8901,7 +9913,12 @@
     "It can be used outside plan mode."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+     "pages": "14"
+    }
    ],
    "sources": [
     {
@@ -8937,7 +9954,12 @@
     "Explore can be used outside plan mode."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+     "pages": "14"
+    }
    ],
    "sources": [
     {
@@ -8977,7 +9999,12 @@
     "It still reads and explores."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.4: Determine when to use plan mode vs direct execution",
+     "pages": "14"
+    }
    ],
    "sources": [],
    "review": {
@@ -9008,7 +10035,12 @@
     "The ambiguity remains."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+     "pages": "15"
+    }
    ],
    "sources": [
     {
@@ -9044,7 +10076,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+     "pages": "15"
+    }
    ],
    "sources": [],
    "review": {
@@ -9075,7 +10112,12 @@
     "Writing a job description has nothing to do with the pattern."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+     "pages": "15"
+    }
    ],
    "sources": [],
    "review": {
@@ -9106,7 +10148,12 @@
     "Separate sessions can't coordinate the fix."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+     "pages": "15"
+    }
    ],
    "sources": [],
    "review": {
@@ -9137,7 +10184,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+     "pages": "15"
+    }
    ],
    "sources": [],
    "review": {
@@ -9168,7 +10220,12 @@
     "Far too much, and sensitive."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+     "pages": "15"
+    }
    ],
    "sources": [],
    "review": {
@@ -9199,7 +10256,12 @@
     "A few can be enough."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+     "pages": "15"
+    }
    ],
    "sources": [
     {
@@ -9235,7 +10297,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+     "pages": "15"
+    }
    ],
    "sources": [],
    "review": {
@@ -9266,7 +10333,12 @@
     "Repetition without detail stalls."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+     "pages": "15"
+    }
    ],
    "sources": [],
    "review": {
@@ -9297,7 +10369,12 @@
     "Refusals have nothing to do with the interview pattern."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.5: Apply iterative refinement techniques for progressive improvement",
+     "pages": "15"
+    }
    ],
    "sources": [],
    "review": {
@@ -9328,7 +10405,12 @@
     "Doesn't make it non-interactive."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.6: Integrate Claude Code into CI/CD pipelines",
+     "pages": "15"
+    }
    ],
    "sources": [
     {
@@ -9364,7 +10446,12 @@
     "Not non-interactive or schema-checked."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.6: Integrate Claude Code into CI/CD pipelines",
+     "pages": "15"
+    }
    ],
    "sources": [
     {
@@ -9400,7 +10487,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.6: Integrate Claude Code into CI/CD pipelines",
+     "pages": "15"
+    }
    ],
    "sources": [
     {
@@ -9436,7 +10528,12 @@
     "Settings aren't prompt text."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.6: Integrate Claude Code into CI/CD pipelines",
+     "pages": "15"
+    }
    ],
    "sources": [
     {
@@ -9472,7 +10569,12 @@
     "Not where instructions belong."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.6: Integrate Claude Code into CI/CD pipelines",
+     "pages": "15"
+    }
    ],
    "sources": [
     {
@@ -9508,7 +10610,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.6: Integrate Claude Code into CI/CD pipelines",
+     "pages": "15"
+    }
    ],
    "sources": [],
    "review": {
@@ -9539,7 +10646,12 @@
     "Misses later changes."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.6: Integrate Claude Code into CI/CD pipelines",
+     "pages": "15"
+    }
    ],
    "sources": [],
    "review": {
@@ -9570,7 +10682,12 @@
     "Fewer turns doesn't avoid duplicates."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.6: Integrate Claude Code into CI/CD pipelines",
+     "pages": "15"
+    }
    ],
    "sources": [],
    "review": {
@@ -9601,7 +10718,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.6: Integrate Claude Code into CI/CD pipelines",
+     "pages": "15"
+    }
    ],
    "sources": [
     {
@@ -9637,7 +10759,12 @@
     "--json-schema shapes output; it doesn't affect REVIEW.md."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 3: Claude Code Configuration & Workflows",
+     "section": "Task Statement 3.6: Integrate Claude Code into CI/CD pipelines",
+     "pages": "15"
+    }
    ],
    "sources": [
     {
@@ -9673,7 +10800,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+     "pages": "16"
+    }
    ],
    "sources": [
     {
@@ -9709,7 +10841,12 @@
     "Too vague to improve precision."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+     "pages": "16"
+    }
    ],
    "sources": [],
    "review": {
@@ -9740,7 +10877,12 @@
     "Not a documented effect."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+     "pages": "16"
+    }
    ],
    "sources": [],
    "review": {
@@ -9771,7 +10913,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+     "pages": "16"
+    }
    ],
    "sources": [],
    "review": {
@@ -9802,7 +10949,12 @@
     "Moves the work instead of fixing consistency."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+     "pages": "16"
+    }
    ],
    "sources": [
     {
@@ -9838,7 +10990,12 @@
     "Lost trust is the main harm."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+     "pages": "16"
+    }
    ],
    "sources": [],
    "review": {
@@ -9869,7 +11026,12 @@
     "Doesn't target the pattern."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+     "pages": "16"
+    }
    ],
    "sources": [],
    "review": {
@@ -9900,7 +11062,12 @@
     "Longest isn't the same as correct."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+     "pages": "16"
+    }
    ],
    "sources": [],
    "review": {
@@ -9931,7 +11098,12 @@
     "A count target, not a category."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+     "pages": "16"
+    }
    ],
    "sources": [],
    "review": {
@@ -9962,7 +11134,12 @@
     "Doesn't improve precision."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.1: Design prompts with explicit criteria to improve precision and reduce false positives",
+     "pages": "16"
+    }
    ],
    "sources": [],
    "review": {
@@ -9993,7 +11170,12 @@
     "Fragile, and treats the symptom."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+     "pages": "17"
+    }
    ],
    "sources": [
     {
@@ -10029,7 +11211,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+     "pages": "17"
+    }
    ],
    "sources": [
     {
@@ -10065,7 +11252,12 @@
     "Examples aren't matching rules."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+     "pages": "17"
+    }
    ],
    "sources": [
     {
@@ -10101,7 +11293,12 @@
     "Removes the information you need."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+     "pages": "17"
+    }
    ],
    "sources": [
     {
@@ -10137,7 +11334,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+     "pages": "17"
+    }
    ],
    "sources": [],
    "review": {
@@ -10168,7 +11370,12 @@
     "The contrast needs explaining."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+     "pages": "17"
+    }
    ],
    "sources": [],
    "review": {
@@ -10199,7 +11406,12 @@
     "Throws away real data."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+     "pages": "17"
+    }
    ],
    "sources": [],
    "review": {
@@ -10230,7 +11442,12 @@
     "Not actionable."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+     "pages": "17"
+    }
    ],
    "sources": [],
    "review": {
@@ -10261,7 +11478,12 @@
     "Unrelated to tool availability."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+     "pages": "17"
+    }
    ],
    "sources": [
     {
@@ -10297,7 +11519,12 @@
     "Output length isn't the problem."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.2: Apply few-shot prompting to improve output consistency and quality",
+     "pages": "17"
+    }
    ],
    "sources": [],
    "review": {
@@ -10328,7 +11555,12 @@
     "Regex extraction breaks on small format changes."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+     "pages": "17"
+    }
    ],
    "sources": [
     {
@@ -10368,7 +11600,12 @@
     "Numbers are type-checked like everything else."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+     "pages": "17"
+    }
    ],
    "sources": [
     {
@@ -10404,7 +11641,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+     "pages": "17"
+    }
    ],
    "sources": [],
    "review": {
@@ -10435,7 +11677,12 @@
     "Rejecting documents throws away their data."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+     "pages": "17"
+    }
    ],
    "sources": [],
    "review": {
@@ -10466,7 +11713,12 @@
     "Forces one schema whatever the document type."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+     "pages": "17"
+    }
    ],
    "sources": [
     {
@@ -10502,7 +11754,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+     "pages": "17"
+    }
    ],
    "sources": [
     {
@@ -10538,7 +11795,12 @@
     "A boolean can't carry the categories you need."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+     "pages": "17"
+    }
    ],
    "sources": [],
    "review": {
@@ -10569,7 +11831,12 @@
     "Pushes the problem downstream."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+     "pages": "17"
+    }
    ],
    "sources": [],
    "review": {
@@ -10600,7 +11867,12 @@
     "It requires a schema."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+     "pages": "17"
+    }
    ],
    "sources": [
     {
@@ -10636,7 +11908,12 @@
     "Strict tools work with auto too; the docs suggest that pairing."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.3: Enforce structured output using tool use and JSON schemas",
+     "pages": "17"
+    }
    ],
    "sources": [
     {
@@ -10676,7 +11953,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+     "pages": "18"
+    }
    ],
    "sources": [],
    "review": {
@@ -10707,7 +11989,12 @@
     "The information is absent."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+     "pages": "18"
+    }
    ],
    "sources": [],
    "review": {
@@ -10738,7 +12025,12 @@
     "Forces an invented value."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+     "pages": "18"
+    }
    ],
    "sources": [],
    "review": {
@@ -10769,7 +12061,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+     "pages": "18"
+    }
    ],
    "sources": [],
    "review": {
@@ -10800,7 +12097,12 @@
     "Loses the data."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+     "pages": "18"
+    }
    ],
    "sources": [],
    "review": {
@@ -10831,7 +12133,12 @@
     "Doesn't help you analyze dismissals."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+     "pages": "18"
+    }
    ],
    "sources": [],
    "review": {
@@ -10862,7 +12169,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+     "pages": "18"
+    }
    ],
    "sources": [
     {
@@ -10898,7 +12210,12 @@
     "Not when the data is absent."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+     "pages": "18"
+    }
    ],
    "sources": [],
    "review": {
@@ -10929,7 +12246,12 @@
     "Schemas don't check meaning."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+     "pages": "18"
+    }
    ],
    "sources": [],
    "review": {
@@ -10960,7 +12282,12 @@
     "Cost isn't the point."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.4: Implement validation, retry, and feedback loops for extraction quality",
+     "pages": "18"
+    }
    ],
    "sources": [],
    "review": {
@@ -10991,7 +12318,12 @@
     "Batch results can be JSON like any other response."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.5: Design efficient batch processing strategies",
+     "pages": "19"
+    }
    ],
    "sources": [
     {
@@ -11027,7 +12359,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.5: Design efficient batch processing strategies",
+     "pages": "19"
+    }
    ],
    "sources": [
     {
@@ -11063,7 +12400,12 @@
     "There is a discount."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.5: Design efficient batch processing strategies",
+     "pages": "19"
+    }
    ],
    "sources": [
     {
@@ -11099,7 +12441,12 @@
     "Loses data you need."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.5: Design efficient batch processing strategies",
+     "pages": "19"
+    }
    ],
    "sources": [
     {
@@ -11135,7 +12482,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.5: Design efficient batch processing strategies",
+     "pages": "19"
+    }
    ],
    "sources": [
     {
@@ -11171,7 +12523,12 @@
     "Adds overhead without improving quality."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.5: Design efficient batch processing strategies",
+     "pages": "19"
+    }
    ],
    "sources": [],
    "review": {
@@ -11202,7 +12559,12 @@
     "Needs instant responses."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.5: Design efficient batch processing strategies",
+     "pages": "19"
+    }
    ],
    "sources": [
     {
@@ -11238,7 +12600,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.5: Design efficient batch processing strategies",
+     "pages": "19"
+    }
    ],
    "sources": [
     {
@@ -11274,7 +12641,12 @@
     "Not the documented types."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.5: Design efficient batch processing strategies",
+     "pages": "19"
+    }
    ],
    "sources": [
     {
@@ -11310,7 +12682,12 @@
     "Most finish much sooner."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.5: Design efficient batch processing strategies",
+     "pages": "19"
+    }
    ],
    "sources": [
     {
@@ -11346,7 +12723,12 @@
     "Tests may not cover the bug."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.6: Design multi-instance and multi-pass review architectures",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11377,7 +12759,12 @@
     "Independence matters, not model family."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.6: Design multi-instance and multi-pass review architectures",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11408,7 +12795,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.6: Design multi-instance and multi-pass review architectures",
+     "pages": "20"
+    }
    ],
    "sources": [
     {
@@ -11444,7 +12836,12 @@
     "Comment quality in one file is a local issue."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.6: Design multi-instance and multi-pass review architectures",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11475,7 +12872,12 @@
     "Not a routing signal."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.6: Design multi-instance and multi-pass review architectures",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11506,7 +12908,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.6: Design multi-instance and multi-pass review architectures",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11537,7 +12944,12 @@
     "Unrelated to the gap."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.6: Design multi-instance and multi-pass review architectures",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11568,7 +12980,12 @@
     "Not the point made."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.6: Design multi-instance and multi-pass review architectures",
+     "pages": "20"
+    }
    ],
    "sources": [
     {
@@ -11604,7 +13021,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.6: Design multi-instance and multi-pass review architectures",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11635,7 +13057,12 @@
     "A vote doesn't replace analysis."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 4: Prompt Engineering & Structured Output",
+     "section": "Task Statement 4.6: Design multi-instance and multi-pass review architectures",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11666,7 +13093,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11697,7 +13129,12 @@
     "Same tokens, and harder for Claude to read."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+     "pages": "20"
+    }
    ],
    "sources": [
     {
@@ -11733,7 +13170,12 @@
     "Emphasizing the end does nothing for findings in the middle."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+     "pages": "20"
+    }
    ],
    "sources": [
     {
@@ -11769,7 +13211,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+     "pages": "20"
+    }
    ],
    "sources": [
     {
@@ -11805,7 +13252,12 @@
     "Too late to help the agent along the way."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11836,7 +13288,12 @@
     "System prompt, CLAUDE.md and tool definitions all use context."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+     "pages": "20"
+    }
    ],
    "sources": [
     {
@@ -11872,7 +13329,12 @@
     "Loses the isolation and focus that delegation gives."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11903,7 +13365,12 @@
     "The topic usually survives summarization."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.1: Manage conversation context to preserve critical information across long interactions",
+     "pages": "20"
+    }
    ],
    "sources": [],
    "review": {
@@ -11934,7 +13401,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.2: Design effective escalation and ambiguity resolution patterns",
+     "pages": "21"
+    }
    ],
    "sources": [],
    "review": {
@@ -11965,7 +13437,12 @@
     "Dismissive and unhelpful."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.2: Design effective escalation and ambiguity resolution patterns",
+     "pages": "21"
+    }
    ],
    "sources": [],
    "review": {
@@ -11996,7 +13473,12 @@
     "Stretches a policy to a case it doesn't address."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.2: Design effective escalation and ambiguity resolution patterns",
+     "pages": "21"
+    }
    ],
    "sources": [],
    "review": {
@@ -12027,7 +13509,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.2: Design effective escalation and ambiguity resolution patterns",
+     "pages": "21"
+    }
    ],
    "sources": [],
    "review": {
@@ -12058,7 +13545,12 @@
     "No such rule exists."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.2: Design effective escalation and ambiguity resolution patterns",
+     "pages": "21"
+    }
    ],
    "sources": [],
    "review": {
@@ -12089,7 +13581,12 @@
     "Arbitrary; long chats aren't necessarily hard."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.2: Design effective escalation and ambiguity resolution patterns",
+     "pages": "21"
+    }
    ],
    "sources": [
     {
@@ -12125,7 +13622,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.2: Design effective escalation and ambiguity resolution patterns",
+     "pages": "21"
+    }
    ],
    "sources": [],
    "review": {
@@ -12156,7 +13658,12 @@
     "That is a trigger."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.2: Design effective escalation and ambiguity resolution patterns",
+     "pages": "21"
+    }
    ],
    "sources": [],
    "review": {
@@ -12187,7 +13694,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.3: Implement error propagation strategies across multi-agent systems",
+     "pages": "22"
+    }
    ],
    "sources": [],
    "review": {
@@ -12218,7 +13730,12 @@
     "Repeats five successful searches for no reason."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.3: Implement error propagation strategies across multi-agent systems",
+     "pages": "22"
+    }
    ],
    "sources": [],
    "review": {
@@ -12249,7 +13766,12 @@
     "Hides the failure entirely."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.3: Implement error propagation strategies across multi-agent systems",
+     "pages": "22"
+    }
    ],
    "sources": [],
    "review": {
@@ -12280,7 +13802,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.3: Implement error propagation strategies across multi-agent systems",
+     "pages": "22"
+    }
    ],
    "sources": [
     {
@@ -12316,7 +13843,12 @@
     "Synthesis combines results; it doesn't fetch them."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.3: Implement error propagation strategies across multi-agent systems",
+     "pages": "22"
+    }
    ],
    "sources": [],
    "review": {
@@ -12347,7 +13879,12 @@
     "Partial results still have value."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.3: Implement error propagation strategies across multi-agent systems",
+     "pages": "22"
+    }
    ],
    "sources": [],
    "review": {
@@ -12378,7 +13915,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.3: Implement error propagation strategies across multi-agent systems",
+     "pages": "22"
+    }
    ],
    "sources": [],
    "review": {
@@ -12409,7 +13951,12 @@
     "Nothing in the message does that."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.3: Implement error propagation strategies across multi-agent systems",
+     "pages": "22"
+    }
    ],
    "sources": [],
    "review": {
@@ -12440,7 +13987,12 @@
     "Unrelated to forgetting specific classes."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.4: Manage context effectively in large codebase exploration",
+     "pages": "22"
+    }
    ],
    "sources": [],
    "review": {
@@ -12471,7 +14023,12 @@
     "Removes a tool that keeps context lean."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.4: Manage context effectively in large codebase exploration",
+     "pages": "22"
+    }
    ],
    "sources": [],
    "review": {
@@ -12502,7 +14059,12 @@
     "Overwhelms the context window."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.4: Manage context effectively in large codebase exploration",
+     "pages": "22"
+    }
    ],
    "sources": [
     {
@@ -12538,7 +14100,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.4: Manage context effectively in large codebase exploration",
+     "pages": "22"
+    }
    ],
    "sources": [],
    "review": {
@@ -12569,7 +14136,12 @@
     "Unreliable and slow."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.4: Manage context effectively in large codebase exploration",
+     "pages": "22"
+    }
    ],
    "sources": [],
    "review": {
@@ -12600,7 +14172,12 @@
     "Doesn't remove output already in context."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.4: Manage context effectively in large codebase exploration",
+     "pages": "22"
+    }
    ],
    "sources": [
     {
@@ -12636,7 +14213,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.4: Manage context effectively in large codebase exploration",
+     "pages": "22"
+    }
    ],
    "sources": [
     {
@@ -12676,7 +14258,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.5: Design human review workflows and confidence calibration",
+     "pages": "23"
+    }
    ],
    "sources": [],
    "review": {
@@ -12707,7 +14294,12 @@
     "Neither random nor stratified, so it's biased."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.5: Design human review workflows and confidence calibration",
+     "pages": "23"
+    }
    ],
    "sources": [],
    "review": {
@@ -12738,7 +14330,12 @@
     "Hides the fields that are weak."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.5: Design human review workflows and confidence calibration",
+     "pages": "23"
+    }
    ],
    "sources": [],
    "review": {
@@ -12769,7 +14366,12 @@
     "Spends scarce review time on low-risk items."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.5: Design human review workflows and confidence calibration",
+     "pages": "23"
+    }
    ],
    "sources": [],
    "review": {
@@ -12800,7 +14402,12 @@
     "Speed says nothing about correctness."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.5: Design human review workflows and confidence calibration",
+     "pages": "23"
+    }
    ],
    "sources": [],
    "review": {
@@ -12831,7 +14438,12 @@
     "An instruction isn't a quality control."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.5: Design human review workflows and confidence calibration",
+     "pages": "23"
+    }
    ],
    "sources": [],
    "review": {
@@ -12862,7 +14474,12 @@
     "Sampling here is for measurement."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.5: Design human review workflows and confidence calibration",
+     "pages": "23"
+    }
    ],
    "sources": [],
    "review": {
@@ -12893,7 +14510,12 @@
     "Loses relevant information."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.6: Preserve information provenance and handle uncertainty in multi-source synthesis",
+     "pages": "24"
+    }
    ],
    "sources": [
     {
@@ -12929,7 +14551,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.6: Preserve information provenance and handle uncertainty in multi-source synthesis",
+     "pages": "24"
+    }
    ],
    "sources": [
     {
@@ -12965,7 +14592,12 @@
     "Hides a real change over time."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.6: Preserve information provenance and handle uncertainty in multi-source synthesis",
+     "pages": "24"
+    }
    ],
    "sources": [],
    "review": {
@@ -12996,7 +14628,12 @@
     "Ordering doesn't show certainty."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.6: Preserve information provenance and handle uncertainty in multi-source synthesis",
+     "pages": "24"
+    }
    ],
    "sources": [],
    "review": {
@@ -13027,7 +14664,12 @@
     null
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.6: Preserve information provenance and handle uncertainty in multi-source synthesis",
+     "pages": "24"
+    }
    ],
    "sources": [],
    "review": {
@@ -13058,7 +14700,12 @@
     "Loses information."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.6: Preserve information provenance and handle uncertainty in multi-source synthesis",
+     "pages": "24"
+    }
    ],
    "sources": [],
    "review": {
@@ -13089,7 +14736,12 @@
     "Narrative news reads poorly as a table."
    ],
    "references": [
-    "ccarf-guide-v1.2"
+    {
+     "id": "ccarf-guide-v1.2",
+     "chapter": "Domain 5: Context Management & Reliability",
+     "section": "Task Statement 5.6: Preserve information provenance and handle uncertainty in multi-source synthesis",
+     "pages": "24"
+    }
    ],
    "sources": [],
    "review": {

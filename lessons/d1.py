@@ -19,12 +19,20 @@ SRC = {
     "rec26": {"title": "GDPR Recital 26: Not applicable to anonymous data", "url": "https://gdpr-info.eu/recitals/no-26/"},
     "nistaml": {"title": "NIST news: attack types described in NIST AI 100-2 (adversarial machine learning)", "url": "https://www.nist.gov/node/1834281"},
     "owasp07": {"title": "OWASP Top 10 for LLM Applications 2025: LLM07 System Prompt Leakage", "url": "https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/"},
+    "amazon": {"title": "Reuters via Euronews: Amazon scraps secret AI recruiting tool that showed bias against women (Oct 10, 2018)", "url": "https://www.euronews.com/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women"},
     "pytorch": {"title": "PyTorch 2.6 release blog: torch.load weights_only default changed (Jan 29, 2025)", "url": "https://pytorch.org/blog/pytorch2-6/"},
 }
 
 L = {}
 
 L["1.1"] = {
+ "cases": [
+  {"title": "A recruiting model that learned past bias (2018)",
+   "body": "Reuters reported that Amazon trained resume-scoring models on resumes submitted over 10 years, most of them from men. The system learned to penalize resumes containing the word \"women's\" and downgraded graduates of two all-women's colleges. Engineers made it neutral to those terms, but couldn't be sure it wouldn't find other ways to discriminate, and the team was disbanded.",
+   "lesson": "A supervised model learns whatever patterns its labels hold, including unwanted ones. Check training data and outputs for bias before trusting a model.",
+   "source": "Reuters via Euronews (Oct 10, 2018)", "url": "https://www.euronews.com/2018/10/10/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women"},
+ ],
+ "sources": [SRC["amazon"]],
  "sections": [
   {"title": "In plain terms", "body":
    "Artificial intelligence is any technique that lets a computer do something we'd call intelligent, such as recognizing a face or deciding whether a payment looks like fraud. Machine learning is the part of AI where the system learns the rules from examples instead of a programmer writing them. Deep learning is machine learning with neural networks that have many layers.\n\n"

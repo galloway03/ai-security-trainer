@@ -37,11 +37,24 @@ for name in LESSON_MODULES:
             body["sources"] = body.get("sources", []) + [VIDEO]
         lessons.append(dict(subdomain=sid, **body))
 
+# "Where to find it": domain and task statement from the guide's own outline, with its PDF page.
+GUIDE_PAGE = {"1.1": 5, "1.2": 5, "1.3": 6, "1.4": 7, "1.5": 7, "1.6": 8, "1.7": 8, "2.1": 9, "2.2": 9, "2.3": 10,
+              "2.4": 11, "2.5": 11, "3.1": 12, "3.2": 13, "3.3": 13, "3.4": 14, "3.5": 15, "3.6": 15, "4.1": 16,
+              "4.2": 17, "4.3": 17, "4.4": 18, "4.5": 19, "4.6": 20, "5.1": 20, "5.2": 21, "5.3": 22, "5.4": 22,
+              "5.5": 23, "5.6": 24}
+SUB = {s["id"]: (d, s) for d in pack_base.DOMAINS for s in d["subdomains"]}
+def guide_loc(sid):
+    d, s = SUB[sid]
+    return {"id": pack_base.GUIDE["id"], "chapter": f"Domain {d['id'][1:]}: {d['name']}",
+            "section": f"Task Statement {sid}: {s['name']}", "pages": str(GUIDE_PAGE[sid])}
+for item in questions + lessons:
+    item["references"] = [guide_loc(item["subdomain"])]
+
 pack = {
  "schemaVersion": 1, "id": "ccar-f-v1.2", "name": "Claude Certified Architect – Foundations (CCAR-F) v1.2",
  "shortName": "CCAR-F", "version": "2026.12", "examOwner": "Anthropic",
  "description": "Study pack for Anthropic's Claude Certified Architect – Foundations exam, built on exam guide v1.2.",
- "exam": pack_base.EXAM, "domains": pack_base.DOMAINS, "scenarios": pack_base.SCENARIOS,
+ "exam": dict(pack_base.EXAM, kind="skills"), "questionStyle": "scenario", "domains": pack_base.DOMAINS, "scenarios": pack_base.SCENARIOS,
  "references": list(refs.values()),
  "referenceNote": "Lessons follow the task statements in the exam guide v1.2 and link to the Anthropic docs used to check them. "
                   "Where the guide and current docs differ, the lesson says so.",

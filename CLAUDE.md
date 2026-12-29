@@ -20,6 +20,7 @@ https://galloway03.github.io/ai-security-trainer/. Mimi and two or three study p
 - When `@claude` is triggered from an issue, do what the issue asks, and nothing else, in one focused PR.
 - Questions to import arrive in `incoming/`, which isn't committed. Use `tools/import_questions.py`.
 - The CCAR-F pack is generated: edit `lessons/ccarf/`, then run `python3 lessons/ccarf/build_pack.py`.
+- Every pack must meet `STANDARD.md` (what exam prep includes). `check_pack.py` lists gaps; `--strict` fails on them.
 - Keep this file short; it's read on every run.
 
 ## Content rules
