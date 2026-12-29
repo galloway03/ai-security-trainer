@@ -43,3 +43,34 @@ python3 lessons/ccarf/build_pack.py
 ```
 
 The pack is listed under "published" in `packs/manifest.json`, so the site offers it next to the ISC2 pack.
+
+## CompTIA SecAI+ pack
+
+`secai/` builds the CompTIA SecAI+ (CY0-001) pack. It holds only SecAI+ content.
+
+- `pack_base.py`: exam details from CompTIA's SecAI+ page, the four domains and 15 objectives from the exam
+  objectives (document version 2.0), and the Sybex study guide chapter for each objective.
+- `sources.py`: every source the lessons, questions, labs and cram sheet cite.
+- `d1.py` to `d4.py`: one lesson per objective, each with a real-world case and a runnable code example.
+- `q1.py`, `q2a.py`, `q2b.py`, `q3.py`, `q4.py`: 500 original questions (85/200/120/95), written with `qhelp.py`.
+- `labs.py`: four hands-on labs. Starter code in `secai/code/` runs with Python only.
+- `extras.py`: flashcards, trap patterns and the cram sheet.
+
+```
+python3 lessons/secai/build_pack.py
+```
+
+## Question types
+
+Every question has `id`, `domain`, `subdomain`, `stem`, `options`, `explanation`, `references` and `sources`.
+`kind` sets how it's answered (leave it out for a normal single-answer question):
+
+| kind | `answer` | Notes |
+|---|---|---|
+| `single` (default) | index of the right option | `whyWrong` has one entry per option, `null` for the right one |
+| `multi` | list of 2 or more right indexes | The app says "Choose N"; all-or-nothing scoring |
+| `order` | not used | `options` are stored in the right order; the app shuffles them |
+| `match` | one `targets` index per option | `targets` lists 2–8 choices shown in each dropdown |
+
+In `secai/qhelp.py`, `q()` writes single-answer questions, `m()` choose-two or choose-three, `o()` ordering
+and `x()` matching questions.

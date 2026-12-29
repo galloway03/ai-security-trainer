@@ -10,6 +10,7 @@ https://galloway03.github.io/ai-security-trainer/. Mimi and two or three study p
   ```
   python3 tools/check_pack.py packs/isc2-ai-security-pilot.json
   python3 tools/check_pack.py packs/ccar-f-v1.2.json
+  python3 tools/check_pack.py packs/comptia-secai-cy0-001.json
   python3 build.py
   python3 tools/pentest/pentest.py index.html packs/isc2-ai-security-pilot.json local   # all 14 must pass
   ```
@@ -19,7 +20,7 @@ https://galloway03.github.io/ai-security-trainer/. Mimi and two or three study p
   how it was checked, and any answer keys you're unsure of.
 - When `@claude` is triggered from an issue, do what the issue asks, and nothing else, in one focused PR.
 - Questions to import arrive in `incoming/`, which isn't committed. Use `tools/import_questions.py`.
-- The CCAR-F pack is generated: edit `lessons/ccarf/`, then run `python3 lessons/ccarf/build_pack.py`.
+- The CCAR-F and SecAI+ packs are generated: edit `lessons/ccarf/` or `lessons/secai/`, then run that folder's `build_pack.py`.
 - Every pack must meet `STANDARD.md` (what exam prep includes). `check_pack.py` lists gaps; `--strict` fails on them.
 - Keep this file short; it's read on every run.
 
@@ -38,7 +39,7 @@ https://galloway03.github.io/ai-security-trainer/. Mimi and two or three study p
 - Avoid answer-length tells: the correct option should be the longest in about 25–35% of questions.
   Distractors must be plausible, not throwaway.
 - Keep each pack's question mix at its exam weights (ISC2: D1 10%, D2 17%, D3 19%, D4 18%, D5 19%, D6 17%;
-  CCAR-F v1.2: D1 27%, D2 18%, D3 20%, D4 20%, D5 15%).
+  CCAR-F v1.2: D1 27%, D2 18%, D3 20%, D4 20%, D5 15%; SecAI+: D1 17%, D2 40%, D3 24%, D4 19%).
 - One exam per pack. Never mix exams: no ISC2 content in the CCAR-F pack, and no Claude certification
   content in the ISC2 pack. Exam-specific wording comes from the pack (`examOwner`), not the engine.
 - `packs/manifest.json` lists which packs are built into the site ("published") and which are drafts.
