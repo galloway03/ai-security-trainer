@@ -1,7 +1,8 @@
 {
  "published": [
   "isc2-ai-security-pilot.json",
-  "ccar-f-v1.2.json"
+  "ccar-f-v1.2.json",
+  "comptia-secai-cy0-001.json"
  ],
  "drafts": [],
  "note": "Packs under published are built into index.html in this order; the first opens by default. Drafts are checked but not built."
